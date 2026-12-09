@@ -1,10 +1,8 @@
-# Cumulative checkpoint 1.5.0 changed paths
-# Compared with c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77; includes documentation/evidence.
-# Generated drafts, downloads, build output and caches are ignored.
 .gitignore
 ARENA_AI_PROMPT.md
 ARENA_START_HERE.md
 README.md
+docs/CAMPAIGN_COMPATIBILITY.md
 docs/MOBILE_CONTROLS.md
 docs/PRODUCTION_ART.md
 docs/PRODUCTION_PIPELINE.md
@@ -12,6 +10,7 @@ docs/REDESIGN_ASSETS.md
 docs/REDESIGN_AUDIT.md
 docs/REDESIGN_REVIEW.md
 docs/REDESIGN_REVIEW_1.4.0.md
+docs/REDESIGN_REVIEW_1.5.0.md
 docs/STORY_BIBLE.md
 docs/campaign/README.md
 docs/campaign/chapter-3.json
@@ -194,6 +193,32 @@ docs/review/checkpoint-1.5.0/veyra.webp
 docs/review/checkpoint-1.5.0/village.webp
 docs/review/checkpoint-1.5.0/watchbook.webp
 docs/review/checkpoint-1.5.0/witness.webp
+docs/review/checkpoint-1.5.1/chapter-notice-320x568.webp
+docs/review/checkpoint-1.5.1/classic-320x568.webp
+docs/review/checkpoint-1.5.1/classic-844x390.webp
+docs/review/checkpoint-1.5.1/handover-choice-convoy-320.webp
+docs/review/checkpoint-1.5.1/handover-choice-stay-844.webp
+docs/review/checkpoint-1.5.1/handover-ending-convoy.webp
+docs/review/checkpoint-1.5.1/handover-ending-stay.webp
+docs/review/checkpoint-1.5.1/handover-inventory-convoy.webp
+docs/review/checkpoint-1.5.1/handover-inventory-stay.webp
+docs/review/checkpoint-1.5.1/handover-ward-test-320.webp
+docs/review/checkpoint-1.5.1/handover-ward-test-844.webp
+docs/review/checkpoint-1.5.1/north-complete-free.webp
+docs/review/checkpoint-1.5.1/north-complete-sealed.webp
+docs/review/checkpoint-1.5.1/north-ending-free.webp
+docs/review/checkpoint-1.5.1/north-ending-sealed.webp
+docs/review/checkpoint-1.5.1/recall-choice-public-844.webp
+docs/review/checkpoint-1.5.1/recall-choice-quiet-320.webp
+docs/review/checkpoint-1.5.1/recall-inventory-public.webp
+docs/review/checkpoint-1.5.1/recall-inventory-quiet.webp
+docs/review/checkpoint-1.5.1/recall-undertaking-public.webp
+docs/review/checkpoint-1.5.1/recall-undertaking-quiet.webp
+docs/review/checkpoint-1.5.1/testament-complete-commons.webp
+docs/review/checkpoint-1.5.1/testament-complete-escrow.webp
+docs/review/checkpoint-1.5.1/testament-ending-commons.webp
+docs/review/checkpoint-1.5.1/testament-ending-escrow.webp
+docs/review/checkpoint-1.5.1/title-1280.webp
 docs/review/evidence.json
 docs/review/mobile/boss-safe-area-320x568.webp
 docs/review/mobile/boss-safe-area-844x390.webp
@@ -223,10 +248,13 @@ docs/review/original-1.5.0/north-edition-original.webp
 docs/review/original-1.5.0/prologue-1280.webp
 docs/review/original-1.5.0/testament-edition-original.webp
 docs/review/original-1.5.0/title-1280.webp
+docs/review/original-1.5.1/testament-edition-original.webp
+docs/review/original-1.5.1/title-1280.webp
 docs/review/original/north-edition-original.webp
 docs/review/original/prologue-1280.webp
 docs/review/original/title-1280.webp
 docs/review/verification-1.5.0.json
+docs/review/verification-1.5.1.json
 generate_expansion_sprites.py
 generate_sprites.py
 package-lock.json
@@ -1003,6 +1031,7 @@ public/art/redesign/items/essence.png
 public/art/redesign/items/focus.png
 public/art/redesign/items/free-witness.png
 public/art/redesign/items/handlamp.png
+public/art/redesign/items/handover-book.png
 public/art/redesign/items/hearthpin.png
 public/art/redesign/items/herb.png
 public/art/redesign/items/hp.png
@@ -1016,6 +1045,7 @@ public/art/redesign/items/open-hand.png
 public/art/redesign/items/ore.png
 public/art/redesign/items/pendant.png
 public/art/redesign/items/rainmantle.png
+public/art/redesign/items/recall-docket.png
 public/art/redesign/items/release-edge.png
 public/art/redesign/items/ring.png
 public/art/redesign/items/scepter.png
@@ -1192,6 +1222,7 @@ scripts/production-audit.py
 scripts/refine-atlases.mjs
 src/app/App.tsx
 src/app/GameScreen.tsx
+src/data/aftermath.ts
 src/data/chapterFour.ts
 src/data/chapterThree.ts
 src/data/chapterTwo.ts
@@ -1237,6 +1268,8 @@ src/ui/refinement.css
 src/ui/settings.tsx
 src/ui/ui.tsx
 tests/__snapshots__/contracts.test.ts.snap
+tests/aftermath.spec.ts
+tests/aftermath.test.ts
 tests/assets.test.ts
 tests/browser.spec.ts
 tests/campaign.test.ts
@@ -1245,10 +1278,15 @@ tests/chapter-four.test.ts
 tests/chapter-three.spec.ts
 tests/chapter-three.test.ts
 tests/contracts.test.ts
+tests/fixtures/aftermath.ts
+tests/fixtures/contracts-1.5.0.json
+tests/fixtures/journeys.ts
 tests/fixtures/north.ts
 tests/fixtures/png.ts
+tests/fixtures/simulation.ts
 tests/fixtures/testament.ts
 tests/fixtures/touch.ts
+tests/legacy-1.5.0.test.ts
 tests/mobile-controls.spec.ts
 tests/mobile-controls.test.ts
 tests/narrative.test.ts

@@ -1,6 +1,6 @@
 # Production asset audit and evidence
 
-**Checkpoint 1.5.0 · 2026-12-09. This pipeline does not certify finished art.**
+**Checkpoint 1.5.1 · 2026-12-09. This pipeline does not certify finished art.**
 
 The governing inventory is `docs/production-assets.json`, pinned to **cebb58ac5231921af2e7979a5a00602106045480**. Its **1,262 requirements** use `group/id` identities: an ID alone is not unique. The earlier expansion data remains proposed content, not evidence of playable chapters.
 
@@ -25,7 +25,7 @@ python scripts/production-audit.py --write
 python scripts/production-audit.py --release
 ```
 
-- `validate_assets.py` inspects **601 refined-library + 325 candidate-expansion PNGs** without regenerating them. It accepts structural validity, not art quality or playable integration.
+- `validate_assets.py` inspects **603 refined-library + 325 candidate-expansion PNGs** without regenerating them. It accepts structural validity, not art quality or playable integration.
 - `validate_expansion_content.py` validates **15 proposed graybox maps, 40 quest records, 25 enemies and 50 items**. It does not install that data into the runtime.
 - `production-audit.py --write` creates `docs/production-status.json`. Missing/unapproved candidates are reported, not silently declared complete.
 - `--release` **currently exits 1 deliberately**. An ordinary inventory pass must not be confused with a production-release pass.
@@ -73,7 +73,7 @@ Evidence and consumer paths must be nonempty files inside this repository. Remot
 ## Authoring safety
 
 - Builds do not run art generators.
-- `scripts/refine-atlases.mjs` supports `--only` / `--group`; use a small selection and inspect its ignored draft output before explicitly applying it. Do not blanket-regenerate the 601-image library.
+- `scripts/refine-atlases.mjs` supports `--only` / `--group`; use a small selection and inspect its ignored draft output before explicitly applying it. Do not blanket-regenerate the 603-image library.
 - `scripts/author-mobile-ui.py` authors only the eighteen UI frames. Draft output is the default; `--apply` replaces those frames and resets their review records. It must not retain an earlier approval after re-authoring.
 - Keep raw drafts, temporary PNG screenshots, downloads, browser caches and build output ignored. Keep only installed artwork, compressed review evidence and its provenance in the patchset.
 - Preserve the original-only story edition, stronger existing illustrations/scenery, native anchors, NEAREST sampling and bounded/lazy texture loading.

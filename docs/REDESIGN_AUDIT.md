@@ -59,7 +59,7 @@ The pack is **original programmatic candidate artwork**, not hand-painted final 
 
 ## Verified checkpoint — 1.4.0 (historical)
 
-The full historical results remain in [REDESIGN_REVIEW_1.4.0.md](REDESIGN_REVIEW_1.4.0.md). The current 1.5.0 status is recorded in [REDESIGN_REVIEW.md](REDESIGN_REVIEW.md).
+The full historical results remain in [REDESIGN_REVIEW_1.4.0.md](REDESIGN_REVIEW_1.4.0.md). The current 1.5.1 status is recorded in [REDESIGN_REVIEW.md](REDESIGN_REVIEW.md).
 
 - **Existing content gate passed before expansion:** rewritten I–II, asset registry/fallbacks and interface pass reached 56 unit/contract tests and 27 production browser scenarios, all passing.
 - **Chapter III implemented:** five main quests, one optional refuge quest, three maps, three enemies including a three-phase Executioner, Oren, new choices/rewards, illustration and synthesized regional music. The northern road is gated by q16; old completed-II saves restore q17 once.
@@ -84,7 +84,7 @@ The unchanged expanded resources were read in full at **183792c5c260f206ac60a914
 
 The current order is **audit → production pipeline → core visual redesign → mobile controls → I–II → III–VII sequentially → progression/endings → polish → QA → release preparation**. Earlier I–IV work is preserved, not deleted to pretend this sequence occurred retroactively. Its final production-art acceptance is still outstanding. Reviewable local checkpoints distinguish implementation, inventory and verification from a finished production phase.
 
-## Verified current checkpoint — 1.5.0
+## Verified checkpoint — 1.5.0 (historical)
 
 - **Playable:** Chapters I–IV, 26 main + 8 side quests, 14 maps, 22 enemy types, 46 items, six classes/36 skills and three recruitable companions. V–VII and the three campaign endings remain unfinished.
 - **Chapter IV:** five main quests and patient rounds, three maps, Naima, corrected research, Lyra's refusal, deliberate relay/sever circuit, Serev's three phases, patient-controlled release, independent care/accountability and protocol-custody consequences. Mandatory relics and incomplete circuit restoration are explicitly tested.
@@ -97,3 +97,17 @@ The current order is **audit → production pipeline → core visual redesign �
 - **Remaining integration conflict:** existing III `q17`–`q21` and IV `q22`–`q26` do not match the later kit's six-quest chapter ranges. Proposed content must be reconciled additively without renumbering saves, inventing decisions, counting aliases as playable quests or using repeated grayboxes as finished regions.
 
 Full screenshots, contracts, exact remaining work and limitations are in [the current review](REDESIGN_REVIEW.md); the production acceptance schema is in [PRODUCTION_PIPELINE.md](PRODUCTION_PIPELINE.md). No physical Android/iOS, measured FPS, long-session WebGL/thermal/battery, complete human playthrough, human art/audio approval or remote deployment was performed. The active branch remains fixed; no main overwrite, branch switch, push or PR was made.
+
+
+## Verified current checkpoint — 1.5.1
+
+- **Additive main-quest reconciliation:** existing `q17`–`q26` meanings are unchanged. New `q27` belongs to III and new `q28` to IV, giving each six genuine main missions. Explicit chapter membership replaces numeric-range completion. Old IV access/tracking is preserved, new choices are never fabricated, and no `q29` is started. Full [compatibility policy](CAMPAIGN_COMPATIBILITY.md).
+- **Playable:** 28 main + 8 side quests, 14 maps, 22 enemy types, 48 items. The recall/wardkeeper episodes add physical inspection points, deliberate decisions, protected rewards, Echoes and persistent consequence records. Additional III–IV side/enemy/item/recipe scope and V–VII remain outstanding.
+- **Compatibility:** three frozen tests from `532eb08dae8005d973c7a584e848ca46ca09edb9` protect all 34 old quests, 14 maps and 46 items; four earlier snapshots are unchanged. Only four explicitly documented inspect points are added to the old maps.
+- **Verification:** clean install; **108/108 TypeScript tests**, **15/15 Python audit tests**, **66/66 browser scenarios in each edition**. A first original-edition run had one travel-approach failure; the trace located the actor outside the 30px prompt radius. Correcting the test approach, without altering game geometry/range, passed three focused repeats and both full suites.
+- **Builds:** 1,021 precache entries; default `veilbound-f7f0fe744812fa`, original `veilbound-d53791acfd1c8c`. Default restored last.
+- **Assets:** 603 runtime-library + 325 candidate PNGs structurally valid. Only two new item icons authored; old 601 runtime images retained. Agent inspection is not human acceptance.
+- **Fresh production gate:** ordinary audit passes; release command exits 1/BLOCKED. Counts remain 1,262 requirements / 827 present / 18 runtime-verified / 0 human-approved / 56 motion-blocked / 0 complete.
+- **Evidence:** 28 new actual gameplay captures (26 default, two original); cumulative 228 gameplay + two inspection sheets. All 230 hashes validated. Current [machine-readable verification](review/verification-1.5.1.json), [review](REDESIGN_REVIEW.md) and [historical 1.5.0 review](REDESIGN_REVIEW_1.5.0.md) keep the increments distinct.
+
+The known production, physical-device, measured-performance, continuous-human-play and release limitations remain. The fixed Arena branch is retained; no push, PR or remote deployment was made.
