@@ -8,3 +8,6 @@ Read `docs/STORY_BIBLE.md` before changing story content. Implement the proposed
 
 ## Seven-chapter expansion
 Read `docs/campaign/README.md`, `docs/campaign/index.json`, and `docs/campaign/chapter-3.json` through `chapter-7.json`. Integrate these proposed datasets after the original two chapters are refined. Preserve identifiers, saves, gate ordering, and test every new chapter. Do not label them playable until implemented.
+
+## Expansion sprite assets
+Run `python validate_expansion_content.py`, then `python -m pip install -r requirements-redesign.txt` and `python generate_expansion_sprites.py` if `public/art/expansion/manifest.json` is missing. A separate GitHub Actions workflow generates and validates candidate expansion sprites on this branch. These are procedural candidates using the original drawing functions, not bespoke production art; review them, create unique improved art, and keep the old pack intact. Do not rerun the generator over manually refined files. Use the manifest for all new enemy, NPC, item, terrain and prop paths. Treat final ending option IDs public/protected/silent as Dawn of Names/Last Watch/Silent Crown respectively (or explicitly migrate to semantic IDs).
