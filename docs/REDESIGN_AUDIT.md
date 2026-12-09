@@ -108,6 +108,6 @@ Full screenshots, contracts, exact remaining work and limitations are in [the cu
 - **Builds:** 1,021 precache entries; default `veilbound-f7f0fe744812fa`, original `veilbound-d53791acfd1c8c`. Default restored last.
 - **Assets:** 619 runtime-library + 325 candidate PNGs structurally valid. Twelve new images plus ten icons and two workstation features were authored and exported explicitly; old files were not regenerated. Agent inspection is not human acceptance.
 - **Fresh production gate:** ordinary audit passes; release command exits 1/BLOCKED. Counts remain 1,262 requirements / 827 present / 18 runtime-verified / 0 human-approved / 56 motion-blocked / 0 complete.
-- **Evidence:** 28 new actual gameplay captures (26 default, two original); cumulative 228 gameplay + two inspection sheets. All 230 hashes validated. Current [machine-readable verification](review/verification-1.5.1.json), [review](REDESIGN_REVIEW.md) and [historical 1.5.0 review](REDESIGN_REVIEW_1.5.0.md) keep the increments distinct.
+- **Evidence:** 28 new actual gameplay captures (26 default, two original); cumulative 234 gameplay + two inspection sheets. All 236 hashes validated. Current [machine-readable verification](review/verification-1.5.1.json), [review](REDESIGN_REVIEW.md) and [historical 1.5.0 review](REDESIGN_REVIEW_1.5.0.md) keep the increments distinct.
 
 The known production, physical-device, measured-performance, continuous-human-play and release limitations remain. The fixed Arena branch is retained; no push, PR or remote deployment was made.

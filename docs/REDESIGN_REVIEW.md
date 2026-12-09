@@ -87,7 +87,7 @@ Both full browser suites below ran after the route fix. **The default build was 
 | Fresh production release gate | **Blocked, exit 1**: 1,262 requirements remain incomplete |
 | Preview HTTP smoke | Current HTML/SPA route, manifest, worker, lazy scene chunk and both new PNGs return 200 with expected content types; preview host accepted |
 | Disconnected preview smoke | Offline ready → offline New Game → save → refresh → Continue passed, no page errors |
-| Evidence integrity | All **230** gameplay/inspection records match their saved SHA-256 hashes |
+| Evidence integrity | All **236** gameplay/inspection records match their saved SHA-256 hashes |
 
 The 70 browser scenarios comprise four optional-content cases, four aftermath cases, ten original gameplay regressions, nine Chapter IV cases, seven Chapter III cases, thirteen dedicated mobile cases, five redesign cases and eighteen world/layout cases. Exact per-edition stats are in [verification-1.5.1.json](review/verification-1.5.1.json).
 
