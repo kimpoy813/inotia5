@@ -1,5 +1,15 @@
 import type { Item, Rarity } from '../game/types'
 const definitions: Item[] = [
+  {id:'c3-froststeel',name:'Froststeel',detail:'Cold-worked relay steel salvaged from the confiscated stores. Enough for useful work, without hunting another courier.',type:'Materials',rarity:'Uncommon',icon:'stone',value:18},
+  {id:'c3-coat',name:'Relaykeeper’s Mantle',detail:'A split riding coat lined with froststeel links. The pockets hold a ration book, not a list of people to pursue.',type:'Gear',slot:'Chest',rarity:'Rare',icon:'mail',armor:19,bonus:{VIT:3,DEX:2},level:9,value:180},
+  {id:'c3-cowl',name:'Night Relay Hood',detail:'A wool hood with a folded copper ear guard. Keep the signal audible without letting the frost take an ear.',type:'Gear',slot:'Head',rarity:'Rare',icon:'helmet',armor:5,bonus:{SPI:3,DEX:2},level:9,value:95},
+  {id:'c3-boots',name:'Thaw-Walker Boots',detail:'Replaceable cleats and waxed seams. A map that says snow is no help when the road has become water.',type:'Gear',slot:'Boots',rarity:'Rare',icon:'boots',armor:4,bonus:{DEX:5,VIT:2},level:8,value:100},
+  {id:'c3-gloves',name:'Rationwright’s Gloves',detail:'Oren’s insulated work gloves. The left palm has a repair the old quartermaster refused to pay for.',type:'Gear',slot:'Gloves',rarity:'Rare',icon:'hand',armor:4,bonus:{STR:3,INT:3},level:9,value:125},
+  {id:'c4-suncrystal',name:'Suncrystal',detail:'An unbound mineral lens from the ward stores. No voice answers when it is held to the light.',type:'Materials',rarity:'Uncommon',icon:'gem',value:22},
+  {id:'c4-coat',name:'Ward Linen Mantle',detail:'Washable linen over articulated glass scales. The release fastenings are within the wearer’s reach.',type:'Gear',slot:'Chest',rarity:'Rare',icon:'mail',armor:22,bonus:{VIT:5,SPI:3},level:11,value:240},
+  {id:'c4-cowl',name:'Prismworker’s Visor',detail:'A smoked lens under a stitched linen brow. It protects the eyes without hiding the person behind them.',type:'Gear',slot:'Head',rarity:'Rare',icon:'helmet',armor:6,bonus:{INT:4,SPI:3},level:11,value:145},
+  {id:'c4-boots',name:'Infirmary Softsteps',detail:'Quiet soles, reinforced toes, no brass heels. The night watch should not wake every bed it passes.',type:'Gear',slot:'Boots',rarity:'Rare',icon:'boots',armor:5,bonus:{DEX:5,SPI:3},level:11,value:150},
+  {id:'c4-ring',name:'The Two-Sided Ring',detail:'A wardworker’s reversible lens. A dark face for glare, a pale face for shadow; each reveals what the other cannot.',type:'Gear',slot:'Ring I',rarity:'Rare',icon:'ring',bonus:{SPI:6,DEX:4},level:11,value:175},
   {id:'recall-docket',name:'The Countermand Docket',detail:'A recall of the Covenant’s outstanding commissions. The author and command remain in evidence; the destinations and intended victims do not travel in this copy.',type:'Quest',rarity:'Rare',icon:'scroll',value:0},
   {id:'handover-book',name:'The Unclosed Shift Book',detail:'Duties, release instructions and room for a correction. Naima keeps the patient list at the hospice. This copy contains no names to sell.',type:'Quest',rarity:'Rare',icon:'scroll',value:0},
   {id:'channel-docket',name:'The Corrected Docket',detail:'Field letters and a working correction, not a command to fill an empty seat. The patient names have been removed from this copy.',type:'Quest',rarity:'Rare',icon:'scroll',value:0},
@@ -52,11 +62,16 @@ const definitions: Item[] = [
 export const ITEMS: Record<string, Item> = Object.fromEntries(definitions.map(i => [i.id, i]))
 export const RARITY: Record<Rarity,string> = { Common:'#d3d6cf', Uncommon:'#a5dd9e', Rare:'#8bc5ee', Epic:'#c8a6ef', Legendary:'#efbe74', Mythic:'#f58da8' }
 export const SHOP = ['hp','mp','cleanse','buckler','cowl','focus','boots','brigandine','edge']
-export const RECIPES = [
+export type Recipe = {id:string;name:string;result:string;count:number;gold:number;needs:Record<string,number>;after?:string}
+export const RECIPES:readonly Recipe[] = [
   { id:'tonic', name:'Brew Crimson Tonics', result:'hp', count:2, gold:6, needs:{ herb:2 } },
   { id:'azure', name:'Brew Azure Tonics', result:'mp', count:2, gold:6, needs:{ herb:1, essence:1 } },
   { id:'weapon', name:'Temper a Veil-Touched Armament', result:'edge', count:1, gold:38, needs:{ ore:3, essence:2 } },
   { id:'armor', name:'Forge Guard’s Brigandine', result:'brigandine', count:1, gold:32, needs:{ ore:3 } },
   { id:'clasp', name:'Inlay a Runeclasp Focus', result:'focus', count:1, gold:19, needs:{ ore:1, essence:2 } },
-  { id:'raincoat', name:'Weave a Rainkeeper Mantle', result:'rainmantle', count:1, gold:85, needs:{ 'archive-bronze':3, essence:2 } }
-] as const
+  { id:'raincoat', name:'Weave a Rainkeeper Mantle', result:'rainmantle', count:1, gold:85, needs:{ 'archive-bronze':3, essence:2 } },
+  {id:'c3-forge',name:'Reforge an Uncommanded Armament',result:'oathsteel',count:1,gold:105,needs:{'c3-froststeel':4,ore:2},after:'q20'},
+  {id:'c3-tailor',name:'Line a Relaykeeper’s Mantle',result:'c3-coat',count:1,gold:75,needs:{'c3-froststeel':3,essence:2},after:'q17'},
+  {id:'c4-forge',name:'Recast an Unbound Armament',result:'release-edge',count:1,gold:150,needs:{'c4-suncrystal':4,ore:2},after:'q25'},
+  {id:'c4-tailor',name:'Fit a Ward Linen Mantle',result:'c4-coat',count:1,gold:100,needs:{'c4-suncrystal':3,essence:2},after:'q22'},
+]

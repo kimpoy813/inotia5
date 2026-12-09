@@ -21,12 +21,13 @@ describe('local asset integration contract',()=>{
       const bytes=readFileSync(path);expect(bytes.subarray(1,4).toString()).toBe('PNG')
       expect([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],path).toEqual(assetDimensions(asset));count++
     }
-    expect(count).toBe(603)
+    expect(count).toBe(619)
   })
   test('all hero combinations, enemies, regions and exact item/ability IDs resolve',()=>{
     for(const classId of CLASSES)for(let dye=0;dye<6;dye++)for(let skin=0;skin<4;skin++)for(let style=0;style<2;style++)expect(humanAsset({classId,dye,skin,style})).toBeDefined()
     for(const id of Object.keys(ENEMIES))expect(assetRef('enemy',id)).toBeDefined()
     for(const id of Object.keys(MAPS) as (keyof typeof MAPS)[])expect(terrainAsset(id)).toBeDefined()
+    for(const m of Object.values(MAPS))for(const f of m.features)if(f.icon)expect(variantAsset('features',f.icon),`${m.id}/${f.id}`).toBeDefined()
     for(const id of Object.keys(ITEMS))expect(assetRef('items',id)).toBeDefined()
     for(const id of Object.keys(SKILLS))expect(assetRef('skills',id)).toBeDefined()
   })
@@ -75,7 +76,7 @@ describe('authored native cells and cosmetic mappings',()=>{
     }
   })
   test('new expansion poses have transparent cell margins, including raised weapons and phase silhouettes',()=>{
-    for(const asset of [ART.human.oren,ART.enemy.covenantScout,ART.enemy.ashbound,ART.enemy.executioner,ART.human.naima,ART.enemy.sunward,ART.enemy.votive,ART.enemy.inquisitor,ART.enemy['inquisitor-phase-2'],ART.enemy['inquisitor-phase-3']]){
+    for(const asset of [ART.human.oren,ART.enemy.covenantScout,ART.enemy.ashbound,ART.enemy.executioner,ART.human.naima,ART.enemy.sunward,ART.enemy.votive,ART.enemy.inquisitor,ART.enemy['inquisitor-phase-2'],ART.enemy['inquisitor-phase-3'],ART.enemy.frostHound,ART.enemy.iceWraith,ART.enemy.radiantHusk,ART.enemy.prismGuard]){
       const {width,height,rgba}=rgbaPng(readFileSync(`public${asset.url}`)),[cw,ch]=asset.cell
       for(let y=0;y<height;y+=ch)for(let x=0;x<width;x+=cw){
         const alpha=(dx:number,dy:number)=>rgba[((y+dy)*width+x+dx)*4+3]

@@ -1,4 +1,4 @@
-import source from '../../public/art/redesign/manifest.json'
+import source from 'virtual:runtime-art'
 import { npcLook, type Look } from '../data/npcs'
 import { personaId } from '../data/chronicle'
 import type { Facing, RegionId } from './types'

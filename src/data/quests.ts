@@ -1,3 +1,4 @@
+import { SUPPORT_QUESTS } from './chapterSupplies'
 import { AFTERMATH_QUESTS } from './aftermath'
 import { CHAPTER_FOUR } from './chapterFour'
 import { CHAPTER_THREE } from './chapterThree'
@@ -37,7 +38,7 @@ const definitions: Quest[] = [
   { id:'side-lyra',title:'What the Light Carries',detail:'Lyra believes the Hollowwood wisps carry erased voices rather than curses. Release two of them so she can listen without the Synod deciding who deserves to be heard.',category:'Side',giver:'lyra',end:'lyra',after:'q7',xp:135,gold:68,prize:'focus',
     objectives:[obj('kill','wisp',2,'Release the restless Veil Wisps','forest')],begin:'One of them knows the street where I grew up. The Synod calls that temptation. I call it a reason to listen. Break the binding gently if you can.',finish:['A woman asked whether her garden still had pears. Not for revenge. Not salvation. Pears. I am writing down the address. We will tell her if we find it.'] },
 ]
-export const QUEST_LIST = [...definitions, ...CHAPTER_TWO, ...CHAPTER_THREE, ...CHAPTER_FOUR, ...AFTERMATH_QUESTS]
+export const QUEST_LIST = [...definitions, ...CHAPTER_TWO, ...CHAPTER_THREE, ...CHAPTER_FOUR, ...AFTERMATH_QUESTS,...SUPPORT_QUESTS]
 export const QUESTS:Record<string,Quest> = Object.fromEntries(QUEST_LIST.map(q=>[q.id,q]))
 // Existing release saves used the same version and ended before this quest existed.
 export function restoreChapterEntry(s:Save) {

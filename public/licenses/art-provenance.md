@@ -10,7 +10,7 @@ The candidate pack was not accepted wholesale as a quality upgrade. The 538 non-
 
 ## Current local pixel library
 
-`public/art/redesign/manifest.json` describes **603 PNGs**:
+`public/art/redesign/manifest.json` describes **619 PNGs**:
 
 | Category | PNGs |
 | --- | ---: |
@@ -19,16 +19,16 @@ The candidate pack was not accepted wholesale as a quality upgrade. The 538 non-
 | Enemy atlases, including two extra Inquisitor phase sheets | 24 |
 | Regional terrain sheets | 14 |
 | Props, three variants per kind | 90 |
-| Features, three variants per kind | 72 |
-| Item icons | 48 |
+| Features, including two bespoke III–IV workstations | 74 |
+| Item icons, including ten regional III–IV items | 58 |
 | Skill icons | 36 |
 | Cosmetic effect strips | 14 |
 | Optional UI atlas | 1 |
-| **Total** | **603** |
+| **Total** | **619** |
 
 The 24 Chapter III additions comprise Oren, three enemies, three terrain sheets, twelve prop variants and five item icons. The 38 Chapter IV additions comprise Naima, five enemy atlases (three creature types plus two Inquisitor phase sheets), three terrain sheets, twelve prop variants, twelve feature variants and five item icons. The library and procedural fallbacks are authored in `src/game/peopleArt.ts`, `pixels.ts`, `covenantArt.ts`, `testamentArt.ts`, `creatureDetails.ts`, `itemArt.ts`, `effectArt.ts` and related modules. `scripts/refine-atlases.mjs` is an explicit authoring/export tool, not a build step. These are programmatically drawn pixel assets; neither structural validation nor refinement makes them hand-painted or certifies commercial art quality.
 
-The 1.5.1 reconciliation adds only two selectively authored 24×24 icons: `recall-docket` (redacted charcoal dispatch/carbon with a copper counterseal) and `handover-book` (stitched shift ledger, correction slip and spare pencil). Their source is `itemArt.ts`; both were inspected at native size and exported explicitly, not generated at build time or counted as human-approved production mappings. The existing 601 library files were not regenerated.
+The current optional-content increment adds ten selectively authored 24×24 item icons (`c3-froststeel`, `c3-coat`, `c3-cowl`, `c3-boots`, `c3-gloves`, `c4-suncrystal`, `c4-coat`, `c4-cowl`, `c4-boots`, `c4-ring`), four native creature atlases (`frostHound`, `iceWraith`, `radiantHusk`, `prismGuard`) and two 48×48/56×48 workstation features (`payCounter`, `rakingBench`). Their source is `supportArt.ts`, `supportFeatures.ts` and the existing item drawing code. They were inspected at native size and exported explicitly, not generated at build time or counted as human-approved production mappings. The earlier 1.5.1 reconciliation adds only two selectively authored 24×24 icons: `recall-docket` (redacted charcoal dispatch/carbon with a copper counterseal) and `handover-book` (stitched shift ledger, correction slip and spare pencil). Their source is `itemArt.ts`; both were inspected at native size and exported explicitly, not generated at build time or counted as human-approved production mappings. The existing 601 library files were not regenerated.
 
 Some exported scenery/terrain incorporates the locally bundled CC0 adaptations listed in **[open-pixel-art.md](open-pixel-art.md)**. Those upstream sources and attributions still apply. The optional UI atlas, project-specific additions and generated illustrations are not being assigned the CC0 licence of those third-party packs by this notice.
 

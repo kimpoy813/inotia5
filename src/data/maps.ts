@@ -4,7 +4,7 @@ export const TILE = 16
 export type Ground = 'grass' | 'path' | 'stone' | 'water' | 'bridge' | 'moss' | 'wall' | 'slate' | 'snow' | 'abyss' | 'cobbles' | 'marble' | 'grate'
 export type Decor = 'pine' | 'oak' | 'rock' | 'house' | 'fence' | 'bush' | 'lamp' | 'well' | 'column' | 'arch' | 'crystal' | 'banner' | 'crate' | 'lily' | 'wardhall' | 'balcony' | 'stall' | 'skiff' | 'shelf' | 'bell' | 'organ' | 'lift' | 'oathhall' | 'wrappedbell' | 'trainingrack' | 'brazier' | 'hospice' | 'glassspire' | 'vesselbed' | 'lensbench'
 export type Prop = Point & { kind: Decor; variant: number; solid?: boolean }
-export type Feature = Point & { id: string; name: string; kind: 'npc' | 'exit' | 'loot' | 'shrine' | 'inspect' | 'rune' | 'chest'; to?: { region: RegionId; x: number; y: number }; needs?: string; item?: string; palette?: number; entry?: 'hidden' | 'warned'; icon?: string; when?:{flag:string;is:string} }
+export type Feature = Point & { id: string; name: string; kind: 'npc' | 'exit' | 'loot' | 'shrine' | 'inspect' | 'rune' | 'chest'; to?: { region: RegionId; x: number; y: number }; needs?: string; item?: string; qty?:number; palette?: number; entry?: 'hidden' | 'warned'; icon?: string; when?:{flag:string;is:string} }
 export type Spawn = Point & { id: EnemyId; key: string; entry?: 'hidden' | 'warned'; needs?:string; when?:{flag:string;is:string} }
 export type MapDef = { id: RegionId; name: string; sub: string; w: number; h: number; seed: number; tiles: Ground[]; blocked: boolean[]; props: Prop[]; features: Feature[]; spawns: Spawn[] }
 export const coord = (x: number, y: number): Point => ({ x: Math.round((x + .5) * TILE), y: Math.round((y + .5) * TILE) })
@@ -247,6 +247,7 @@ const pilgrim=(()=>{
   const {rect,road,prop,feature,exit,spawn,flora,finish}=build('pilgrim','Aurel Reach','A door outside the register',64,42,1847,'grass')
   rect(0,0,64,6,'wall');rect(5,9,54,22,'cobbles');rect(20,17,13,11,'marble')
   road([[3,28],[13,27],[26,25],[39,24],[55,16]],2,'stone')
+  road([[23,27],[23,25],[25,24],[25,20]],1.8,'cobbles')
   rect(9,31,45,5,'water');rect(17,30,4,7,'bridge');rect(43,30,4,7,'bridge')
   road([[18,37],[28,37],[46,37],[52,36]],1.8,'path')
   prop('hospice',15,17,0,true);prop('hospice',39,16,1,true);prop('hospice',53,11,2,true)
@@ -315,6 +316,37 @@ const annex=(()=>{
 covenant.features.push({id:'to-pilgrim',name:'Pilgrim Road · Aurel Reach',kind:'exit',...coord(49,25),to:{region:'pilgrim',...coord(5,28)},needs:'q21'})
 // A single new exit; the original capital and all eight legacy collision grids are intact.
 capital.features.push({id:'to-covenant',name:'Northern Road · Covenant Outpost',kind:'exit',...coord(50,7),to:{region:'covenant',...coord(6,33)},needs:'q16'})
+// Optional III/IV workshops and records. No old geometry/foliage or spawn key changes.
+covenant.features.push(
+  {id:'c3-pay-counter',name:'Refuge Pay Counter',kind:'inspect',...coord(23,28),icon:'payCounter',needs:'c3-side-testimony'},
+  {id:'c3-steel-a',name:'Confiscated Froststeel',kind:'chest',...coord(38,32),item:'c3-froststeel',qty:4},
+  {id:'c3-ore',name:'Relay Repair Iron',kind:'chest',...coord(34,32),item:'ore',qty:2},
+  {id:'c3-boots-cache',name:'Quartermaster’s Boot Locker',kind:'chest',...coord(15,23),item:'c3-boots'},
+)
+training.features.push(
+  {id:'c3-winter-ledger',name:'Ration Issue Ledger',kind:'inspect',...coord(18,12),icon:'book',needs:'c3-side-testimony'},
+  {id:'c3-steel-b',name:'Cold Forge Stock',kind:'chest',...coord(24,15),item:'c3-froststeel',qty:3},
+  {id:'c3-dust',name:'Relay Insulation Stock',kind:'chest',...coord(9,18),item:'essence',qty:2},
+  {id:'c3-hood',name:'Night Watch Locker',kind:'chest',...coord(45,9),item:'c3-cowl'},
+)
+covenant.spawns.push({id:'frostHound',key:'c3-hound-west',...coord(34,34),needs:'c3-side-testimony'},{id:'frostHound',key:'c3-hound-east',...coord(40,34),needs:'c3-side-testimony'})
+training.spawns.push({id:'iceWraith',key:'c3-wraith-ledger',...coord(15,13),needs:'c3-side-testimony'},{id:'iceWraith',key:'c3-wraith-store',...coord(24,17),needs:'c3-side-testimony'})
+pilgrim.features.push(
+  {id:'c4-crystal-a',name:'Unbound Ward Lenses',kind:'chest',...coord(39,38),item:'c4-suncrystal',qty:4},
+  {id:'c4-ore',name:'Pump Repair Stock',kind:'chest',...coord(25,38),item:'ore',qty:2},
+  {id:'c4-boots-cache',name:'Night Shift Locker',kind:'chest',...coord(34,20),item:'c4-boots'},
+)
+sanctuary.features.push(
+  {id:'c4-erased-chart',name:'The Erased Ward Chart',kind:'inspect',...coord(46,23),icon:'book',needs:'c4-side-testimony'},
+  {id:'c4-dust',name:'Lamp Insulation Stock',kind:'chest',...coord(10,22),item:'essence',qty:2},
+  {id:'c4-visor',name:'Lensworker’s Locker',kind:'chest',...coord(41,10),item:'c4-cowl'},
+)
+annex.features.push(
+  {id:'c4-raking-bench',name:'Raking-Light Copy Bench',kind:'inspect',...coord(47,36),icon:'rakingBench',needs:'c4-side-testimony'},
+  {id:'c4-crystal-b',name:'Discarded Calibration Lenses',kind:'chest',...coord(50,32),item:'c4-suncrystal',qty:3},
+)
+sanctuary.spawns.push({id:'radiantHusk',key:'c4-husk-basin',...coord(48,24),needs:'c4-side-testimony'},{id:'radiantHusk',key:'c4-husk-stores',...coord(11,23),needs:'c4-side-testimony'})
+annex.spawns.push({id:'prismGuard',key:'c4-prism-bench',...coord(47,34),needs:'c4-side-testimony'})
 export const MAPS: Record<RegionId,MapDef> = { village,road,forest,spire,pass,capital,archive,bellvault,covenant,training,witness,pilgrim,sanctuary,annex }
 export function tileBlocked(map:MapDef,x:number,y:number,gate=false) {
   if(x<1||y<1||x>=map.w-1||y>=map.h-1)return true

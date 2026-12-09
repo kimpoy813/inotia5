@@ -1,3 +1,4 @@
+import { SUPPORT_QUESTS } from '../data/chapterSupplies'
 import { AFTERMATH_QUESTS, RECALL_OPENING, chapterComplete, recallRecorded, restoreAftermathEntries, restoreAftermathState } from '../data/aftermath'
 import { LYRA_REFUSAL, RELAY_RETURNS, RELAY_SOURCES, RETURN_LABELS, SOURCE_LABELS, TESTAMENT_ART, restoreTestamentState, sanctuaryRoute, testamentAccountable, testamentCare } from '../data/chapterFour'
 import { COVENANT_ORDER_LINES } from '../data/chapterThree'
@@ -355,7 +356,7 @@ export class Game {
     if(basic&&this.random()>d.accuracy){this.render({x:b.x,y:b.y,kind:'text',color:'#c6c5b8',text:'MISS'});return 0}
     const attack=(magic?d.magical:d.physical)*(1+(a.effects.might?.strength??0))*(b.vulnerable>this.time?1.32:1)
     const defense=(magic?e.resist:e.armor)*(1-(b.effects.sunder?.strength??0))
-    const braced=b.foe==='bailiff'&&b.warning?.pattern==='sweep'&&angularDistance(b.warning.angle,Math.atan2(a.y-b.y,a.x-b.x))<1.17
+    const braced=(b.foe==='bailiff'||b.foe==='prismGuard')&&b.warning?.pattern==='sweep'&&angularDistance(b.warning.angle,Math.atan2(a.y-b.y,a.x-b.x))<1.17
     if(braced)this.render({x:b.x,y:b.y,kind:'text',color:'#f2bf83',text:'GUARD'})
     return this.deal(b,damage(attack,power*(braced?(magic ? .65 : .36):1),defense,{variance:.92+this.random()*.16,crit,critPower:d.critPower,resistance:magic?e.resist*.004:0}),crit?'#ffe098':'#fff2d7',crit,a)
   }
@@ -685,6 +686,9 @@ export class Game {
     if(this.save.quests[q.id]||q.after&&this.save.quests[q.after]?.state!=='done')return false
     this.save.quests[q.id]={state:'active',progress:q.objectives.map(()=>0)}
     if(q.category==='Main')this.save.tracked=q.id
+    // Optional encounters appear when their work is accepted, even without leaving
+    // the current map. Existing encounter permissions/spawn keys are untouched.
+    if(SUPPORT_QUESTS.some(side=>side.id===q.id))for(const spawn of this.map.spawns)if(spawn.needs===q.id&&this.onRoute(spawn)&&!this.enemies.some(a=>a.key===spawn.key))this.spawn(spawn)
     for(const ob of q.objectives){
       if(ob.event==='collect'&&ob.target)this.mark('collect',ob.target,countItem(this.save.bag,ob.target),false,q.id)
       if(ob.event==='recruit'&&this.save.companions[ob.target as CompanionId])this.mark('recruit',ob.target,1,false,q.id)
@@ -783,6 +787,24 @@ export class Game {
       const response=this.save.flags['testament-handover']==='stay'?'The volunteers keep the hospice open. A small escort will carry the protocol; fewer hands can travel to the citadel. Patients who want to leave may still go.':'The volunteers will accompany a staffed convoy. Patients may take city beds instead; no one is put on a road by decree. The hospice will close its ordinary wards for the departure, and the travelling party accepts responsibility for more people.'
       this.say('naima',[response,this.save.flags['testament-safe']===false?'The earlier relocation is not crossed out. Preparing a safer handover now does not make the interrupted care disappear.':'The handover records a working ward, not a miracle without a maintenance bill.',...q.finish,{speaker:'chronicle',text:'Chapter IV is complete. Chapters V–VII and the three full-campaign endings are not yet playable. The recall and handover remain in this save for the continuation.'}],[],'Chapter IV complete · The Channel’s Testament',TESTAMENT_ART)
     }else this.say(q.end,q.finish,[],q.title)
+  }
+  private correctSideRecord(id:string){
+    const northern=id==='c3-pay-counter',quest=northern?'c3-side-testimony':'c4-side-testimony',q=this.save.quests[quest]
+    const title=QUESTS[quest].title,art=northern?'/art/chapters/covenant.webp':TESTAMENT_ART
+    if(!q)return
+    if(q.state==='done'||q.progress[1]){this.say('hero',[northern?'The correction retains all six unpaid nights. Bring the account to Oren; finding an error is not the same as paying what is owed.':'The impressions have been copied without heat. Take the correction to Naima. The original belongs to the patient.'],[],title,art);return}
+    if(!q.progress[0]){this.say('hero',[northern?'Read the ration issue ledger in the west classroom first. This counter cannot tell us when the apprentices were due back.':'Examine the erased chart beside the sanctuary’s eastern basin first. Do not apply a treatment to evidence we have not seen.'],[],title,art);return}
+    const correct=()=>{
+      const state=this.save.quests[quest];if(!state||state.state==='done'||!state.progress[0]||state.progress[1])return
+      this.mark('puzzle',northern?'c3-pay-correction':'c4-chart-copy',1)
+      this.save.flags[northern?'echo:c3-pay-correction':'echo:chart-copy']=true
+      this.say('hero',[northern?'You use the issue date and the six-night allowance. The last column becomes “absence unaccounted for”; the unpaid balance stays. The machine cannot decide whether the apprentices deserted.':'You open the side shutter and cover the focusing lens. Shadows make the old indentations readable: “not measured.” No heat, no invented pain score. You leave the patient’s name out of the travelling copy.'],[],title,art);void this.persist()
+    }
+    this.say('hero',[northern?'The ledger allows six nights between issue and return. The counter stopped pay on the issue date. Its two settings ask which date establishes the debt.':'The ink was scraped away, but the pen left impressions. The bench offers a hot focused beam and a cool side shutter. A note warns that the ward paper scorches before the ink darkens.'],[
+      {label:northern?'Count six nights from the issue date':'Use cool light across the paper',run:correct},
+      {label:northern?'Treat the missing return stamp as desertion':'Concentrate the hot beam on the erasure',run:()=>this.say('hero',[northern?'An absent stamp cannot prove when somebody deserted. I will not turn a missing answer into a conviction. The issue date and the allowance are the facts we have.':'The edge begins to curl. You close the beam before it touches the writing. Use the side shutter; a sharper light is not always a better answer.'],[],title,art)},
+      {label:northern?'Leave the record unchanged for now':'Leave the chart sealed for now',run:()=>{}},
+    ],title,art)
   }
   private chooseCovenantRecall(){
     const q=this.save.quests.q27
@@ -975,6 +997,14 @@ export class Game {
       }})
     }
     for(const q of QUEST_LIST)if(q.category==='Side'&&q.giver===f.id&&!this.save.quests[q.id]&&(!q.after||this.save.quests[q.after]?.state==='done')&&(q.id!=='side-lyra'||this.save.companions.lyra))choices.push({label:`Ask about ${q.title}`,run:()=>this.say(f.id,[q.begin],[{label:'Accept quest',run:()=>{this.startQuest(q)}},{label:'Not now',run:()=>{}}],q.title)})
+    if(f.id==='oren'){
+      choices.push({label:'Use the refuge forge',run:()=>this.setPanel('forge')})
+      if(this.save.quests['c3-side-testimony']?.state==='done')lines.push('The first ration arrears have been claimed. I did not ask the families to come back here to collect them. The missing children are still missing. The debt was never theirs.')
+    }
+    if(f.id==='naima'){
+      choices.push({label:'Use the ward workshop',run:()=>this.setPanel('forge')})
+      if(this.save.quests['c4-side-testimony']?.state==='done')lines.push('I have corrected the zero. The original is with the patient; my name stays on both the error and its correction. No one gets to use the correction as a receipt for forgiveness.')
+    }
     if(f.id==='ren')lines=['I’ve kept the window light on. If you walk out with anything down there, I want it to know where the road ends.']
     if(f.id==='forge-city')lines=['Bronze from the archives tempers well. Beats putting your ear to it and asking what it’s for.']
     if(f.id==='corin'||f.id==='ren')choices.push({label:'Browse wares',run:()=>this.setPanel('shop')})
@@ -1003,11 +1033,13 @@ export class Game {
         if(!this.unlocked(f)){this.toast(f.id==='to-pass'?'Finish The Broken Seal to travel onward.':'The way is closed. Follow the main quest.','bad');return}
         if(f.to){this.loadMap(f.to.region,f.to);this.refresh()}return
       case 'shrine':this.recover();this.save.checkpoint={region:this.map.id,x:this.activeActor.x,y:this.activeActor.y};this.render({x:f.x,y:f.y,kind:'burst',color:'#f0e0a0',size:34,sound:'heal'});this.toast('Checkpoint restored · HP and MP replenished','good');void this.persist();return
-      case 'loot':case 'chest':
+      case 'loot':case 'chest':{
         if(!f.item)return
-        if(!add(this.save.bag,f.item)){this.toast('Inventory full','bad');return}
+        const quantity=f.qty??1
+        if(!add(this.save.bag,f.item,quantity)){this.toast('Inventory full','bad');return}
         if(f.kind==='chest'||ITEMS[f.item].type==='Quest')this.save.flags[`taken:${f.id}`]=true;else this.harvested.add(f.id)
-        this.mark('collect',f.item,1);this.render({x:f.x,y:f.y,kind:'loot',color:'#f2cf91',sound:'loot'});this.toast(`Acquired ${ITEMS[f.item].name}`,'good');void this.persist();return
+        this.mark('collect',f.item,quantity);this.render({x:f.x,y:f.y,kind:'loot',color:'#f2cf91',sound:'loot'});this.toast(`Acquired ${quantity>1?`${quantity} × `:''}${ITEMS[f.item].name}`,'good');void this.persist();return
+      }
       case 'rune': {
         if(this.gate||this.save.flags.runes){this.toast('The runes are already lit');return}
         if(f.id!==RUNES[this.runeIndex]){this.runeIndex=0;this.toast('The light fades. Read the inscription for the order.','bad');return}
@@ -1016,6 +1048,7 @@ export class Game {
         return
       }
       case 'inspect':{
+        if(f.id==='c3-pay-counter'||f.id==='c4-raking-bench'){this.correctSideRecord(f.id);return}
         if(f.id==='countermand-press'){this.chooseCovenantRecall();return}
         if(f.id==='ward-exits'){
           if(!this.save.quests.q28?.progress[0]){this.say('hero',['Read the voluntary rota first. We are checking whether the assigned night shift can release these doors without a keeper’s key.']);return}
@@ -1123,6 +1156,8 @@ export class Game {
       const source=RELAY_SOURCES.indexOf(String(this.save.flags['relay-source']) as typeof RELAY_SOURCES[number]),ret=RELAY_RETURNS.indexOf(String(this.save.flags['relay-return']) as typeof RELAY_RETURNS[number])
       text=`Feed: ${SOURCE_LABELS[Math.max(0,source)]} · Return: ${RETURN_LABELS[Math.max(0,ret)]}. Set Ward circuit / Any hand.`
     }
+    if(q.id==='c3-side-testimony'&&ob?.event==='puzzle')points=this.map.id==='covenant'?this.map.features.filter(f=>f.id==='c3-pay-counter'):[]
+    if(q.id==='c4-side-testimony'&&ob?.event==='puzzle')points=this.map.id==='annex'?this.map.features.filter(f=>f.id==='c4-raking-bench'):[]
     if(q.id==='q27'&&ob?.event==='puzzle')points=this.map.id==='training'?this.map.features.filter(f=>f.id==='countermand-press'):[]
     if(q.id==='q20'&&this.map.id==='witness'&&!this.gate){points=this.map.features.filter(f=>f.id==='witness-latch');text='Open the oath latch with Oren’s account'}
     if(region!==this.map.id){

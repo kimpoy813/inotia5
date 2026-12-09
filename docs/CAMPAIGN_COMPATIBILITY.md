@@ -19,7 +19,7 @@ The source kit remains unchanged under `docs/campaign/`. Its identifiers are spe
 | III | `q17`, `q18`, `q19`, `q20`, `q21`, **`q27`** | The recall and Veyra's undertaking |
 | IV | `q22`, `q23`, `q24`, `q25`, `q26`, **`q28`** | The wardkeepers' handover |
 
-The 26 original main quests and eight original side quests retain their objective arrays, end/giver identities, rewards and access gates. The new entries are **two different playable missions**, not aliases, empty completion markers or renamed old objectives. Main quest count is now **28**. Side quests are still **8**; the kit's missing additional III/IV side episodes are not filled by this change.
+The 26 original main quests and eight original side quests retain their objective arrays, end/giver identities, rewards and access gates. The new entries are **two different playable missions**, not aliases, empty completion markers or renamed old objectives. Main quest count is now **28**. Side quests are now **10**: the two optional III–IV testimony episodes described below are playable additions, not aliases of the reconciliation missions.
 
 The original `q21`→`q22` restoration and pilgrim-road gate remain intact. A new playthrough recommends the recall after `q21`, but an old in-progress IV save is not forced backward or stripped of sanctuary access. Newly loaded completed-IV saves acquire the unfinished missions. An existing active side/main tracker is preserved.
 
@@ -73,3 +73,16 @@ The proposed V return link to `synod-lab` must become an intentional reciprocal 
 - Existing III/IV tests now require the two new missions to remain pending after their older local conclusions; they retain every earlier reward, route and consequence assertion. The smallest-phone notice regression now completes the actual handover, not the earlier protocol decision.
 
 For executed totals and build fingerprints, see [the current review](REDESIGN_REVIEW.md). The production-art gate remains independent: two new item icons and passing tests are not human art acceptance, and the full 1,262-requirement release gate is still blocked.
+
+## Optional III–IV testimony and regional supplies
+
+`q17` and `q23` now also unlock ordinary side quests: **Six Nights Without Supper** (Oren, after `q17`) and **The Number They Wrote as Zero** (Naima, after `q23`). They are accepted at the map's usual giver; accepting neither completes nor rewrites a main objective. Existing saves simply see the option once its prerequisite is done.
+
+Each quest has an inspect stage followed by a two-step correction puzzle:
+
+1. **Six Nights Without Supper:** read the ration issue ledger in the training hall, then set the refuge pay counter. The wrong “desertion” reading is kept visible and can be retried or left unchanged.
+2. **The Number They Wrote as Zero:** examine the erased ward chart in the sanctuary, then copy it at the annex raking bench. A hot beam is refused explicitly; the cool shutter records “not measured”, keeps the patient's original and removes names from the travelling copy.
+
+Corrections only set flags (`echo:c3-pay-correction`, `echo:chart-copy`) and complete the side quest. They do not modify `covenant-trust`, `covenant-proof`, `covenant-witness`, `witness-backed`, `testament-method`, `testament-custody`, `testament-safe` or `testament-accountable`. Rewards are one-time, protected gloves/ring plus the ordinary experience and gold. Each chapter has seven quest-gated spawns, fixed regional caches with 4 + 3 material units, two ore, two essence and a head/boots cache.
+
+Four regional workshop patterns use the same forge UI as existing recipes: `c3-forge`, `c3-tailor`, `c4-forge`, `c4-tailor`. The forge shows current material counts, prerequisites and regional workshop titles. The fixed material caches in each chapter are verified to fund both its patterns without depending on enemy drops; the tenth overall recipe is not yet defined. The two new enemy encounters are ordinary regional foes, not bosses; **no new chapter, ending or V–VII content is implied.**

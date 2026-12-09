@@ -6,9 +6,9 @@ Branch: `arena/c515d3e1-inotia5` · base: `c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2
 
 ## Delivery boundary
 
-**Chapters I–IV are playable; the seven-chapter request is not complete.** Current content is **28 main quests, 8 side quests, 14 maps, 22 enemy types, 48 items, six classes and 36 skills**. Four chapter bosses have three phases. Tarek, Lyra and Veyra remain recruitable, with two active companions.
+**Chapters I–IV are playable; the seven-chapter request is not complete.** Current content is **28 main quests, 10 side quests, 14 maps, 26 enemy types, 58 items, four regional recipes, six classes and 36 skills**. Four chapter bosses have three phases. Tarek, Lyra and Veyra remain recruitable, with two active companions.
 
-This increment resolves the **main-quest identity conflict** between the existing III–IV saves and the later six-mission chapter specification. It does not finish the additional III–IV side/enemy/item/recipe scope, Chapters V–VII, the three campaign endings, final credits/completed-save free roam, production art or the full recorded-audio library. Test and asset counts are not evidence that those features exist.
+This increment resolves the **main-quest identity conflict** between the existing III–IV saves and the later six-mission chapter specification. It does not finish the remaining recipe scope, Chapters V–VII, the three campaign endings, final credits/completed-save free roam, production art or the full recorded-audio library. Test and asset counts are not evidence that those features exist.
 
 The default story is explicitly **unofficial fan continuity**, not canon or endorsement. An independent-world edition shares mechanics/save IDs and uses original names. No extracted franchise graphics, interface textures, dialogue or audio were added. See [provenance](../public/licenses/art-provenance.md) and [CC0 source credits](../public/licenses/open-pixel-art.md).
 
@@ -60,7 +60,7 @@ Both full browser suites below ran after the route fix. **The default build was 
 | Clean install | `npm ci --no-audit --no-fund`: passed, 58 packages |
 | Unit/contract suite | **108/108 passed**, ten files, four unchanged baseline snapshots and three additional frozen-contract tests |
 | Production-gate unit tests | **15/15 passed**, using isolated synthetic fixtures, not genuine approval records |
-| Image validation | **928 PNGs** structurally valid: 603 runtime-library + 325 candidate-expansion |
+| Image validation | **944 PNGs** structurally valid: 619 runtime-library + 325 candidate-expansion |
 | Proposed content validation | 15 graybox maps, 40 quests, 25 enemies and 50 items passed static validation; **not runtime integration** |
 | Default build | Strict TypeScript + Vite passed; **1,021 precache entries**, `veilbound-f7f0fe744812fa` |
 | Default full browser suite | **66/66 passed**, zero failures/skips/flaky retries, about 8.1 minutes |
@@ -94,7 +94,7 @@ The [historical 1.5.0 review](REDESIGN_REVIEW_1.5.0.md) preserves the detailed m
 
 | Library | Status |
 | --- | --- |
-| Runtime-library manifest | **603 PNGs:** 304 human appearances, 24 enemy/phase atlases, 14 terrain sheets, 90 props, 72 features, 48 item icons, 36 skill icons, 14 cosmetic effect strips and one old optional UI atlas |
+| Runtime-library manifest | **619 PNGs:** 304 human appearances, 24 enemy/phase atlases, 14 terrain sheets, 90 props, 74 features, 58 item icons, 36 skill icons, 14 cosmetic effect strips and one old optional UI atlas |
 | Expansion pack | **325 unapproved candidates**, imported without overwriting stronger runtime art or enabling blanket regeneration |
 | Legacy references | Two static 60×54 south-idle images; **not** completed Kiyan/Eara action rigs or portraits |
 | Touch textures | Eighteen authored programmatic textures, integrated/runtime-verified, human approval pending |

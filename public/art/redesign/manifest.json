@@ -4874,6 +4874,58 @@
       ],
       "frames": 9,
       "footPad": 3
+    },
+    "frostHound": {
+      "url": "/art/redesign/enemy/frostHound.png",
+      "cell": [
+        68,
+        54
+      ],
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "iceWraith": {
+      "url": "/art/redesign/enemy/iceWraith.png",
+      "cell": [
+        64,
+        74
+      ],
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "radiantHusk": {
+      "url": "/art/redesign/enemy/radiantHusk.png",
+      "cell": [
+        84,
+        76
+      ],
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "prismGuard": {
+      "url": "/art/redesign/enemy/prismGuard.png",
+      "cell": [
+        84,
+        84
+      ],
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "frames": 9,
+      "footPad": 3
     }
   },
   "terrain": {
@@ -6336,6 +6388,20 @@
         32,
         34
       ]
+    },
+    "payCounter-0": {
+      "url": "/art/redesign/features/payCounter-0.png",
+      "size": [
+        48,
+        48
+      ]
+    },
+    "rakingBench-0": {
+      "url": "/art/redesign/features/rakingBench-0.png",
+      "size": [
+        56,
+        48
+      ]
     }
   },
   "items": {
@@ -6670,6 +6736,76 @@
     },
     "handover-book": {
       "url": "/art/redesign/items/handover-book.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-froststeel": {
+      "url": "/art/redesign/items/c3-froststeel.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-coat": {
+      "url": "/art/redesign/items/c3-coat.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-cowl": {
+      "url": "/art/redesign/items/c3-cowl.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-boots": {
+      "url": "/art/redesign/items/c3-boots.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-gloves": {
+      "url": "/art/redesign/items/c3-gloves.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-suncrystal": {
+      "url": "/art/redesign/items/c4-suncrystal.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-coat": {
+      "url": "/art/redesign/items/c4-coat.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-cowl": {
+      "url": "/art/redesign/items/c4-cowl.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-boots": {
+      "url": "/art/redesign/items/c4-boots.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-ring": {
+      "url": "/art/redesign/items/c4-ring.png",
       "size": [
         24,
         24

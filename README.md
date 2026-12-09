@@ -72,19 +72,21 @@ Movement already runs continuously in the simulation; stale OS key-repeat after 
 
 | Area | Playable now | Full request |
 | --- | --- | --- |
-| Campaign | I–IV; **28 main + 8 side quests** | Seven chapters; 46 main + 16 side quests |
+| Campaign | I–IV; **28 main + 10 side quests** | Seven chapters; 46 main + 16 side quests |
 | Regions | **14 connected maps** | 23 finished regions |
 | Encounters | **22 enemy types; four three-phase bosses** | 41 enemy types; seven bosses |
 | Items | **48**, including twelve additive III–IV items | 86 |
 | Classes / party | Six classes, 36 skills, Tarek/Lyra/Veyra with two active companions | Preserved; later narrative resolutions unfinished |
-| Economy | Original shops, six recipes, ten equipment slots, enhancement to +3 | Ten additional recipes and full late-game balance still needed |
-| Art | 603 refined-library PNGs; eighteen integrated touch textures; retained stronger illustrations/scenery | 1,262 production requirements; **none fully human-approved** |
+| Economy | Original shops, six recipes plus four regional patterns, ten equipment slots, enhancement to +3 | Six further recipes and full late-game balance still needed |
+| Art | 619 refined-library PNGs; eighteen integrated touch textures; retained stronger illustrations/scenery | 1,262 production requirements; **none fully human-approved** |
 | Audio | Original Web Audio music/effects, mobile unlock/settings | Full original/licensed recorded music, ambience and SFX library unfinished |
 | Endings | Local chapter conclusions and persistent consequences | Dawn of Names, The Last Watch, The Silent Crown, credits and completed-save free roam unfinished |
 
 The level cap remains 100, but implemented content covers early progression, not level-100 endgame. Local chapter conclusions are not the final campaign endings.
 
-The two follow-up missions are not final campaign endings. They add a recall docket and a shift book, neither of which can be sold or consumed; full-bag rewards remain on the ground across travel/reload. The new decisions are recorded for the later siege, not used to claim that Chapter V already exists. Additional III–IV side quests, enemies, gear and recipes from the full work order are still outstanding.
+The two follow-up missions are not final campaign endings. They add a recall docket and a shift book, neither of which can be sold or consumed; full-bag rewards remain on the ground across travel/reload. The new decisions are recorded for the later siege, not used to claim that Chapter V already exists.
+
+Two optional III–IV testimony quests, **Six Nights Without Supper** and **The Number They Wrote as Zero**, are now playable: ten regional items, four workshop patterns, four native enemy atlases and two authored workshop features. Their corrections require deliberate ordered inspection and preserve the main chapter decisions. Six further recipes, later-chapter enemy variety, V–VII and the endings remain outstanding.
 
 ![The Mercy Annex running in Phaser](docs/review/checkpoint-1.5.0/annex.webp)
 

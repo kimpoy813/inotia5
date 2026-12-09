@@ -1,3 +1,5 @@
+import { supportFeature } from './supportFeatures'
+import { SUPPORT_CELLS, supportCreature } from './supportArt'
 import { ENEMIES, type EnemyId } from '../data/enemies'
 import { random, TILE, type Decor, type Ground, type MapDef } from '../data/maps'
 import { SPRITE_FRAMES, atlasCell, box, canvas, line, oval, poly, shade, type Ink } from './pixelInk'
@@ -348,8 +350,8 @@ export function propTexture(kind:Decor,v:number,region:MapDef['id']) {
   return a
 }
 export function enemyAtlas(id:EnemyId,phase=1){
-  const w=id==='inquisitor'?108:id==='sunward'?80:id==='votive'?80:id==='executioner'?92:id==='ashbound'?64:id==='covenantScout'?72:id==='hollow'?100:id==='warden'?86:id==='archiveHusk'?67:id==='siltmaw'||id==='bellwing'?62:id==='guardian'?54:48
-  const h=id==='inquisitor'?104:id==='sunward'?72:id==='votive'?66:id==='executioner'?88:id==='ashbound'?66:id==='covenantScout'?58:id==='hollow'?94:id==='warden'?88:id==='archiveHusk'?67:id==='guardian'?57:id==='skeleton'?53:id==='bailiff'?50:43,{a,c}=canvas(w*SPRITE_FRAMES,h*2)
+  const w=SUPPORT_CELLS[id]?.[0]??(id==='inquisitor'?108:id==='sunward'?80:id==='votive'?80:id==='executioner'?92:id==='ashbound'?64:id==='covenantScout'?72:id==='hollow'?100:id==='warden'?86:id==='archiveHusk'?67:id==='siltmaw'||id==='bellwing'?62:id==='guardian'?54:48)
+  const h=SUPPORT_CELLS[id]?.[1]??(id==='inquisitor'?104:id==='sunward'?72:id==='votive'?66:id==='executioner'?88:id==='ashbound'?66:id==='covenantScout'?58:id==='hollow'?94:id==='warden'?88:id==='archiveHusk'?67:id==='guardian'?57:id==='skeleton'?53:id==='bailiff'?50:43),{a,c}=canvas(w*SPRITE_FRAMES,h*2)
   for(let row=0;row<2;row++)for(let f=0;f<SPRITE_FRAMES;f++){
     atlasCell(c,w,h,f,row,()=>{if(row)c.scale(-1,1);drawEnemy(c,id,f,phase)})
   }
@@ -358,6 +360,7 @@ export function enemyAtlas(id:EnemyId,phase=1){
 function drawEnemy(c:Ink,id:EnemyId,f:number,phase:number){
   const d=ENEMIES[id],col=d.color,lo=shade(col,-55),mid=shade(col,-27),hi=shade(col,25),dk='#222534',r=random(89083+id.length*19),step=f>0&&f<5?[2,0,-2,0][f-1]:0, pulse=f===2||f===4?2:0, attack=f===5||f===6
   c.save();c.translate(0,f===7?1:0)
+  if(supportCreature(c,id,f)){c.restore();return}
   if(testamentCreature(c,id,f,phase)){c.restore();return}
   if(covenantCreature(c,id,f)){c.restore();return}
   switch(d.kind) {
@@ -511,6 +514,7 @@ function drawEnemy(c:Ink,id:EnemyId,f:number,phase:number){
 
 export const FEATURE_SIZE=32
 export function featureTexture(type:string,variant=0){
+  const supplied=supportFeature(type);if(supplied)return supplied
   const {a,c}=canvas(32,34);c.translate(16,27)
   if(testamentFeature(c,type,variant))return a
   switch(type){

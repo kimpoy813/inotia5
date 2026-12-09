@@ -3,10 +3,11 @@ import { createHash } from 'node:crypto'
 import { QUEST_LIST } from '../src/data/quests'
 import { ROLES } from '../src/data/classes'
 import { MAPS } from '../src/data/maps'
+import { SUPPLY_ITEMS, SUPPORT_RECIPES } from '../src/data/chapterSupplies'
 import { ITEMS, SHOP, RECIPES } from '../src/data/items'
 
 const legacyRegions=['village','road','forest','spire','pass','capital','archive','bellvault'] as const
-const expansionItems=new Set(['covenant-key','oathsteel','hearthpin','free-witness','sealed-writ','channel-docket','release-edge','handlamp','open-hand','wardglass','recall-docket','handover-book'])
+const expansionItems=new Set([...SUPPLY_ITEMS,'covenant-key','oathsteel','hearthpin','free-witness','sealed-writ','channel-docket','release-edge','handlamp','open-hand','wardglass','recall-docket','handover-book'])
 
 describe('pre-redesign mechanics contract (do not update to accommodate art)',()=>{
   test('all quest identities, objectives, rewards and gates are unchanged',()=>{
@@ -25,6 +26,6 @@ describe('pre-redesign mechanics contract (do not update to accommodate art)',()
     expect(hash).toMatchSnapshot()
   })
   test('item statistics and economy are unchanged',()=>{
-    expect({items:Object.values(ITEMS).filter(i=>!expansionItems.has(i.id)).map(({detail:_detail,...item})=>item),SHOP,RECIPES}).toMatchSnapshot()
+    expect({items:Object.values(ITEMS).filter(i=>!expansionItems.has(i.id)).map(({detail:_detail,...item})=>item),SHOP,RECIPES:RECIPES.filter(r=>!(SUPPORT_RECIPES as readonly string[]).includes(r.id))}).toMatchSnapshot()
   })
 })
