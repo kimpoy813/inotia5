@@ -1,5 +1,7 @@
 import type { Item, Rarity } from '../game/types'
 const definitions: Item[] = [
+  {id:'recall-docket',name:'The Countermand Docket',detail:'A recall of the Covenant’s outstanding commissions. The author and command remain in evidence; the destinations and intended victims do not travel in this copy.',type:'Quest',rarity:'Rare',icon:'scroll',value:0},
+  {id:'handover-book',name:'The Unclosed Shift Book',detail:'Duties, release instructions and room for a correction. Naima keeps the patient list at the hospice. This copy contains no names to sell.',type:'Quest',rarity:'Rare',icon:'scroll',value:0},
   {id:'channel-docket',name:'The Corrected Docket',detail:'Field letters and a working correction, not a command to fill an empty seat. The patient names have been removed from this copy.',type:'Quest',rarity:'Rare',icon:'scroll',value:0},
   {id:'release-edge',name:'The Unbound Armament',detail:'The Inquisitor’s prism, recut around an open joint. Its bearer chooses the form; no seal decides when their hand may let go.',type:'Gear',slot:'Weapon',rarity:'Legendary',icon:'sword',attack:46,value:465,bonus:{VIT:4,SPI:4,DEX:2},level:11},
   {id:'handlamp',name:'Naima’s Handlamp',detail:'A hooded oil lamp and a spare wick. It burns without a bound name, and without anyone’s permission.',type:'Gear',slot:'Accessory',rarity:'Rare',icon:'sun',armor:4,value:170,bonus:{VIT:5,SPI:4},level:10},

@@ -49,6 +49,14 @@ export function itemIconTexture(id:string){
     c.clearRect(0,0,24,24);poly(c,'#252835',[5,4,16,3,21,9,21,16,16,22,7,21,2,16,2,10]);poly(c,'#baa27c',[6,6,15,5,19,10,19,15,15,20,8,19,4,15,4,11]);poly(c,'#313340',[8,8,14,7,17,11,17,14,14,17,9,17,6,14,6,11])
     line(c,'#f2d6a2',5,10,7,7);box(c,'#4c4550',7,5,1,3);box(c,'#4c4550',11,4,1,3);box(c,'#4c4550',15,5,1,3)
   }
+  if(id==='recall-docket'){
+    // A charcoal carbon roll, three destination redactions and its copper counterseal.
+    c.clearRect(0,0,24,24);poly(c,'#252a34',[4,2,18,2,21,5,19,21,5,23,2,18]);poly(c,'#6b6970',[5,3,17,3,19,5,17,20,6,21,4,17]);poly(c,'#b8b2a2',[7,5,17,4,16,18,7,20]);line(c,'#e4d5b6',7,5,17,4);line(c,'#333640',8,8,15,7,2);line(c,'#333640',8,11,15,10,2);line(c,'#333640',8,14,13,13,2);box(c,'#92624c',14,15,6,6);box(c,'#d9b18a',15,16,3,2);line(c,'#50404b',16,19,19,17);line(c,'#aaa49b',3,4,5,19,2)
+  }
+  if(id==='handover-book'){
+    // A sewn teal shift book, open correction slip and second pencil, not another seal.
+    c.clearRect(0,0,24,24);poly(c,'#26313c',[3,4,16,2,20,5,20,20,7,23,3,20]);poly(c,'#547d77',[4,5,15,4,18,6,18,19,7,21,4,19]);poly(c,'#cfcaad',[7,6,16,5,16,18,8,19]);line(c,'#ece2bd',8,7,15,6);line(c,'#6e7c79',9,10,14,9);line(c,'#6e7c79',9,13,14,12);line(c,'#b68370',9,16,14,15);line(c,'#a9b49d',5,6,6,19);box(c,'#dad0ac',3,9,3,1);box(c,'#dad0ac',3,15,3,1);line(c,'#314455',18,4,21,18,3);line(c,'#d4aa69',18,4,21,18);box(c,'#ede1bd',20,19,2,2)
+  }
   if(id==='channel-docket'){
     c.clearRect(0,0,24,24);poly(c,'#253140',[3,4,16,2,21,6,20,20,6,23,2,18]);poly(c,'#6c8d88',[4,5,15,4,19,7,18,18,6,21,4,17]);poly(c,'#cdbf96',[7,5,15,4,18,7,17,17,8,19]);line(c,'#efe0b0',8,6,14,5);line(c,'#546d72',9,9,15,8);line(c,'#b37c71',9,12,15,10);line(c,'#546d72',9,14,14,13);box(c,'#d2b17c',3,15,5,3);box(c,'#42465c',16,5,3,4)
   }

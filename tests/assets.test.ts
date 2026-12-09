@@ -21,7 +21,7 @@ describe('local asset integration contract',()=>{
       const bytes=readFileSync(path);expect(bytes.subarray(1,4).toString()).toBe('PNG')
       expect([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],path).toEqual(assetDimensions(asset));count++
     }
-    expect(count).toBe(601)
+    expect(count).toBe(603)
   })
   test('all hero combinations, enemies, regions and exact item/ability IDs resolve',()=>{
     for(const classId of CLASSES)for(let dye=0;dye<6;dye++)for(let skin=0;skin<4;skin++)for(let style=0;style<2;style++)expect(humanAsset({classId,dye,skin,style})).toBeDefined()

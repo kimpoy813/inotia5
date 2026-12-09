@@ -6,7 +6,7 @@ import { MAPS } from '../src/data/maps'
 import { ITEMS, SHOP, RECIPES } from '../src/data/items'
 
 const legacyRegions=['village','road','forest','spire','pass','capital','archive','bellvault'] as const
-const expansionItems=new Set(['covenant-key','oathsteel','hearthpin','free-witness','sealed-writ','channel-docket','release-edge','handlamp','open-hand','wardglass'])
+const expansionItems=new Set(['covenant-key','oathsteel','hearthpin','free-witness','sealed-writ','channel-docket','release-edge','handlamp','open-hand','wardglass','recall-docket','handover-book'])
 
 describe('pre-redesign mechanics contract (do not update to accommodate art)',()=>{
   test('all quest identities, objectives, rewards and gates are unchanged',()=>{

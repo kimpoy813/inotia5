@@ -1,3 +1,4 @@
+import { legacyFourthEnd } from './fixtures/aftermath'
 import { test,expect,type Page } from '@playwright/test'
 import { testamentEntry } from './fixtures/testament'
 import type { Save } from '../src/game/types'
@@ -210,15 +211,16 @@ for(const [width,height] of [[844,390],[320,568]] as const){
 test('a chapter completion notice cannot cover menus or controls on the smallest portrait layout',async({browser},info)=>{
   const context=await browser.newContext({baseURL:'http://localhost:4317',viewport:{width:320,height:568},isMobile:true,hasTouch:true})
   try{
-    const page=await context.newPage(),save=advanceTo(testamentEntry('knight','signed','Story'),25)
+    const page=await context.newPage(),save=legacyFourthEnd('knight','relay','commons','signed',false,'Story')
+    save.quests.q28={state:'active',progress:[1,1,0]};save.tracked='q28'
     save.region='pilgrim';Object.assign(save,coord(25,23));save.flags['testament-method']='relay';save.settings.motion=false
     await seed(page,save)
     await page.locator('.classic-touch').evaluate(el=>{for(const [key,value] of Object.entries({l:12,r:12,t:24,b:20}))(el as HTMLElement).style.setProperty(`--safe-${key}`,`${value}px`)})
     await page.getByRole('button',{name:'Talk Naima · Hospitaller',exact:true}).tap()
-    const decision=page.getByRole('button',{name:'Decide who holds the release instructions',exact:true})
+    const decision=page.getByRole('button',{name:'Plan the wardkeepers’ handover',exact:true})
     await expect(decision).toBeVisible();await decision.tap()
     for(let i=0;i<8;i++){const next=page.locator('.story-panel').getByRole('button',{name:/^(Continue|Return)$/});if(!await next.count())break;await next.tap()}
-    await page.getByRole('button',{name:'Publish a commons of release instructions',exact:true}).tap()
+    await page.getByRole('button',{name:'Keep the hospice open; send a small escort',exact:true}).tap()
     for(let i=0;i<12&&await page.locator('.story-panel').isVisible();i++){const next=page.locator('.story-panel').getByRole('button',{name:/^(Continue|Return)$/});if(!await next.count())break;await next.tap()}
     await expect(page.locator('.chapter-cleared')).toContainText('Chapter IV complete')
     await expect(page.locator('.toast').filter({hasText:'Quest complete'})).toHaveClass(/sr-only/)

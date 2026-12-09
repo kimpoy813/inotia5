@@ -1,3 +1,4 @@
+import { chapterComplete } from '../data/aftermath'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, BookOpen, Check, ChevronRight, Compass, Feather, Sparkles } from 'lucide-react'
 import { CHAPTERS, CHAPTER_PLAN, ECHOES, PEOPLE, isEchoFound, isPersonMet, narrativeRecord } from '../data/chronicle'
@@ -13,7 +14,7 @@ import { Button } from './ui'
 
 export function ChronicleMenu({save,onNew,onChapterTwo,onContinue,onRead}:{save?:Save;onNew:()=>void;onChapterTwo:()=>void;onContinue:()=>void;onRead:()=>void}) {
   return <><div className="chronicle-edition"><span className="eyebrow">{EDITION_LABEL}</span><p>{EDITION_NOTICE}</p></div><div className="chapters-grid">{CHAPTERS.map(c=>{
-    const complete=save?.quests[c.last]?.state==='done',started=c.id===1?!!save:c.id===2?!!save?.quests.q11||save?.quests.q10?.state==='done':c.id===3?!!save?.quests.q17||save?.quests.q16?.state==='done':!!save?.quests.q22||save?.quests.q21?.state==='done'
+    const complete=!!save&&chapterComplete(save,c.id),started=c.id===1?!!save:c.id===2?!!save?.quests.q11||save?.quests.q10?.state==='done':c.id===3?!!save?.quests.q17||save?.quests.q16?.state==='done':!!save?.quests.q22||save?.quests.q21?.state==='done'
     const state=complete?'Complete':started?'In progress':c.id===1?'Available':c.id===3?'After Chapter II':c.id===4?'After Chapter III':'New chapter'
     return <article className="chapter-detail-card" key={c.id} style={{'--chapter-image':`url(${c.art})`} as CSSProperties}>
       <div className="chapter-card-art"><span className="chapter-numeral">{c.numeral}</span></div>

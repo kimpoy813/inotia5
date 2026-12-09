@@ -175,7 +175,9 @@ test('portrait touch: the full roster and game menus remain reachable',async({br
   await page.getByRole('button',{name:'Learn',exact:true}).click()
   await expect(page.locator('.skill-card').filter({hasText:'Soul Drain'})).toContainText('Rank 1')
   await page.keyboard.press('Escape')
-  await axis(page,1,20.87);await axis(page,0,53.8)
+  // The high road waypoint avoids the well. Align with the exit afterwards;
+  // stopping at its north-west range boundary made timing jitter miss the prompt.
+  await axis(page,1,20.87);await axis(page,0,53.8);await axis(page,1,22.3)
   await page.getByRole('button',{name:'Travel Whisperpine Road'}).click()
   await expect(page.getByRole('heading',{name:'Whisperpine Road'})).toBeVisible()
   await page.keyboard.press('Escape');await page.getByRole('button',{name:'Save Journey',exact:true}).click();await expect(page.locator('.panel-feedback')).toHaveText('Journey saved')

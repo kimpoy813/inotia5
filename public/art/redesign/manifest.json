@@ -6660,6 +6660,20 @@
         24,
         24
       ]
+    },
+    "recall-docket": {
+      "url": "/art/redesign/items/recall-docket.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "handover-book": {
+      "url": "/art/redesign/items/handover-book.png",
+      "size": [
+        24,
+        24
+      ]
     }
   },
   "skills": {

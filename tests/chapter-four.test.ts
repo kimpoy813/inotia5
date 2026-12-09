@@ -73,7 +73,7 @@ const cases:[ClassId,NorthernAccount,'relay'|'sever','commons'|'escrow',boolean,
   ['warrior','signed','relay','escrow',false,true,true],
 ]
 describe('Chapter IV: The Channel’s Testament',()=>{
-  test.each(cases)('%s plays all five quests: %s account / %s / %s',(classId,account,method,custody,prepared,safe,accountable)=>{
+  test.each(cases)('%s plays the five preserved sanctuary quests: %s account / %s / %s',(classId,account,method,custody,prepared,safe,accountable)=>{
     let g=new Game(testamentEntry(classId,account),undefined,()=>.42)
     admit(g);expect(g.save.flags['sanctuary-route']).toBe(account==='signed'?'witness':account==='writ'?'writ':'service')
     expect(g.mapFeatures.some(f=>f.id==='witness-stair')).toBe(account==='signed')
@@ -109,13 +109,13 @@ describe('Chapter IV: The Channel’s Testament',()=>{
     expect(countItem(g.save.bag,'release-edge')).toBe(1);expect(g.save.quests.q25.state).toBe('done')
     use(g,'annex-lift');expect(g.map.id).toBe('pilgrim');use(g,'naima');choose(g,'Decide who holds the release instructions')
     choose(g,custody==='commons'?'Publish a commons of release instructions':'Place the protocol in wardkeepers’ escrow')
-    expect(g.save.quests.q26.state).toBe('done');expect(g.chapterSignal).toBe(4);expect(g.dialog?.caption).toContain('Chapter IV complete')
+    expect(g.save.quests.q26.state).toBe('done');expect(g.chapterSignal).toBe(false);expect(g.dialog?.caption).toContain('The sanctuary protocol')
     expect(g.save.flags['testament-safe']).toBe(safe);expect(g.save.flags['testament-accountable']).toBe(accountable)
-    expect(g.save.flags['testament-custody']).toBe(custody);expect(g.main).toBeUndefined();read(g)
+    expect(g.save.flags['testament-custody']).toBe(custody);expect(g.main?.id).toBe('q27');expect(g.save.quests.q28).toEqual({state:'active',progress:[0,0,0]});expect(g.save.tracked).toBe('q28');read(g)
     const restored=new Game(parseSave(JSON.parse(JSON.stringify(g.save)))!)
     expect(restored.save.flags['testament-safe']).toBe(safe);expect(restored.save.flags['testament-accountable']).toBe(accountable)
     for(const id of ['q22','q23','q24','q25','q26'])expect(restored.save.quests[id].state,id).toBe('done')
-    expect(restored.save.quests.q27).toBeUndefined()
+    expect(restored.save.quests.q27).toEqual({state:'active',progress:[0,0,0]});expect(restored.save.quests.q28).toEqual({state:'active',progress:[0,0,0]})
     const reward=custody==='commons'?'open-hand':'wardglass',before=restored.save.gold
     expect(countItem(restored.save.bag,reward)).toBe(1);use(restored,'naima')
     expect(restored.dialog?.choices.some(c=>/Decide|Report/.test(c.label))).toBe(false)

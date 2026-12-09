@@ -1,3 +1,4 @@
+import { version } from '../../package.json'
 import { ArrowDownToLine, ArrowRight, BellRing, ChevronRight, CircleHelp, FolderOpen, Gamepad2, Keyboard, Settings2, Volume2, VolumeX } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { EDITION_LABEL } from '../data/continuity'
@@ -29,6 +30,6 @@ export function Title({onNew,onContinue,onPanel,save,mute,toggleMute,motion,offl
     <button className="chapter-card" onClick={()=>onPanel('chapter')} aria-label="Open Chronicle">
       <span className="chapter-thumb"/><span className="chapter-copy"><span className="eyebrow"><i/> Story & chapters</span><b>Chronicle</b><small>Chapters I–IV · Playable now</small></span><ChevronRight size={16} strokeWidth={1.4}/>
     </button>
-    <footer className="title-footer"><span className="version"><i/> {offline?'Offline ready':'Single-player'} <span>·</span> v1.5.0</span><span className="control-copy"><Keyboard size={14}/> Keyboard & touch</span><button onClick={()=>onPanel('credits')}>Credits</button></footer>
+    <footer className="title-footer"><span className="version"><i/> {offline?'Offline ready':'Single-player'} <span>·</span> v{version}</span><span className="control-copy"><Keyboard size={14}/> Keyboard & touch</span><button onClick={()=>onPanel('credits')}>Credits</button></footer>
   </main>
 }
