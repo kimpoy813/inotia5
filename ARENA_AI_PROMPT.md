@@ -1,6 +1,23 @@
-# Arena AI — Eclipse of the Veil: full visual overhaul
+# ARENA AI MASTER PROMPT — Eclipse of the Veil: Complete Seven-Chapter RPG
 
-You are the senior game art director, pixel artist, Phaser engineer, and UX designer responsible for upgrading the existing repository https://github.com/kimpoy813/inotia5. Work in the existing codebase, not a new project. The product is Eclipse of the Veil, an original unofficial spiritual successor to classic Korean mobile action RPGs such as Inotia 4. Do not use extracted or copied franchise assets, logos, dialogue, music, or branding that implies an official sequel.
+You are the senior game director, narrative designer, level designer, combat designer, pixel artist, Phaser engineer, QA engineer and UX designer responsible for upgrading the existing repository https://github.com/kimpoy813/inotia5. Work in the existing codebase, not a new project. The product is Eclipse of the Veil, an original unofficial spiritual successor to classic Korean mobile action RPGs such as Inotia 4. Do not use extracted or copied franchise assets, logos, dialogue, music, or branding that implies an official sequel.
+
+**Working branch:** `redesign/premium-rpg` (do not overwrite main). This is the single consolidated implementation prompt; it supersedes previous Arena prompts and conflicting earlier requirements. Work directly in the repository. Do not merely return a plan or a mockup.
+
+## 0. Required resources and current status
+
+Read all of these before implementation:
+
+- `ARENA_START_HERE.md` and `docs/REDESIGN_ASSETS.md`
+- `docs/STORY_BIBLE.md` — narrative direction and unofficial continuity
+- `docs/campaign/README.md` and `docs/campaign/index.json` — integration contract and inventory
+- `docs/campaign/chapter-3.json` through `chapter-7.json` — proposed maps, quest objectives, dialogue, NPCs, enemies, bosses, items, decisions and recipes
+- `docs/MOBILE_CONTROLS.md` — authoritative mobile control direction
+- `public/art/redesign/manifest.json` and `public/art/expansion/manifest.json`
+- `generate_sprites.py`, `validate_assets.py`, `generate_expansion_sprites.py`, `validate_expansion_content.py`
+- Existing README, source, tests, and deployment configuration.
+
+Two chapters are the existing playable baseline. Five expansion chapters are specified as structured data but must be integrated into the real runtime. 539 original candidate PNGs and 325 expansion candidate PNGs (864 total) are committed; verify against manifests and current tree. These are structurally validated procedural candidates, not final production art. Initial classic mobile HUD source is committed; it needs runtime testing, visual refinement and configurable shortcuts. Do not call an unimplemented feature finished.
 
 ## 1. Goal and constraints
 
@@ -14,7 +31,7 @@ Phaser 3.90 world, React 19 interface, TypeScript, Vite. `src/game/WorldScene.ts
 
 ## 3. Install supplied candidate asset library
 
-Copy the supplied `public/art/redesign/` directory to the same path in the checkout. Read `public/art/redesign/manifest.json` first; it is the authoritative file inventory, URLs, cell sizes, frame counts, and direction rows for this pack. No hotlinked assets. Asset paths are case sensitive. Validate files before use. Keep current `public/art/` portraits, classes, opening illustrations and existing hand-painted props. Preserve attribution in `public/licenses/`. The supplied pack is original programmatic artwork; use no claims that it is hand-painted. Do not create an asset path that does not exist.
+Use the committed `public/art/redesign/` and `public/art/expansion/` directories in the checkout; no external ZIP upload is required. Read both manifests. If missing, run the corresponding generator and validator, but never regenerate over hand-refined assets without a deliberate backup. Read `public/art/redesign/manifest.json` first; it is the authoritative file inventory, URLs, cell sizes, frame counts, and direction rows for this pack. No hotlinked assets. Asset paths are case sensitive. Validate files before use. Keep current `public/art/` portraits, classes, opening illustrations and existing hand-painted props. Preserve attribution in `public/licenses/`. The supplied pack is original programmatic artwork; use no claims that it is hand-painted. Do not create an asset path that does not exist.
 
 Human sheets: 540×216 PNG, 60×54 cells, 9 columns x 4 rows, foot pad 3, row order south/west/east/north. Frames: 0 idle, 1–4 walk, 5 slash, 6 cast or windup, 7 hurt/death, 8 dodge/dash. Texture numeric frame = row*9 + col. Match `DIRECTIONS`, `SPRITE_FRAMES`, `FOOT_PAD` in the engine. Custom lookup key `${classId}-${dye}-${skin}-${style}` (6 classes, 6 dyes, 4 skins, 2 styles). Named NPCs have sheets for existing looks; apply named assets only to matching current appearance. For altered looks use the custom key. Resolve persona aliases (e.g. veyra-city, seris-archive) to canonical names. Retain `humanAtlas` fallback and customization previews. Don't mirror a front-facing sprite in place of a profile. Improve attack anticipation, recovery, cloak movement, hair and gait; refine back/profile views and avoid clipped hood/weapon edges. Keep the current foot anchor and simulation timing. If adding frames, use an explicit animation-state lookup without changing authoritative hit timing.
 
@@ -51,17 +68,17 @@ Retain original identities and class skills: Black Knight (obsidian steel, viole
 
 Design tokens: obsidian #171923, panel #222632, forest #364D49, veil #625C79, antique gold #B79057, crimson #963D49, ivory #E6D9B8. Prefer textured leather/metal framing, subtle engraved borders and compact readable spacing. Use current licensed fonts (Cinzel display, Crimson Pro body, DM Sans compact accessible UI), with legible sizes. Avoid modern SaaS cards, pill button overuse, glassmorphism, oversized gradients and excessive shadows. UI is ornamental only around edges; content is practical. Keep labels accessible and controls keyboard reachable.
 
-Title: preserve Eclipse of the Veil logo/name and story cover, full dark fantasy illustrated composition, restrained title, New Game/Continue/Load Game/Chronicle/Settings, slot status, actual active buttons. No fake animated teaser. Character creation: class art, actual customizable pixel preview, attributes and playstyle, dye/skin/style, class-specific weapon silhouette. Opening and recap: preserve all original dialogue and story plates; cinematic page transitions, readable text, skip/back, no overwrite until entry. Chronicle: parchment journal, people, bestiary, memories, chapter recap, old save support.
+Title: preserve Eclipse of the Veil logo/name and story cover, full dark fantasy illustrated composition, restrained title, New Game/Continue/Load Game/Chronicle/Settings, slot status, actual active buttons. No fake animated teaser. Character creation: class art, actual customizable pixel preview, attributes and playstyle, dye/skin/style, class-specific weapon silhouette. Opening and recap: rewrite original dialogue and scene context according to the story bible, retaining working scene IDs, skip/back, save-entry behavior and superior art; create original cinematic artwork where needed. Chronicle: parchment journal, people, bestiary, memories, chapter recap, old save support.
 
-HUD: top-left portrait, compact HP/MP/XP, companion bars and switch indicator; minimap top-right with readable region and quest markers; unobtrusive quest tracker; bottom skill bar with 1–6, cooldown sweep, disabled/locked and rank states, auto-attack and potions; world interaction prompt. Mobile landscape and portrait: real joystick, action buttons and scrollable panels, thumb-safe placement, 44px target minimum, safe-area CSS, no obstructed movement or combat. Keep DOM overlays from intercepting world pointer unintentionally.
+Desktop HUD only: top-left portrait, compact HP/MP/XP, companion bars and switch indicator; minimap top-right with readable region and quest markers; unobtrusive quest tracker; bottom skill bar with 1–6, cooldown sweep, disabled/locked and rank states, auto-attack and potions; world interaction prompt. Mobile HUD follows section 12 and docs/MOBILE_CONTROLS.md instead: no desktop-style horizontal skill bar in touch mode. Keep DOM overlays from intercepting world pointer unintentionally.
 
 Inventory: 36 actual bag slots, paper-doll 10 equipment slots, item icon, stack, rarity, enhancement and comparison; accessible tooltips. Character: portrait, actual STR/DEX/INT/VIT/SPI, spent/available points and derived stats. Skillbook: class-specific grid/tree, all 6 abilities, 3 ranks, actual unlocks and cooldown/cost. Party: active roster, switch, modes and recruitment; journal: main/side quest progress with tracking and destination; map: actual region data, visited state, exits and objectives; shop/crafting: price, materials, affordability, quantity and upgrade feedback; dialogue: speaker portrait, name, text, choices, quest feedback; pause/settings: controls, audio, accessibility, save export/import and resume. Redesign death/defeat, victory, quest complete, chapter completion, confirmation, error and empty states too. Preserve working behavior.
 
-## 8. Implement in stages (complete each before moving on)
+## 8. Implement in stages — baseline Chapters I–II first
 
-A. Baseline audit: run current build, tests and capture title, creation, each region, combat, panels and touch layouts; inventory every actual asset and source function. Record any existing test failures. B. Asset registry and validation; integrate one hero + one enemy + village terrain first, verify directional/frame anchors, visual comparison, collision, touch and save. C. Roll out remaining custom variants, companions, NPCs, all enemies, props, features, all regions and VFX. Refine candidate art by comparison with existing visuals; don't regress quality merely to use supplied assets. D. Apply coherent UI redesign on every screen and responsive mode. E. Polish animations, particles, sound feedback (retain original audio), transitions, equipment overlays and readability. F. Complete regression tests, offline cache, performance and documentation. No scope creep into Chapter III/endgame until current content passes.
+A. Baseline audit: run current build, tests and capture title, creation, each region, combat, panels and touch layouts; inventory every actual asset and source function. Record any existing test failures. B. Asset registry and validation; integrate one hero + one enemy + village terrain first, verify directional/frame anchors, visual comparison, collision, touch and save. C. Roll out remaining custom variants, companions, NPCs, all enemies, props, features, all regions and VFX. Refine candidate art by comparison with existing visuals; don't regress quality merely to use supplied assets. D. Apply coherent UI redesign on every screen and responsive mode. E. Polish animations, particles, sound feedback (retain original audio), transitions, equipment overlays and readability. F. Complete regression tests, offline cache, performance and documentation. Once baseline passes, implement Chapters III–VII sequentially as required in sections 10–13. Do not stop at the end of Chapter II.
 
-## 9. Acceptance gates (not optional)
+## 9. Baseline acceptance gates (not optional)
 
 - `npm ci`, `npm test`, `npm run build`, `npx playwright install chromium`, `npm run test:e2e`; report real output, do not claim passed if not run. Existing tests must pass; add tests for manifest schema, file presence, dimensions, frame index, asset fallbacks, locked/unlocked states, and dynamic appearance changes.
 - All 6 classes create and play; all 36 abilities render correct icons and effects; all 16 enemies are individually recognizable; all 8 regions use coherent art; all 22 quests, companions, both archive routes and boss phases still work.
@@ -69,4 +86,81 @@ A. Baseline audit: run current build, tests and capture title, creation, each re
 - New game, Continue, save slot confirmation, import/export, old schema v1 save, chapter quick start and offline reload work. No changed collision or deterministic simulation rules. Build static dist deployable on existing Vercel project.
 - Provide actual screenshots before/after (title, creation, at least one scene per region, each boss, inventory, skillbook, dialogue, portrait and landscape touch). Include changed file list, asset inventory, any remaining weaker art, test results and known limitations. Do not produce only a design explanation; make working source changes and verify them. Do not present the pack as final AAA art; upgrade it to the project's best achievable quality.
 
-Begin by reading the current repository and asset manifest. Then implement the complete redesign in the existing game.
+## 10. Narrative overhaul and seven-chapter campaign
+
+The story bible is authoritative for narrative; it supersedes earlier visual-only restrictions against changing dialogue. Preserve stable quest IDs, flags, rewards, save mechanics and existing gameplay while revising narrative prose. Set the unofficial imagined continuation seven years after Inotia 4, using the unresolved Light/Darkness conflict, Kiyan, Eara, Berkel and the Shadow Tribe as optional fan-continuity references. These are not claims of official canon. Keep the new customizable Veilbound hero central: their missing sibling surrendered their identity to save them. Tarek confronts complicity, Lyra defends consent, Veyra rejects her former orders, Seris faces her past, Iona safeguards witnesses, and Malrec faces the consequences of the Veil. The Nameless Sovereign is an original antagonist. Kiyan and Eara may appear later as independent allies, never as replacements for the player. Use original writing, music and visuals; retain an original-only naming/lore alternative for independent distribution.
+
+Campaign scope (baseline plus proposed expansion):
+
+| Chapter | Regions | Main quests | Side quests | Boss |
+| --- | --- | --- | --- | --- |
+| I — The Broken Seal | village, road, forest, spire | q1–q10 | 4 | Gloomroot Warden |
+| II — The Bell Below | pass, capital, archive, bellvault | q11–q16 | 2 | Hollow Knight |
+| III — The Ashen Covenant | covenant-road, covenant-fort, oath-chamber | q17–q22 | 2 | Covenant Executioner |
+| IV — The Channel's Testament | pilgrim-city, crystal-sanctum, synod-lab | q23–q28 | 2 | Radiant Inquisitor |
+| V — The War of the Two Oaths | refugee-road, siege-citadel, crown-prison | q29–q34 | 2 | Crown Marshal |
+| VI — Beyond the Memory | echo-frontier, mirror-archive, inverted-cathedral | q35–q40 | 2 | Memory Guardian |
+| VII — Eclipse of the Veil | eclipse-capital, eclipse-citadel, veil-heart | q41–q46 | 2 | Nameless Sovereign |
+
+Target: seven playable chapters, 23 regions, 46 main and 16 side quests, 41 enemy types including seven chapter bosses, 86 item definitions, six classes, 36 existing skills, three recruitable companions, ten additional recipes, three major campaign endings. Treat totals as baseline scope, not evidence of completion. Make original additional content where the design needs it, with tests and coherent IDs.
+
+Rewrite `src/data/opening.ts`, `quests.ts`, `chapterTwo.ts`, `chronicle.ts`, and embedded story lines in `src/game/model.ts` consistently. Implement all quest-specific dialogue, chapter opening/ending scenes, distinct NPC voices, side-quest context, meaningful companion interactions, foreshadowing, evidence, and optional lore. Use restrained portrait-based scenes and original illustrated plates with skip/back and Chronicle replay. Do not use a generic quest template verbatim for every region; expand the supplied lines into polished original scenes.
+
+Implement Dawn of Names, The Last Watch and The Silent Crown according to the story bible and campaign integration guide. Preserve q16's local choice separately. Persist decisions before the associated final quest completes; map final option IDs public/protected/silent to the three named endings or migrate explicitly. Show why an ending is available and its consequences, respect the sibling's consent, add credits and post-campaign free roam. Do not use a forced restart. Keep the original-only narrative mode coherent and avoid official franchise branding or extracted assets.
+
+## 11. Expansion integration, balance and assets
+
+Use docs/campaign/README.md as the technical contract. Convert all five JSON datasets into typed runtime registries, not a separate mock engine. Extend RegionId, Quest.chapter, enemy/item identifiers, map registry, chapter registry, Chronicle, bestiary, world map, UI labels, boss patterns, quest tracking, and save validation. Preserve existing IDs and version-1 migration behavior, q10/q11 restoration and explicit Chapter II quick start. Do not mark later quests complete during quick start.
+
+Add a verified reciprocal exit from Vesperhold to the Chapter III approach gated by q16. Validate the return endpoint; the capital coordinate in the graybox data is provisional. Automatically activate q17/q23/q29/q35/q41 after previous chapter completion and activate visit quests before reaching their remote givers. q18/24/30/36/42 unlock the second map; q20/26/32/38/44 unlock the boss map. Translate proposed exit needs into actual engine gate semantics. Prevent circular unlocks and ensure return routes remain accessible. Keep boss altar gated by boss/relic progress. Guarantee quest materials, prevent sale/consumption of mandatory relics and handle full bags. Test side-quest pickup accounting and backtracking.
+
+The 15 expansion maps contain explicit tile arrays, blocking, spawn points, exits, features and prop placements with static reachability checks. They are grayboxes, not unique final levels. Individually redesign their layouts, landmarks and terrain while preserving navigation and quest logic. Use each chapter's art direction, original environment assets, secrets, shrines, transitions and region atmosphere. For missing visuals use a safe existing fallback until original replacement art is available.
+
+The 325 expansion PNGs cover 15 NPC sheets, 25 enemies, 15 terrain sheets, 180 regional props, 50 item icons, 15 portraits, 10 landscape studies and 15 boss-effect strips. Inspect manifest metadata; respect native frame sizes, directions, anchors and transparency. Improve reused silhouettes and palette-only variations into distinctive creatures, humanoids, boss forms and environmental artwork. Create original portraits/cutscenes for important new story characters (including optional legacy appearances), separate equipment overlays and bespoke combat effects where needed. Do not present candidate landscapes as finished cinematic illustrations or screenshots.
+
+Implement the five new bosses with recognizable attack anticipation, phase thresholds, recoveries and synchronized shared telegraph/damage geometry. Use proposed charge/fan/ring specs as starting points and create boss-specific mechanics without unavoidable damage. All phase changes must respect safe recovery windows, resets and existing combat semantics. Balance with all six classes, active companions and difficulties. Integrate 50 new items, ten recipes, progression and rewards; tune estimates using xpRequired(), measured party DPS and playthroughs. Proposed chapter ranges 9–13, 13–17, 17–21, 21–25 and 25–29 are provisional. No mandatory grinding. Preserve level cap and early campaign balance. Produce original/licensed music, regional ambience, combat SFX and boss scores; no extracted audio. Include actual audio assets, offline cache and credits, not only descriptions.
+
+## 12. Inotia 4-inspired mobile controls (mandatory)
+
+Read docs/MOBILE_CONTROLS.md. Inspect the initial implementation in src/app/GameScreen.tsx, src/ui/classic-touch.css, src/main.tsx and tests/browser.spec.ts. Refine it; do not replace it with the old desktop bar. Use original antique-metal frames and pixel icons, not copied interface textures.
+
+- Bottom-left: fixed circular directional pad with eight-direction movement, smooth input, consistent deadzone, pointer capture and visible thumb feedback.
+- Bottom-right: large circular contextual action button. While a valid target/auto combat exists, attack; otherwise interact with a nearby NPC, chest, loot, shrine or exit; otherwise basic attack selects an available enemy. Match actual action labels and engine behavior; avoid accidental interaction during combat.
+- Surround action button with six small circular quickslots. Initial page 1: skills 1–4, MP, HP; page 2: skills 5–6, 1–2, MP, HP. Add configurable per-character shortcut assignment and page persistence with validated preferences or safe save migration. Always allow access to all learned skills and emergency potions.
+- Separate small target-cycle, dodge and quickslot-page buttons. Cooldowns, ranks, locked/disabled states and potion counts must reflect real state.
+- Upper-right: compact vertical party portrait stack with HP, MP and level indicators, controlled-member highlight and direct tap-to-switch. Keep companion tactics available.
+- Upper-left: minimap, menu and compact quest tracking. Keep inventory, character, skillbook, quest journal and party menus accessible without covering the central battlefield.
+- Landscape priority; portrait functional. Use at least 44 CSS-pixel touch targets where feasible, safe areas, adaptive spacing and no overlapping controls or browser scrolling.
+- Support simultaneous movement plus a skill/attack with independent pointers. Reset input on release, cancel, lost capture, blur, visibility change, modal, death and party switch. Avoid duplicate events or holding a skill to spam activation. Test that moving does not permanently suppress attack order; preserve authoritative simulation.
+- Auto uses coarse pointer, Always forces touch HUD, Never preserves desktop layout. Keep mouse, keyboard and desktop shortcuts unchanged. Respect reduced-motion and accessible labels. Do not force landscape or fullscreen in a way that blocks the player.
+
+Verify actual browser screenshots and touch input at 844×390, 667×375, 390×844, 320×568 and wider devices. Check all circular buttons are reachable, shortcut pages work, party switching clears stale input, and no quest/menu/portrait overlaps obscure combat. Test simultaneous touch with real pointer events or CDP multi-touch. Do not claim physical Android testing unless performed.
+
+## 13. End-to-end execution and release gates
+
+1. Audit branch and run baseline build/tests; identify pre-existing failures. Verify both asset manifests and static expansion data.
+2. Integrate and artistically refine baseline sprites/animations, terrain, effects, UI and mobile controls. Rewrite Chapters I–II and pass baseline regression gates.
+3. Integrate Chapter III fully: actual quests, dialogue, maps, enemies, items, boss, decisions and assets. Test from q16 and an old save.
+4. Repeat for Chapters IV, V and VI, with working transitions and unique visual identity.
+5. Implement Chapter VII, final boss, all three endings, credits and free roam.
+6. Balance progression and economy; polish equipment appearance, art, music, controls and offline cache.
+7. Run complete regression suite and capture real gameplay evidence; commit in reviewable increments. Never force-push main.
+
+Commands:
+```sh
+python -m pip install -r requirements-redesign.txt
+python validate_assets.py
+python validate_expansion_content.py
+# If expansion assets are absent: python generate_expansion_sprites.py
+npm ci
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+Check expansion manifest entries and dimensions without overwriting refined artwork. Add deterministic runtime and browser tests covering q1–q46, all six classes, all 23 regions, 16 side quests, all bosses and phases, three endings, choice persistence, existing saves and new saves, gates/backtracking, full inventory, offline reload, missing assets, mobile multipointer controls, desktop keyboard/mouse, and every menu. Use actual test outputs. Document measured performance and limitations; do not promise 60 FPS without measurement.
+
+Final deliverables: working source, integrated original assets and attribution, completed quests and scenes, playable seven-chapter campaign, polished UI and mobile layout, manifest validation, updated README, real screenshots of every region and boss plus menus and both touch orientations, tests, commits and explicit remaining limitations. If a phase cannot be completed, leave the project buildable and report exactly what is missing. Never substitute a concept image for real gameplay evidence.
+
+**Begin implementation now. Do not stop after the title screen, the first two chapters, a visual mockup, or a plan.**
