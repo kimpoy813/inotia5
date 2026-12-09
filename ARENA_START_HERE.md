@@ -5,3 +5,6 @@ Use branch `redesign/premium-rpg`. Read `ARENA_AI_PROMPT.md` and `docs/REDESIGN_
 ## Required narrative overhaul
 
 Read `docs/STORY_BIBLE.md` before changing story content. Implement the proposed unofficial fan-continuity narrative in both existing chapters, preserving quest IDs, mechanics, flags, save compatibility and the visual-redesign requirements. The story bible explicitly permits rewriting dialogue and lore (superseding any previous visual-only constraint). Chapters III–VII are a proposed expansion roadmap, not currently playable. Keep invented continuity clearly unofficial; for an independent release use the original-only equivalent names. Validate the existing campaign before expanding it. Do not claim the story or art is implemented until verified.
+
+## Seven-chapter expansion
+Read `docs/campaign/README.md`, `docs/campaign/index.json`, and `docs/campaign/chapter-3.json` through `chapter-7.json`. Integrate these proposed datasets after the original two chapters are refined. Preserve identifiers, saves, gate ordering, and test every new chapter. Do not label them playable until implemented.
