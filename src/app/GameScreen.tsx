@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointer } from 'react'
-import { ArrowRight, BookOpen, ChevronDown, ChevronRight, CircleCheck, Compass, Crosshair, Gem, Menu, ScrollText, Shield, Sparkles, Users, Volume2, VolumeX } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronDown, ChevronRight, CircleCheck, Compass, Crosshair, Gem, Menu, RefreshCw, ScrollText, Shield, Sparkles, Users, Volume2, VolumeX } from 'lucide-react'
 import { CHAPTERS, personFor, regionChapter } from '../data/chronicle'
 import { COMPANIONS, ROLES } from '../data/classes'
 import { ENEMIES } from '../data/enemies'
@@ -59,15 +59,18 @@ function KeyboardInput({sim}:{sim:Game}){
   },[sim])
   return null
 }
-function Joystick({sim}:{sim:Game}){
+function Joystick({sim,classic=false}:{sim:Game;classic?:boolean}){
   const ref=useRef<HTMLButtonElement>(null),active=useRef(-1),[pad,setPad]=useState({x:0,y:0})
+  const blocked=sim.blocked,controlled=sim.save.controlled
+  useEffect(()=>{active.current=-1;setPad({x:0,y:0});sim.setStick(0,0)},[sim,blocked,controlled])
+  useEffect(()=>{const reset=()=>{active.current=-1;setPad({x:0,y:0});sim.setStick(0,0)};window.addEventListener("blur",reset);document.addEventListener("visibilitychange",reset);return()=>{window.removeEventListener("blur",reset);document.removeEventListener("visibilitychange",reset);sim.setStick(0,0)}},[sim])
   function steer(e:ReactPointer<HTMLButtonElement>){
     const r=ref.current?.getBoundingClientRect();if(!r||active.current!==e.pointerId)return
     const limit=r.width*.36,x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,dist=Math.hypot(x,y),rat=dist>limit?limit/dist:1
     setPad({x:x*rat,y:y*rat});sim.setStick(dist>4?x*rat/limit:0,dist>4?y*rat/limit:0)
   }
   function stop(e:ReactPointer<HTMLButtonElement>){if(active.current===e.pointerId){active.current=-1;setPad({x:0,y:0});sim.setStick(0,0)}}
-  return <button ref={ref} type="button" className="joystick" aria-label="Movement joystick" onPointerDown={e=>{if(active.current!==-1)return;active.current=e.pointerId;e.currentTarget.setPointerCapture(e.pointerId);steer(e)}} onPointerMove={steer} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}><span style={{transform:`translate(${pad.x}px, ${pad.y}px)`}}><Compass size={22}/></span></button>
+  return <button ref={ref} type="button" className="joystick" aria-label="Movement joystick" onPointerDown={e=>{if(active.current!==-1)return;active.current=e.pointerId;e.currentTarget.setPointerCapture(e.pointerId);steer(e)}} onPointerMove={steer} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}><span style={{transform:`translate(${pad.x}px, ${pad.y}px)`}}>{classic?<span className="classic-stick-knob" aria-hidden="true"/>:<Compass size={22}/>}</span></button>
 }
 function PlayerHud({sim}:{sim:Game}){
   const {save,actor}=sim,a=sim.activeActor,d=statsOf(save,actor),hero=a.key==='hero',name=hero?save.name:COMPANIONS[save.controlled as keyof typeof COMPANIONS].name,potions=countItem(save.bag,'hp'),mana=countItem(save.bag,'mp')
@@ -92,6 +95,35 @@ function ActionBar({sim}:{sim:Game}){
     <div className="action-caption"><i/>{sim.auto?'Auto-attacking':r.name}<i/></div>
   </div>
 }
+function useClassicTouch(mode:Game['save']['settings']['controls']){
+  const [coarse,setCoarse]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(pointer: coarse)').matches)
+  useEffect(()=>{const q=window.matchMedia('(pointer: coarse)');const sync=()=>setCoarse(q.matches);sync();q.addEventListener('change',sync);return ()=>q.removeEventListener('change',sync)},[])
+  return mode==='Always'||mode==='Auto'&&coarse
+}
+function ClassicActionBar({sim}:{sim:Game}){
+  const [page,setPage]=useState(0),a=sim.activeActor,r=ROLES[sim.actor.classId]
+  const busy=sim.status(a).includes('Silenced')||sim.status(a).includes('Stunned')
+  const focus=sim.nearest(),interaction=!!focus&&!sim.target&&!sim.auto
+  const slots=page===0?[0,1,2,3,'mp','hp'] as const:[4,5,0,1,'mp','hp'] as const
+  return <div className="classic-action-zone" aria-label="Mobile action controls">
+    <div className="classic-utilities">
+      <button type="button" aria-label="Select target" className="classic-disc" onClick={()=>sim.targetNext()}><PixelIcon id="target" tone="#d5bc8a" size={23}/></button>
+      <button type="button" aria-label="Dodge" className="classic-disc" onClick={()=>sim.dodge()}><PixelIcon id="wind" tone="#a7bbd4" size={23}/></button>
+      <button type="button" className="classic-disc classic-swap" aria-label="Switch quick slots" title="Switch quick slots" onClick={()=>setPage(p=>1-p)}><RefreshCw size={20}/><small>{page+1}/2</small></button>
+    </div>
+    <div className="action-strip classic-arc" aria-label={`Quick slots page ${page+1}`}>
+      {slots.map((slot,i)=>{
+        if(typeof slot==='string'){
+          const qty=countItem(sim.save.bag,slot),hp=slot==='hp'
+          return <button key={slot} type="button" className={`classic-disc classic-slot slot-${i} ${qty?'':'unavailable'}`} aria-label={`${hp?'Health':'Mana'} tonic (${qty})`} aria-disabled={!qty} onClick={()=>{if(qty)sim.potion(slot)}}><PixelIcon id="bottle" tone={hp?'#d26777':'#8c91d9'} size={28}/><small className="classic-quantity">{qty}</small></button>
+        }
+        const s=r.skills[slot],rank=sim.rank(a,s),seconds=Math.max(0,((a.skills[s.id]??0)-sim.time)/1000),ready=!!rank&&seconds<=0&&sim.actor.mp>=s.cost&&!busy
+        return <button key={s.id} type="button" className={`classic-disc classic-slot slot-${i} ${ready?'':'unavailable'}`} style={{'--cooldown':`${Math.min(100,100*seconds/s.cd)}%`} as CSSProperties} aria-label={`Use ${s.name}`} aria-disabled={!ready} title={s.name} onClick={()=>{if(ready)sim.useSkill(slot)}}><PixelIcon id={s.icon} tone={s.color} size={30} charged/>{seconds>0&&<><span className="cooldown-mask"/><small className="cooldown-num">{seconds>1?Math.ceil(seconds):seconds.toFixed(1)}</small></>}{!rank&&<small className="classic-quantity">Lv {s.level}</small>}</button>
+      })}
+      <button type="button" className={`classic-disc classic-main-action ${sim.auto?'engaged':''}`} aria-label={interaction?`${focus.action} ${focus.label}`:'Basic attack'} title={interaction?focus.label:'Attack'} onClick={()=>{if(interaction)sim.interact();else sim.basicOrder()}}><PixelIcon id={interaction?'hand':'blades'} tone="#f0d298" size={36}/><small>{interaction?focus.action:'Attack'}</small></button>
+    </div>
+  </div>
+}
 function ConversationUI({sim}:{sim:Game}){
   const d=sim.dialog,ref=useRef<HTMLElement>(null)
   const origin=d?.origin
@@ -108,9 +140,10 @@ function ConversationUI({sim}:{sim:Game}){
 export function GameScreen({sim,onTitle,onSettings}:{sim:Game;onTitle:()=>void;onSettings:()=>void}){
   useSyncExternalStore(sim.subscribe,sim.snapshot,sim.snapshot)
   const {save}=sim,target=sim.target,boss=sim.bossSeen?sim.boss:null,goal=sim.guidance(),m=MAPS[save.region],chapter=regionChapter(m.id),cleared=sim.chapterSignal&&CHAPTERS[sim.chapterSignal-1]
+  const classicTouch=useClassicTouch(save.settings.controls)
   const bossTell=boss?.warning?.pattern==='ring'?'Bell ring · Inside the small circle or beyond the large one':boss?.warning?.pattern==='charge'?'Charge · Move out of the lane':boss?.warning?.pattern==='fan'?'Bell bolts · Find a gap':null
   useEffect(()=>{audio.set(save.settings)},[save.settings])
-  return <main className={`game-screen touch-${save.settings.controls.toLowerCase()} ${sim.blocked?'world-blocked':''} ${save.settings.motion?'':'no-motion'} region-${m.id}`}>
+  return <main className={`game-screen touch-${save.settings.controls.toLowerCase()} ${classicTouch?'classic-touch':''} ${sim.blocked?'world-blocked':''} ${save.settings.motion?'':'no-motion'} region-${m.id}`}>
     <KeyboardInput sim={sim}/><GameCanvas sim={sim} onTitle={onTitle}/><div className="world-vignette"/>{m.id==='forest'&&<div className="forest-mist" aria-hidden="true"/>}
     <div className="game-hud" inert={!!sim.dialog||!!sim.panel} aria-hidden={sim.blocked||undefined}>
       <PlayerHud sim={sim}/>
@@ -119,10 +152,10 @@ export function GameScreen({sim,onTitle,onSettings}:{sim:Game;onTitle:()=>void;o
         {goal?<button className="quest-widget hud-panel" onClick={()=>sim.toggle('journal')}><span className="eyebrow"><Gem size={13}/> {goal.quest.category} quest</span><strong>{goal.quest.title}</strong><small>{goal.text}</small><ChevronDown size={13}/></button>:save.quests.q16?.state==='done'&&<button className="quest-widget hud-panel" onClick={()=>sim.toggle('journal')}><span className="eyebrow"><CircleCheck size={14}/> Chapter II complete</span><strong>The Bell Below</strong><small>{save.flags['bell-fate']==='names'?'The city has heard the names.':'The families hold the names now.'}</small></button>}
       </aside>
       {boss?<div className="target-hud boss-hud" aria-label="Boss encounter"><div className="eyebrow">{boss.foe==='hollow'?'The Last Watch':'Keeper of the Oath'} · Phase {['','I','II','III'][boss.phase]}</div><h2>{ENEMIES[boss.foe!].name}</h2><Meter value={sim.health(boss)} max={sim.maxHealth(boss)} label="Boss HP" skin="boss" show={false}/>{bossTell?<small className="boss-tell">{bossTell}</small>:boss.vulnerable>sim.time&&<small>{boss.foe==='hollow'?'Armour exposed':'Heart exposed'}</small>}</div>:target&&<div className="target-hud hud-panel"><h2><Crosshair size={14}/> {ENEMIES[target.foe!].name}</h2><Meter value={sim.health(target)} max={sim.maxHealth(target)} label="Target HP" skin="hp" show={false}/>{sim.status(target).length>0&&<small>{sim.status(target).join(' · ')}</small>}</div>}
-      <KeyPrompts sim={sim}/>
-      <div className="joystick-wrap"><Joystick sim={sim}/></div>
+      {!classicTouch&&<KeyPrompts sim={sim}/>}
+      <div className="joystick-wrap"><Joystick sim={sim} classic={classicTouch}/></div>
       <nav className="world-tools" aria-label="Journey menus">{([{id:'inventory',name:'Inventory',key:'I',icon:'bag'},{id:'character',name:'Character',key:'C',icon:'shield'},{id:'skills',name:'Skillbook',key:'K',icon:'wand'},{id:'journal',name:'Journal',key:'J',icon:'scroll'},{id:'party',name:'Party',key:'P',icon:'hand'}] as const).map(p=><button className="hud-panel" key={p.id} aria-label={p.name} title={`${p.name} · ${p.key}`} onClick={()=>sim.toggle(p.id)}><PixelIcon id={p.icon} tone="#d3a878" size={23}/><kbd>{p.key}</kbd>{p.id==='skills'&&save.skillPoints>0&&<span className="point-dot"/>}{p.id==='character'&&save.points>0&&<span className="point-dot"/>}</button>)}</nav>
-      <ActionBar sim={sim}/>
+      {classicTouch?<ClassicActionBar key={sim.activeActor.key} sim={sim}/>:<ActionBar sim={sim}/>}
       <button className="game-sound icon-button hud-panel" title={save.settings.mute?'Enable audio':'Mute audio'} aria-label={save.settings.mute?'Enable audio':'Mute audio'} onClick={()=>{sim.settings({...save.settings,mute:!save.settings.mute});audio.set(save.settings);audio.unlock();onSettings()}}>{save.settings.mute?<VolumeX size={17}/>:<Volume2 size={17}/>}</button>
       {cleared&&!sim.blocked&&<aside className="chapter-cleared hud-panel"><CircleCheck size={18}/><div><b>{cleared.name}</b><small>Chapter {cleared.numeral} complete</small></div><button className="icon-button" aria-label="Dismiss chapter notice" onClick={()=>{sim.chapterSignal=false;sim.refresh()}}><ArrowRight size={17}/></button></aside>}
       <aside className="toast-stack" aria-live="polite">{sim.toasts.map(t=><div className={`toast ${t.kind}`} key={t.id}>{t.kind==='good'?<Sparkles size={14}/>:t.kind==='bad'?<Shield size={14}/>:<ScrollText size={14}/>}<span>{t.text}</span></div>)}</aside>

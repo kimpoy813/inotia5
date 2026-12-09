@@ -11,3 +11,6 @@ Read `docs/campaign/README.md`, `docs/campaign/index.json`, and `docs/campaign/c
 
 ## Expansion sprite assets
 Run `python validate_expansion_content.py`, then `python -m pip install -r requirements-redesign.txt` and `python generate_expansion_sprites.py` if `public/art/expansion/manifest.json` is missing. A separate GitHub Actions workflow generates and validates candidate expansion sprites on this branch. These are procedural candidates using the original drawing functions, not bespoke production art; review them, create unique improved art, and keep the old pack intact. Do not rerun the generator over manually refined files. Use the manifest for all new enemy, NPC, item, terrain and prop paths. Treat final ending option IDs public/protected/silent as Dawn of Names/Last Watch/Silent Crown respectively (or explicitly migrate to semantic IDs).
+
+## Classic mobile controls
+Read `docs/MOBILE_CONTROLS.md`. A first implementation is committed; refine and test the Inotia-style mobile HUD, keeping desktop controls intact. This mobile layout supersedes conflicting earlier mobile HUD placement instructions.

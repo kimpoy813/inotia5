@@ -12,5 +12,6 @@ import App from './app/App'
 import './ui/styles.css'
 import './ui/visuals.css'
 import './ui/opening.css'
+import './ui/classic-touch.css'
 
 createRoot(document.getElementById('root')!).render(<App/>)
