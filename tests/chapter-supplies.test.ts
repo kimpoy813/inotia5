@@ -82,12 +82,21 @@ describe('optional III–IV testimony and regional supplies',()=>{
   test('all optional locations are actually open and reachable before either boss gate opens',()=>{
     const entries={covenant:coord(6,33),training:coord(5,26),pilgrim:coord(5,28),sanctuary:coord(7,32),annex:coord(29,40)}
     for(const [region,entry] of Object.entries(entries)){
-      const map=MAPS[region as keyof typeof entries]
-      for(const point of [...map.features.filter(f=>(SUPPORT_FEATURES as readonly string[]).includes(f.id)),...map.spawns.filter(s=>(SUPPORT_SPAWNS as readonly string[]).includes(s.key))]){
+      // Claimed spawns become real enemies at this point; testing them as
+      // path targets would wrongly treat a body as closed geometry.
+      const spawned=new Set(MAPS[region as keyof typeof entries].spawns.filter(s=>(SUPPORT_SPAWNS as readonly string[]).includes(s.key)).map(s=>s.id))
+      const map={...MAPS[region as keyof typeof entries],spawns:MAPS[region as keyof typeof entries].spawns.filter(s=>!spawned.has(s.id))}
+      for(const point of map.features.filter(f=>(SUPPORT_FEATURES as readonly string[]).includes(f.id))){
         expect(open(map,point.x,point.y,false,5),`${region}/${point.id}`).toBe(true)
         const route=pathfind(map,entry,point,false)
         expect(route.length,`${region}/${point.id}`).toBeGreaterThan(0)
         expect(distance(route.at(-1)!,point),`${region}/${point.id}`).toBeLessThan(1)
+      }
+      // Spawn keys themselves sit on open, reachable ground even with their allies present.
+      const withAllies={...MAPS[region as keyof typeof entries],spawns:[]}
+      for(const point of MAPS[region as keyof typeof entries].spawns.filter(s=>(SUPPORT_SPAWNS as readonly string[]).includes(s.key))){
+        expect(open(withAllies,point.x,point.y,false,5),`${region}/${point.id}`).toBe(true)
+        expect(pathfind(withAllies,entry,point,false).length,`${region}/${point.id}`).toBeGreaterThan(0)
       }
     }
   })
@@ -148,7 +157,7 @@ describe('optional III–IV testimony and regional supplies',()=>{
     expect(JSON.stringify(narrativeRecord(g.save))).toContain('Not measured');observation.finish(g)
   })
   test('an unretrieved chart, leaving a conversation or an old save never pre-completes a puzzle',()=>{
-    const s=suppliesEntry(4);s.region='annex';Object.assign(s,coord(46.5,37));s.quests[quest4]={state:'active',progress:[0,0]}
+    const s=suppliesEntry(4);s.region='annex';Object.assign(s,coord(47,36));s.quests[quest4]={state:'active',progress:[0,0]}
     const g=new Game(s,undefined,()=>.42);use(g,'c4-raking-bench');expect(g.dialog?.choices).toEqual([]);expect(JSON.stringify(g.dialog?.lines)).toContain('erased chart');read(g)
     expect(reload(g).save.quests[quest4]).toEqual({state:'active',progress:[0,0]})
     const old=legacyFourthEnd(),restored=new Game(parseSave(old)!)

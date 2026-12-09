@@ -12,7 +12,7 @@ export function suppliesEntry(chapter:3|4,classId:ClassId='knight',difficulty:Se
   const s=chapter===3?advanceTo(northernEntry(classId,'hidden',difficulty),17):advanceTo(testamentEntry(classId,'signed',difficulty),23)
   gainXp(s,chapter===3?QUESTS.q17.xp:QUESTS.q22.xp+QUESTS.q23.xp)
   s.region=chapter===3?'covenant':'pilgrim'
-  Object.assign(s,chapter===3?coord(25,28):coord(24,26))
+  Object.assign(s,chapter===3?coord(25,28):coord(25,23))
   s.checkpoint={region:s.region,...(chapter===3?coord(26,28):coord(28,25))}
   if(chapter===4)s.flags['lyra-refused']=true
   s.updated=Date.now()+100000

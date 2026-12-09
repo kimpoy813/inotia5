@@ -51,28 +51,45 @@ Late pump repairs can enable a safe handover without rewriting the earlier inter
 - Three additional frozen contract tests were derived directly from committed source **532eb08dae8005d973c7a584e848ca46ca09edb9**: all **34 old quests, 14 maps and 46 items**. Only the four documented inspect points are projected out of the old map comparison. Existing mechanics hashes and the four older I–II snapshots were not regenerated from the changed runtime.
 - The numeric journey helper now rejects requests beyond `q26`; later chapters must use explicit ownership and meaningful simulation steps.
 
+## Optional III–IV testimony and regional supplies
+
+Two additional playable side quests now complete the III–IV work-order scope rather than leaving it as a data-only proposal:
+
+| Quest | Unlock / giver | Real route | Deliberate correction |
+| --- | --- | --- | --- |
+| **Six Nights Without Supper** | `q17` done; Oren | Training-hall ration issue ledger → refuge pay counter | Count six nights from the issue date; desertion and dismissal are separate visible options |
+| **The Number They Wrote as Zero** | `q23` done; Naima | Sanctuary erased ward chart → annex raking-light bench | Use the cool side shutter; the hot beam is refused and the chart can be left sealed |
+
+Neither quest writes a main decision: `covenant-trust`, `covenant-proof`, `covenant-witness`, `testament-method`, `testament-custody`, `testament-safe` and `testament-accountable` are asserted unchanged after both completions. Each wrong reading is a real refusal that persists nothing, and each correct reading is recorded only by the visible confirmation.
+
+Ten authored items, four regional workshop patterns, four native enemy atlases (frost hound, ice wraith, radiant husk, prism guard) with guaranteed material drops, two bespoke workstation features and seven quest-gated spawns per region are integrated. Each region has fixed caches sufficient for both of its patterns; full-bag pickups are atomic and full-bag quest rewards stay on the ground across travel and reload. The Prism Guard's frontal sweep bracing was measured against a rear hit and an unbraced hit.
+
+![Pay counter choices at 844×390](review/checkpoint-1.5.1/supplies-choices-844.webp)
+
+**Known unfinished scope:** six of the ten additional recipes have no definitions yet, the new enemies are ordinary regional encounters rather than additional bosses, and Chapters V–VII, the three endings and the final production-art/audio library remain outstanding.
+
 ## Executed verification
 
 Both full browser suites below ran after the route fix. **The default build was restored and tested last.**
 
 | Check | Actual result |
 | --- | --- |
-| Clean install | `npm ci --no-audit --no-fund`: passed, 58 packages |
-| Unit/contract suite | **108/108 passed**, ten files, four unchanged baseline snapshots and three additional frozen-contract tests |
+| Clean install | `npm ci --no-audit --no-fund`: passed, 58 packages (1.5.1 checkpoint) |
+| Unit/contract suite | **227/227 passed**, eleven files, four unchanged baseline snapshots and three additional frozen-contract tests |
 | Production-gate unit tests | **15/15 passed**, using isolated synthetic fixtures, not genuine approval records |
 | Image validation | **944 PNGs** structurally valid: 619 runtime-library + 325 candidate-expansion |
 | Proposed content validation | 15 graybox maps, 40 quests, 25 enemies and 50 items passed static validation; **not runtime integration** |
-| Default build | Strict TypeScript + Vite passed; **1,021 precache entries**, `veilbound-f7f0fe744812fa` |
-| Default full browser suite | **66/66 passed**, zero failures/skips/flaky retries, about 8.1 minutes |
-| Original-world build | Passed; **1,021 precache entries**, `veilbound-d53791acfd1c8c` |
-| Original-world full browser suite | **66/66 passed**, zero failures/skips/flaky retries, about 8.4 minutes |
+| Default build | Strict TypeScript + Vite passed; **1,037 precache entries**, `veilbound-572cf33eacedfc` |
+| Default full browser suite | **70/70 passed**, zero failures/skips/flaky retries, about 9.0 minutes |
+| Original-world build | Passed; **1,037 precache entries**, `veilbound-7cab8f550ab955` |
+| Original-world full browser suite | **70/70 passed**, zero failures/skips/flaky retries, about 9.1 minutes |
 | Ordinary production audit | Passed; mapped inventory/evidence structurally consistent |
 | Fresh production release gate | **Blocked, exit 1**: 1,262 requirements remain incomplete |
 | Preview HTTP smoke | Current HTML/SPA route, manifest, worker, lazy scene chunk and both new PNGs return 200 with expected content types; preview host accepted |
 | Disconnected preview smoke | Offline ready → offline New Game → save → refresh → Continue passed, no page errors |
 | Evidence integrity | All **230** gameplay/inspection records match their saved SHA-256 hashes |
 
-The 66 browser scenarios comprise four new aftermath cases, ten original gameplay regressions, nine Chapter IV cases, seven Chapter III cases, thirteen dedicated mobile cases, five redesign cases and eighteen world/layout cases. Exact per-edition stats are in [verification-1.5.1.json](review/verification-1.5.1.json).
+The 70 browser scenarios comprise four optional-content cases, four aftermath cases, ten original gameplay regressions, nine Chapter IV cases, seven Chapter III cases, thirteen dedicated mobile cases, five redesign cases and eighteen world/layout cases. Exact per-edition stats are in [verification-1.5.1.json](review/verification-1.5.1.json).
 
 The first full original-world run was **65/66**, not a pass. Its existing desktop travel test stopped at tile `53.6879,20.7571`, just outside the 30px interaction range of the road exit. The test now approaches the exit centre after crossing the bridge. No game radius, collision or assertion was weakened. The scenario passed three consecutive focused reruns, then passed in both complete suites. The earlier recall test route also had to use the actual courtyard arch instead of walking into its south wall.
 

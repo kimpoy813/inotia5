@@ -247,7 +247,6 @@ const pilgrim=(()=>{
   const {rect,road,prop,feature,exit,spawn,flora,finish}=build('pilgrim','Aurel Reach','A door outside the register',64,42,1847,'grass')
   rect(0,0,64,6,'wall');rect(5,9,54,22,'cobbles');rect(20,17,13,11,'marble')
   road([[3,28],[13,27],[26,25],[39,24],[55,16]],2,'stone')
-  road([[23,27],[23,25],[25,24],[25,20]],1.8,'cobbles')
   rect(9,31,45,5,'water');rect(17,30,4,7,'bridge');rect(43,30,4,7,'bridge')
   road([[18,37],[28,37],[46,37],[52,36]],1.8,'path')
   prop('hospice',15,17,0,true);prop('hospice',39,16,1,true);prop('hospice',53,11,2,true)
