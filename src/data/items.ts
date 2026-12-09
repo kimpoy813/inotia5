@@ -1,5 +1,10 @@
 import type { Item, Rarity } from '../game/types'
 const definitions: Item[] = [
+  {id:'channel-docket',name:'The Corrected Docket',detail:'Field letters and a working correction, not a command to fill an empty seat. The patient names have been removed from this copy.',type:'Quest',rarity:'Rare',icon:'scroll',value:0},
+  {id:'release-edge',name:'The Unbound Armament',detail:'The Inquisitor’s prism, recut around an open joint. Its bearer chooses the form; no seal decides when their hand may let go.',type:'Gear',slot:'Weapon',rarity:'Legendary',icon:'sword',attack:46,value:465,bonus:{VIT:4,SPI:4,DEX:2},level:11},
+  {id:'handlamp',name:'Naima’s Handlamp',detail:'A hooded oil lamp and a spare wick. It burns without a bound name, and without anyone’s permission.',type:'Gear',slot:'Accessory',rarity:'Rare',icon:'sun',armor:4,value:170,bonus:{VIT:5,SPI:4},level:10},
+  {id:'open-hand',name:'Gloves of the Open Hand',detail:'The first copy of the release instructions was sewn into a pair of working gloves. The wardkeepers kept the corrections on the outside.',type:'Gear',slot:'Gloves',rarity:'Epic',icon:'hand',armor:7,value:225,bonus:{SPI:6,DEX:4},level:11},
+  {id:'wardglass',name:'Wardkeeper’s Glass',detail:'A divided lens. Three wardkeepers hold its diagram; the people in their care can demand another copy.',type:'Gear',slot:'Off-hand',rarity:'Epic',icon:'orb',armor:8,value:225,bonus:{INT:5,VIT:5},level:11},
   { id:'iron', name:'Duskforged Greatsword', detail:'A heavy blade, blackened by the forge rather than magic.', type:'Gear', slot:'Weapon', rarity:'Common', icon:'sword', attack:6, value:18, classes:['knight'] },
   { id:'daggers', name:'Wayfarer’s Knives', detail:'Balanced for the fast, certain cut.', type:'Gear', slot:'Weapon', rarity:'Common', icon:'blades', attack:5, value:17, classes:['assassin'] },
   { id:'staff', name:'Emberwood Staff', detail:'The old wood feels warm in a cold room.', type:'Gear', slot:'Weapon', rarity:'Common', icon:'wand', attack:6, value:18, classes:['warlock','priest'] },
@@ -19,15 +24,15 @@ const definitions: Item[] = [
   { id:'ring', name:'Circle of Twine', detail:'A remembrance tied from the rope of the old bell.', type:'Gear', slot:'Ring I', rarity:'Common', icon:'ring', value:23, bonus:{ DEX:2 } },
   { id:'onyx', name:'Onyx of Two Dawns', detail:'Even a grain of reflected light has a shadow here.', type:'Gear', slot:'Ring II', rarity:'Epic', icon:'ring', value:153, bonus:{ INT:4, STR:4 } },
   { id:'crest', name:'Vigil Keeper’s Crest', detail:'An unbroken oath, worn against the heart.', type:'Gear', slot:'Accessory', rarity:'Legendary', icon:'sun', armor:3, value:280, bonus:{ VIT:4, SPI:4 } },
-  { id:'sigil', name:'Echo of the Unsealed', detail:'There are two quiet voices in the stone. Neither will speak first.', type:'Gear', slot:'Accessory', rarity:'Mythic', icon:'gem', armor:5, value:500, bonus:{ STR:4, DEX:4, INT:4, VIT:4, SPI:4 } },
+  { id:'sigil', name:'Echo of the Unsealed', detail:'Two threads held in one stone. No bond is permission to command the other person.', type:'Gear', slot:'Accessory', rarity:'Mythic', icon:'gem', armor:5, value:500, bonus:{ STR:4, DEX:4, INT:4, VIT:4, SPI:4 } },
   { id:'hp', name:'Crimson Tonic', detail:'Restores 85 HP. A little bitter; swallow quickly.', type:'Supplies', rarity:'Common', icon:'bottle', effect:'hp', amount:85, value:14 },
   { id:'mp', name:'Azure Tonic', detail:'Restores 55 MP. Tastes of cold springwater.', type:'Supplies', rarity:'Common', icon:'bottle', effect:'mp', amount:55, value:13 },
   { id:'cleanse', name:'Pilgrim’s Prayer', detail:'A scroll that removes harmful effects.', type:'Supplies', rarity:'Uncommon', icon:'scroll', effect:'cleanse', value:22 },
   { id:'herb', name:'Moonmint', detail:'Crushed leaves have a cool, sweet scent.', type:'Materials', rarity:'Common', icon:'leaf', value:3 },
   { id:'ore', name:'Pine-Iron Ore', detail:'Blue-grey iron found where water runs under the hills.', type:'Materials', rarity:'Common', icon:'stone', value:5 },
   { id:'essence', name:'Veil Dust', detail:'Fine grains caught in the wake of corrupted creatures.', type:'Materials', rarity:'Uncommon', icon:'gem', value:8 },
-  { id:'dispatch', name:'Tarek’s Dispatch', detail:'The wax has an impression of an eye drawn inside a door.', type:'Quest', rarity:'Uncommon', icon:'scroll', value:0 },
-  { id:'shard', name:'The Oath Shard', detail:'It does not reflect your face. It remembers it.', type:'Quest', rarity:'Epic', icon:'gem', value:0 },
+  { id:'dispatch', name:'Tarek’s Dispatch', detail:'Crown orders, countersigned by your old order. Tarek’s earlier signature is still legible.', type:'Quest', rarity:'Uncommon', icon:'scroll', value:0 },
+  { id:'shard', name:'The Oath Shard', detail:'A fragment of the barrier. A voice within it offered their name in exchange for your life.', type:'Quest', rarity:'Epic', icon:'gem', value:0 },
   { id:'bell-key', name:'Last Bell Clapper', detail:'There is a name cut into the handle. Caldus, in two different hands.', type:'Quest', rarity:'Rare', icon:'bell', value:0 },
   { id:'archive-bronze', name:'Resonant Bronze', detail:'Tap it and you can hear a chime under the sound of water.', type:'Materials', rarity:'Uncommon', icon:'stone', value:12 },
   { id:'rainmantle', name:'Rainkeeper Mantle', detail:'A lead-blue coat issued to the archives’ night watch.', type:'Gear', slot:'Chest', rarity:'Epic', icon:'mail', armor:15, value:164, bonus:{ VIT:4, DEX:2 }, level:5 },
@@ -36,6 +41,11 @@ const definitions: Item[] = [
   { id:'oathweave', name:'Ribbonbound Gloves', detail:'Held together with prayer ribbon and common honesty.', type:'Gear', slot:'Gloves', rarity:'Epic', icon:'hand', value:131, armor:5, bonus:{ SPI:4, INT:3 }, level:5 },
   { id:'dawnseal', name:'Seal of Returned Names', detail:'A pin struck from a shard of the empty bell. The names are now on the outside.', type:'Gear', slot:'Accessory', rarity:'Legendary', icon:'sun', value:320, armor:6, bonus:{ VIT:6, STR:3 }, level:7 },
   { id:'cipherheart', name:'Quiet Lantern Charm', detail:'A glimpse of light, folded out of a sheet of black paper.', type:'Gear', slot:'Accessory', rarity:'Legendary', icon:'ghost', value:320, armor:1, bonus:{ DEX:6, SPI:5, INT:2 }, level:7 },
+  { id:'covenant-key', name:'Unfinished Commission', detail:'Veyra’s signature accepts the order. The completion space is empty. You carry the original now.', type:'Quest', rarity:'Rare', icon:'scroll', value:0 },
+  { id:'oathsteel', name:'Uncommanded Armament', detail:'Hadrik’s tempered steel, freed of its master’s seal. It takes the shape its bearer chooses.', type:'Gear', slot:'Weapon', rarity:'Legendary', icon:'sword', attack:40, value:410, bonus:{ DEX:4, VIT:4, INT:2 }, level:9 },
+  { id:'hearthpin', name:'Pin of the Open Hearth', detail:'Two hinges worked into a small silver pin. The door opens from either side.', type:'Gear', slot:'Necklace', rarity:'Rare', icon:'gem', armor:2, value:132, bonus:{ SPI:4, VIT:4 }, level:8 },
+  { id:'free-witness', name:'Ring of the Third Note', detail:'A notched brass circle. The missing note in the courier’s signal means the rider may refuse.', type:'Gear', slot:'Ring I', rarity:'Epic', icon:'ring', value:185, bonus:{ SPI:6, VIT:4 }, level:9 },
+  { id:'sealed-writ', name:'Winter’s Sealed Writ', detail:'A statement given the force of a command. The seal will outlast the witness’s right to correct it.', type:'Gear', slot:'Off-hand', rarity:'Epic', icon:'scroll', armor:5, attack:5, value:185, bonus:{ INT:4, DEX:3 }, level:9 },
 ]
 export const ITEMS: Record<string, Item> = Object.fromEntries(definitions.map(i => [i.id, i]))
 export const RARITY: Record<Rarity,string> = { Common:'#d3d6cf', Uncommon:'#a5dd9e', Rare:'#8bc5ee', Epic:'#c8a6ef', Legendary:'#efbe74', Mythic:'#f58da8' }

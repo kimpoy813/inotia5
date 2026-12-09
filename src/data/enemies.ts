@@ -1,6 +1,12 @@
 import type { StatusSpec } from '../game/types'
 export type EnemyDef = { name: string; kind: string; color: string; hp: number; attack: number; armor: number; resist: number; xp: number; gold: number; speed: number; range: number; sight: number; windup: number; rest: number; style: 'bite' | 'strike' | 'bolt' | 'pounce' | 'boss' | 'charge' | 'fan' | 'sweep'; loot: [string, number][]; ailment?: StatusSpec }
 export const ENEMIES = {
+  sunward:{name:'Synod Censor',kind:'sunward',color:'#dec592',hp:245,attack:31,armor:15,resist:13,xp:96,gold:28,speed:39,range:40,sight:109,windup:980,rest:1450,style:'sweep',loot:[['ore',.8],['hp',.7]],ailment:{id:'sunder',time:2,strength:.16}},
+  votive:{name:'Votive Moth',kind:'votive',color:'#a6dad9',hp:196,attack:28,armor:8,resist:18,xp:91,gold:26,speed:44,range:91,sight:119,windup:1100,rest:1780,style:'fan',loot:[['essence',.8],['mp',.7]],ailment:{id:'silence',time:1.2}},
+  inquisitor:{name:'Serev, Radiant Inquisitor',kind:'inquisitor',color:'#e8cf9f',hp:2680,attack:47,armor:20,resist:19,xp:590,gold:255,speed:39,range:72,sight:162,windup:1200,rest:1550,style:'boss',loot:[['hp',1],['mp',1],['cleanse',1]]},
+  covenantScout:{name:'Covenant Pursuer',kind:'covenantScout',color:'#b78994',hp:178,attack:26,armor:9,resist:10,xp:78,gold:22,speed:49,range:39,sight:103,windup:850,rest:1370,style:'sweep',loot:[['ore',.85],['mp',.55]],ailment:{id:'bleed',time:2.5,strength:3}},
+  ashbound:{name:'Ashbound Instructor',kind:'ashbound',color:'#94b4bc',hp:225,attack:28,armor:14,resist:10,xp:88,gold:25,speed:35,range:68,sight:108,windup:1000,rest:1510,style:'charge',loot:[['ore',1],['hp',.6]],ailment:{id:'slow',time:2,strength:.22}},
+  executioner:{name:'Hadrik, Covenant Executioner',kind:'executioner',color:'#d4ad97',hp:2120,attack:42,armor:18,resist:16,xp:480,gold:210,speed:43,range:62,sight:155,windup:1120,rest:1500,style:'boss',loot:[['hp',1],['mp',1],['ore',1]]},
   omen: { name:'Fractured Spark', kind:'wisp', color:'#cc93f5', hp:31, attack:10, armor:0, resist:0, xp:18, gold:4, speed:31, range:72, sight:91, windup:780, rest:1800, style:'bolt', loot:[] },
   slime: { name:'Corrupted Slime', kind:'slime', color:'#79c4ba', hp:45, attack:13, armor:2, resist:3, xp:24, gold:7, speed:31, range:22, sight:82, windup:670, rest:1250, style:'bite', loot:[['essence',.56],['hp',.36]] },
   goblin: { name:'Goblin Forager', kind:'goblin', color:'#a8aa65', hp:66, attack:17, armor:4, resist:2, xp:32, gold:10, speed:45, range:23, sight:89, windup:490, rest:980, style:'strike', loot:[['ore',.70],['boots',.18]] },
@@ -21,6 +27,12 @@ export const ENEMIES = {
 export type EnemyId = keyof typeof ENEMIES
 
 export const BESTIARY: { id:EnemyId; habitat:string; note:string; tell:string }[] = [
+  {id:'sunward',habitat:'Aurel Reach & the Mercy Annex',note:'An examiner promoted to guard when the patients started asking to leave. The shield carries a register, not a holy command.',tell:'A broad, slow shield cleave. Get behind the shoulder before its marked arc closes.'},
+  {id:'votive',habitat:'The Glass Sanctuary',note:'A crystal mechanism built to carry a ward lamp between beds. It now follows the tone that used to summon its keeper.',tell:'Its wing lenses paint a fan of rays. Step between them; a hit briefly silences skills.'},
+  {id:'inquisitor',habitat:'The Mercy Annex',note:'Serev kept the lights burning and stopped asking who had been made into their fuel. A joint commission is not a divided responsibility.',tell:'Three phases: prismatic fans, safe-centre rings, then marked ground strikes and reinforcements. The staff pauses after a committed attack; use that opening.'},
+  {id:'covenantScout',habitat:'Covenant outpost & training hall',note:'A courier’s clasp sewn under the collar. The pursuit order offers no way to return without a parcel.',tell:'The two hooked blades commit to a short forward sweep. Step behind the shoulder during the windup.'},
+  {id:'ashbound',habitat:'The Quiet Curriculum',note:'A training frame still repeating the lesson after its students left.',tell:'The bronze frame locks a narrow charge lane. Dodge sideways, not along its length.'},
+  {id:'executioner',habitat:'Shrine of the Unwritten',note:'Hadrik is a man who mistook finishing an order for ending his responsibility.',tell:'Three phases: measured cleaves, ranged volleys, then a pursuit with ground strikes. The command is fixed when the warning appears; move before the blade follows.'},
   {id:'omen',habitat:'Lumenford',note:'A name in the act of being taken.',tell:'Sidestep when its thin line turns bright. The bolt travels in a straight line.'},
   {id:'slime',habitat:'Whisperpine Road',note:'Veil residue soaked into the old roadside pools.',tell:'Retreat just beyond its bite, then strike during the pause.'},
   {id:'goblin',habitat:'Whisperpine Road',note:'Collects metal scraps the Crown left in the mud.',tell:'Its short cleaver only reaches in front.'},

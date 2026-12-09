@@ -1,0 +1,7059 @@
+{
+  "version": 1,
+  "human": {
+    "knight-0-0-0": {
+      "url": "/art/redesign/humans/knight-0-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-0-0-1": {
+      "url": "/art/redesign/humans/knight-0-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-0-1-0": {
+      "url": "/art/redesign/humans/knight-0-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-0-1-1": {
+      "url": "/art/redesign/humans/knight-0-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-0-2-0": {
+      "url": "/art/redesign/humans/knight-0-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-0-2-1": {
+      "url": "/art/redesign/humans/knight-0-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-0-3-0": {
+      "url": "/art/redesign/humans/knight-0-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-0-3-1": {
+      "url": "/art/redesign/humans/knight-0-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-1-0-0": {
+      "url": "/art/redesign/humans/knight-1-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-1-0-1": {
+      "url": "/art/redesign/humans/knight-1-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-1-1-0": {
+      "url": "/art/redesign/humans/knight-1-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-1-1-1": {
+      "url": "/art/redesign/humans/knight-1-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-1-2-0": {
+      "url": "/art/redesign/humans/knight-1-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-1-2-1": {
+      "url": "/art/redesign/humans/knight-1-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-1-3-0": {
+      "url": "/art/redesign/humans/knight-1-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-1-3-1": {
+      "url": "/art/redesign/humans/knight-1-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-2-0-0": {
+      "url": "/art/redesign/humans/knight-2-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-2-0-1": {
+      "url": "/art/redesign/humans/knight-2-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-2-1-0": {
+      "url": "/art/redesign/humans/knight-2-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-2-1-1": {
+      "url": "/art/redesign/humans/knight-2-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-2-2-0": {
+      "url": "/art/redesign/humans/knight-2-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-2-2-1": {
+      "url": "/art/redesign/humans/knight-2-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-2-3-0": {
+      "url": "/art/redesign/humans/knight-2-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-2-3-1": {
+      "url": "/art/redesign/humans/knight-2-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-3-0-0": {
+      "url": "/art/redesign/humans/knight-3-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-3-0-1": {
+      "url": "/art/redesign/humans/knight-3-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-3-1-0": {
+      "url": "/art/redesign/humans/knight-3-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-3-1-1": {
+      "url": "/art/redesign/humans/knight-3-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-3-2-0": {
+      "url": "/art/redesign/humans/knight-3-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-3-2-1": {
+      "url": "/art/redesign/humans/knight-3-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-3-3-0": {
+      "url": "/art/redesign/humans/knight-3-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-3-3-1": {
+      "url": "/art/redesign/humans/knight-3-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-4-0-0": {
+      "url": "/art/redesign/humans/knight-4-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-4-0-1": {
+      "url": "/art/redesign/humans/knight-4-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-4-1-0": {
+      "url": "/art/redesign/humans/knight-4-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-4-1-1": {
+      "url": "/art/redesign/humans/knight-4-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-4-2-0": {
+      "url": "/art/redesign/humans/knight-4-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-4-2-1": {
+      "url": "/art/redesign/humans/knight-4-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-4-3-0": {
+      "url": "/art/redesign/humans/knight-4-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-4-3-1": {
+      "url": "/art/redesign/humans/knight-4-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-5-0-0": {
+      "url": "/art/redesign/humans/knight-5-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-5-0-1": {
+      "url": "/art/redesign/humans/knight-5-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-5-1-0": {
+      "url": "/art/redesign/humans/knight-5-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-5-1-1": {
+      "url": "/art/redesign/humans/knight-5-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-5-2-0": {
+      "url": "/art/redesign/humans/knight-5-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-5-2-1": {
+      "url": "/art/redesign/humans/knight-5-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-5-3-0": {
+      "url": "/art/redesign/humans/knight-5-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "knight-5-3-1": {
+      "url": "/art/redesign/humans/knight-5-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-0-0-0": {
+      "url": "/art/redesign/humans/assassin-0-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-0-0-1": {
+      "url": "/art/redesign/humans/assassin-0-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-0-1-0": {
+      "url": "/art/redesign/humans/assassin-0-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-0-1-1": {
+      "url": "/art/redesign/humans/assassin-0-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-0-2-0": {
+      "url": "/art/redesign/humans/assassin-0-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-0-2-1": {
+      "url": "/art/redesign/humans/assassin-0-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-0-3-0": {
+      "url": "/art/redesign/humans/assassin-0-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-0-3-1": {
+      "url": "/art/redesign/humans/assassin-0-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-1-0-0": {
+      "url": "/art/redesign/humans/assassin-1-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-1-0-1": {
+      "url": "/art/redesign/humans/assassin-1-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-1-1-0": {
+      "url": "/art/redesign/humans/assassin-1-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-1-1-1": {
+      "url": "/art/redesign/humans/assassin-1-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-1-2-0": {
+      "url": "/art/redesign/humans/assassin-1-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-1-2-1": {
+      "url": "/art/redesign/humans/assassin-1-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-1-3-0": {
+      "url": "/art/redesign/humans/assassin-1-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-1-3-1": {
+      "url": "/art/redesign/humans/assassin-1-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-2-0-0": {
+      "url": "/art/redesign/humans/assassin-2-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-2-0-1": {
+      "url": "/art/redesign/humans/assassin-2-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-2-1-0": {
+      "url": "/art/redesign/humans/assassin-2-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-2-1-1": {
+      "url": "/art/redesign/humans/assassin-2-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-2-2-0": {
+      "url": "/art/redesign/humans/assassin-2-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-2-2-1": {
+      "url": "/art/redesign/humans/assassin-2-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-2-3-0": {
+      "url": "/art/redesign/humans/assassin-2-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-2-3-1": {
+      "url": "/art/redesign/humans/assassin-2-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-3-0-0": {
+      "url": "/art/redesign/humans/assassin-3-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-3-0-1": {
+      "url": "/art/redesign/humans/assassin-3-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-3-1-0": {
+      "url": "/art/redesign/humans/assassin-3-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-3-1-1": {
+      "url": "/art/redesign/humans/assassin-3-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-3-2-0": {
+      "url": "/art/redesign/humans/assassin-3-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-3-2-1": {
+      "url": "/art/redesign/humans/assassin-3-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-3-3-0": {
+      "url": "/art/redesign/humans/assassin-3-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-3-3-1": {
+      "url": "/art/redesign/humans/assassin-3-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-4-0-0": {
+      "url": "/art/redesign/humans/assassin-4-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-4-0-1": {
+      "url": "/art/redesign/humans/assassin-4-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-4-1-0": {
+      "url": "/art/redesign/humans/assassin-4-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-4-1-1": {
+      "url": "/art/redesign/humans/assassin-4-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-4-2-0": {
+      "url": "/art/redesign/humans/assassin-4-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-4-2-1": {
+      "url": "/art/redesign/humans/assassin-4-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-4-3-0": {
+      "url": "/art/redesign/humans/assassin-4-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-4-3-1": {
+      "url": "/art/redesign/humans/assassin-4-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-5-0-0": {
+      "url": "/art/redesign/humans/assassin-5-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-5-0-1": {
+      "url": "/art/redesign/humans/assassin-5-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-5-1-0": {
+      "url": "/art/redesign/humans/assassin-5-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-5-1-1": {
+      "url": "/art/redesign/humans/assassin-5-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-5-2-0": {
+      "url": "/art/redesign/humans/assassin-5-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-5-2-1": {
+      "url": "/art/redesign/humans/assassin-5-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-5-3-0": {
+      "url": "/art/redesign/humans/assassin-5-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "assassin-5-3-1": {
+      "url": "/art/redesign/humans/assassin-5-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-0-0-0": {
+      "url": "/art/redesign/humans/warlock-0-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-0-0-1": {
+      "url": "/art/redesign/humans/warlock-0-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-0-1-0": {
+      "url": "/art/redesign/humans/warlock-0-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-0-1-1": {
+      "url": "/art/redesign/humans/warlock-0-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-0-2-0": {
+      "url": "/art/redesign/humans/warlock-0-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-0-2-1": {
+      "url": "/art/redesign/humans/warlock-0-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-0-3-0": {
+      "url": "/art/redesign/humans/warlock-0-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-0-3-1": {
+      "url": "/art/redesign/humans/warlock-0-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-1-0-0": {
+      "url": "/art/redesign/humans/warlock-1-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-1-0-1": {
+      "url": "/art/redesign/humans/warlock-1-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-1-1-0": {
+      "url": "/art/redesign/humans/warlock-1-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-1-1-1": {
+      "url": "/art/redesign/humans/warlock-1-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-1-2-0": {
+      "url": "/art/redesign/humans/warlock-1-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-1-2-1": {
+      "url": "/art/redesign/humans/warlock-1-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-1-3-0": {
+      "url": "/art/redesign/humans/warlock-1-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-1-3-1": {
+      "url": "/art/redesign/humans/warlock-1-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-2-0-0": {
+      "url": "/art/redesign/humans/warlock-2-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-2-0-1": {
+      "url": "/art/redesign/humans/warlock-2-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-2-1-0": {
+      "url": "/art/redesign/humans/warlock-2-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-2-1-1": {
+      "url": "/art/redesign/humans/warlock-2-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-2-2-0": {
+      "url": "/art/redesign/humans/warlock-2-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-2-2-1": {
+      "url": "/art/redesign/humans/warlock-2-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-2-3-0": {
+      "url": "/art/redesign/humans/warlock-2-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-2-3-1": {
+      "url": "/art/redesign/humans/warlock-2-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-3-0-0": {
+      "url": "/art/redesign/humans/warlock-3-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-3-0-1": {
+      "url": "/art/redesign/humans/warlock-3-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-3-1-0": {
+      "url": "/art/redesign/humans/warlock-3-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-3-1-1": {
+      "url": "/art/redesign/humans/warlock-3-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-3-2-0": {
+      "url": "/art/redesign/humans/warlock-3-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-3-2-1": {
+      "url": "/art/redesign/humans/warlock-3-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-3-3-0": {
+      "url": "/art/redesign/humans/warlock-3-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-3-3-1": {
+      "url": "/art/redesign/humans/warlock-3-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-4-0-0": {
+      "url": "/art/redesign/humans/warlock-4-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-4-0-1": {
+      "url": "/art/redesign/humans/warlock-4-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-4-1-0": {
+      "url": "/art/redesign/humans/warlock-4-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-4-1-1": {
+      "url": "/art/redesign/humans/warlock-4-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-4-2-0": {
+      "url": "/art/redesign/humans/warlock-4-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-4-2-1": {
+      "url": "/art/redesign/humans/warlock-4-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-4-3-0": {
+      "url": "/art/redesign/humans/warlock-4-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-4-3-1": {
+      "url": "/art/redesign/humans/warlock-4-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-5-0-0": {
+      "url": "/art/redesign/humans/warlock-5-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-5-0-1": {
+      "url": "/art/redesign/humans/warlock-5-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-5-1-0": {
+      "url": "/art/redesign/humans/warlock-5-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-5-1-1": {
+      "url": "/art/redesign/humans/warlock-5-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-5-2-0": {
+      "url": "/art/redesign/humans/warlock-5-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-5-2-1": {
+      "url": "/art/redesign/humans/warlock-5-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-5-3-0": {
+      "url": "/art/redesign/humans/warlock-5-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warlock-5-3-1": {
+      "url": "/art/redesign/humans/warlock-5-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-0-0-0": {
+      "url": "/art/redesign/humans/priest-0-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-0-0-1": {
+      "url": "/art/redesign/humans/priest-0-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-0-1-0": {
+      "url": "/art/redesign/humans/priest-0-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-0-1-1": {
+      "url": "/art/redesign/humans/priest-0-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-0-2-0": {
+      "url": "/art/redesign/humans/priest-0-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-0-2-1": {
+      "url": "/art/redesign/humans/priest-0-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-0-3-0": {
+      "url": "/art/redesign/humans/priest-0-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-0-3-1": {
+      "url": "/art/redesign/humans/priest-0-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-1-0-0": {
+      "url": "/art/redesign/humans/priest-1-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-1-0-1": {
+      "url": "/art/redesign/humans/priest-1-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-1-1-0": {
+      "url": "/art/redesign/humans/priest-1-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-1-1-1": {
+      "url": "/art/redesign/humans/priest-1-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-1-2-0": {
+      "url": "/art/redesign/humans/priest-1-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-1-2-1": {
+      "url": "/art/redesign/humans/priest-1-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-1-3-0": {
+      "url": "/art/redesign/humans/priest-1-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-1-3-1": {
+      "url": "/art/redesign/humans/priest-1-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-2-0-0": {
+      "url": "/art/redesign/humans/priest-2-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-2-0-1": {
+      "url": "/art/redesign/humans/priest-2-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-2-1-0": {
+      "url": "/art/redesign/humans/priest-2-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-2-1-1": {
+      "url": "/art/redesign/humans/priest-2-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-2-2-0": {
+      "url": "/art/redesign/humans/priest-2-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-2-2-1": {
+      "url": "/art/redesign/humans/priest-2-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-2-3-0": {
+      "url": "/art/redesign/humans/priest-2-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-2-3-1": {
+      "url": "/art/redesign/humans/priest-2-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-3-0-0": {
+      "url": "/art/redesign/humans/priest-3-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-3-0-1": {
+      "url": "/art/redesign/humans/priest-3-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-3-1-0": {
+      "url": "/art/redesign/humans/priest-3-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-3-1-1": {
+      "url": "/art/redesign/humans/priest-3-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-3-2-0": {
+      "url": "/art/redesign/humans/priest-3-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-3-2-1": {
+      "url": "/art/redesign/humans/priest-3-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-3-3-0": {
+      "url": "/art/redesign/humans/priest-3-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-3-3-1": {
+      "url": "/art/redesign/humans/priest-3-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-4-0-0": {
+      "url": "/art/redesign/humans/priest-4-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-4-0-1": {
+      "url": "/art/redesign/humans/priest-4-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-4-1-0": {
+      "url": "/art/redesign/humans/priest-4-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-4-1-1": {
+      "url": "/art/redesign/humans/priest-4-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-4-2-0": {
+      "url": "/art/redesign/humans/priest-4-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-4-2-1": {
+      "url": "/art/redesign/humans/priest-4-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-4-3-0": {
+      "url": "/art/redesign/humans/priest-4-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-4-3-1": {
+      "url": "/art/redesign/humans/priest-4-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-5-0-0": {
+      "url": "/art/redesign/humans/priest-5-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-5-0-1": {
+      "url": "/art/redesign/humans/priest-5-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-5-1-0": {
+      "url": "/art/redesign/humans/priest-5-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-5-1-1": {
+      "url": "/art/redesign/humans/priest-5-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-5-2-0": {
+      "url": "/art/redesign/humans/priest-5-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-5-2-1": {
+      "url": "/art/redesign/humans/priest-5-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-5-3-0": {
+      "url": "/art/redesign/humans/priest-5-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "priest-5-3-1": {
+      "url": "/art/redesign/humans/priest-5-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-0-0-0": {
+      "url": "/art/redesign/humans/ranger-0-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-0-0-1": {
+      "url": "/art/redesign/humans/ranger-0-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-0-1-0": {
+      "url": "/art/redesign/humans/ranger-0-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-0-1-1": {
+      "url": "/art/redesign/humans/ranger-0-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-0-2-0": {
+      "url": "/art/redesign/humans/ranger-0-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-0-2-1": {
+      "url": "/art/redesign/humans/ranger-0-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-0-3-0": {
+      "url": "/art/redesign/humans/ranger-0-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-0-3-1": {
+      "url": "/art/redesign/humans/ranger-0-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-1-0-0": {
+      "url": "/art/redesign/humans/ranger-1-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-1-0-1": {
+      "url": "/art/redesign/humans/ranger-1-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-1-1-0": {
+      "url": "/art/redesign/humans/ranger-1-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-1-1-1": {
+      "url": "/art/redesign/humans/ranger-1-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-1-2-0": {
+      "url": "/art/redesign/humans/ranger-1-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-1-2-1": {
+      "url": "/art/redesign/humans/ranger-1-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-1-3-0": {
+      "url": "/art/redesign/humans/ranger-1-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-1-3-1": {
+      "url": "/art/redesign/humans/ranger-1-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-2-0-0": {
+      "url": "/art/redesign/humans/ranger-2-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-2-0-1": {
+      "url": "/art/redesign/humans/ranger-2-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-2-1-0": {
+      "url": "/art/redesign/humans/ranger-2-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-2-1-1": {
+      "url": "/art/redesign/humans/ranger-2-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-2-2-0": {
+      "url": "/art/redesign/humans/ranger-2-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-2-2-1": {
+      "url": "/art/redesign/humans/ranger-2-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-2-3-0": {
+      "url": "/art/redesign/humans/ranger-2-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-2-3-1": {
+      "url": "/art/redesign/humans/ranger-2-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-3-0-0": {
+      "url": "/art/redesign/humans/ranger-3-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-3-0-1": {
+      "url": "/art/redesign/humans/ranger-3-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-3-1-0": {
+      "url": "/art/redesign/humans/ranger-3-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-3-1-1": {
+      "url": "/art/redesign/humans/ranger-3-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-3-2-0": {
+      "url": "/art/redesign/humans/ranger-3-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-3-2-1": {
+      "url": "/art/redesign/humans/ranger-3-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-3-3-0": {
+      "url": "/art/redesign/humans/ranger-3-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-3-3-1": {
+      "url": "/art/redesign/humans/ranger-3-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-4-0-0": {
+      "url": "/art/redesign/humans/ranger-4-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-4-0-1": {
+      "url": "/art/redesign/humans/ranger-4-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-4-1-0": {
+      "url": "/art/redesign/humans/ranger-4-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-4-1-1": {
+      "url": "/art/redesign/humans/ranger-4-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-4-2-0": {
+      "url": "/art/redesign/humans/ranger-4-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-4-2-1": {
+      "url": "/art/redesign/humans/ranger-4-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-4-3-0": {
+      "url": "/art/redesign/humans/ranger-4-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-4-3-1": {
+      "url": "/art/redesign/humans/ranger-4-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-5-0-0": {
+      "url": "/art/redesign/humans/ranger-5-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-5-0-1": {
+      "url": "/art/redesign/humans/ranger-5-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-5-1-0": {
+      "url": "/art/redesign/humans/ranger-5-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-5-1-1": {
+      "url": "/art/redesign/humans/ranger-5-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-5-2-0": {
+      "url": "/art/redesign/humans/ranger-5-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-5-2-1": {
+      "url": "/art/redesign/humans/ranger-5-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-5-3-0": {
+      "url": "/art/redesign/humans/ranger-5-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ranger-5-3-1": {
+      "url": "/art/redesign/humans/ranger-5-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-0-0-0": {
+      "url": "/art/redesign/humans/warrior-0-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-0-0-1": {
+      "url": "/art/redesign/humans/warrior-0-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-0-1-0": {
+      "url": "/art/redesign/humans/warrior-0-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-0-1-1": {
+      "url": "/art/redesign/humans/warrior-0-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-0-2-0": {
+      "url": "/art/redesign/humans/warrior-0-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-0-2-1": {
+      "url": "/art/redesign/humans/warrior-0-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-0-3-0": {
+      "url": "/art/redesign/humans/warrior-0-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-0-3-1": {
+      "url": "/art/redesign/humans/warrior-0-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-1-0-0": {
+      "url": "/art/redesign/humans/warrior-1-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-1-0-1": {
+      "url": "/art/redesign/humans/warrior-1-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-1-1-0": {
+      "url": "/art/redesign/humans/warrior-1-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-1-1-1": {
+      "url": "/art/redesign/humans/warrior-1-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-1-2-0": {
+      "url": "/art/redesign/humans/warrior-1-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-1-2-1": {
+      "url": "/art/redesign/humans/warrior-1-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-1-3-0": {
+      "url": "/art/redesign/humans/warrior-1-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-1-3-1": {
+      "url": "/art/redesign/humans/warrior-1-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-2-0-0": {
+      "url": "/art/redesign/humans/warrior-2-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-2-0-1": {
+      "url": "/art/redesign/humans/warrior-2-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-2-1-0": {
+      "url": "/art/redesign/humans/warrior-2-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-2-1-1": {
+      "url": "/art/redesign/humans/warrior-2-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-2-2-0": {
+      "url": "/art/redesign/humans/warrior-2-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-2-2-1": {
+      "url": "/art/redesign/humans/warrior-2-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-2-3-0": {
+      "url": "/art/redesign/humans/warrior-2-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-2-3-1": {
+      "url": "/art/redesign/humans/warrior-2-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-3-0-0": {
+      "url": "/art/redesign/humans/warrior-3-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-3-0-1": {
+      "url": "/art/redesign/humans/warrior-3-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-3-1-0": {
+      "url": "/art/redesign/humans/warrior-3-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-3-1-1": {
+      "url": "/art/redesign/humans/warrior-3-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-3-2-0": {
+      "url": "/art/redesign/humans/warrior-3-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-3-2-1": {
+      "url": "/art/redesign/humans/warrior-3-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-3-3-0": {
+      "url": "/art/redesign/humans/warrior-3-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-3-3-1": {
+      "url": "/art/redesign/humans/warrior-3-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-4-0-0": {
+      "url": "/art/redesign/humans/warrior-4-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-4-0-1": {
+      "url": "/art/redesign/humans/warrior-4-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-4-1-0": {
+      "url": "/art/redesign/humans/warrior-4-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-4-1-1": {
+      "url": "/art/redesign/humans/warrior-4-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-4-2-0": {
+      "url": "/art/redesign/humans/warrior-4-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-4-2-1": {
+      "url": "/art/redesign/humans/warrior-4-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-4-3-0": {
+      "url": "/art/redesign/humans/warrior-4-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-4-3-1": {
+      "url": "/art/redesign/humans/warrior-4-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-5-0-0": {
+      "url": "/art/redesign/humans/warrior-5-0-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-5-0-1": {
+      "url": "/art/redesign/humans/warrior-5-0-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-5-1-0": {
+      "url": "/art/redesign/humans/warrior-5-1-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-5-1-1": {
+      "url": "/art/redesign/humans/warrior-5-1-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-5-2-0": {
+      "url": "/art/redesign/humans/warrior-5-2-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-5-2-1": {
+      "url": "/art/redesign/humans/warrior-5-2-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-5-3-0": {
+      "url": "/art/redesign/humans/warrior-5-3-0.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "warrior-5-3-1": {
+      "url": "/art/redesign/humans/warrior-5-3-1.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "tarek": {
+      "url": "/art/redesign/npcs/tarek.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "lyra": {
+      "url": "/art/redesign/npcs/lyra.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "veyra": {
+      "url": "/art/redesign/npcs/veyra.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "seris": {
+      "url": "/art/redesign/npcs/seris.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "guard": {
+      "url": "/art/redesign/npcs/guard.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "mara": {
+      "url": "/art/redesign/npcs/mara.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "corin": {
+      "url": "/art/redesign/npcs/corin.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "iona": {
+      "url": "/art/redesign/npcs/iona.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "mira": {
+      "url": "/art/redesign/npcs/mira.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "gatekeeper": {
+      "url": "/art/redesign/npcs/gatekeeper.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ren": {
+      "url": "/art/redesign/npcs/ren.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "forge-city": {
+      "url": "/art/redesign/npcs/forge-city.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "ellan": {
+      "url": "/art/redesign/npcs/ellan.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "bess": {
+      "url": "/art/redesign/npcs/bess.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "oren": {
+      "url": "/art/redesign/npcs/oren.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "naima": {
+      "url": "/art/redesign/npcs/naima.png",
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    }
+  },
+  "enemy": {
+    "omen": {
+      "url": "/art/redesign/enemies/omen.png",
+      "cell": [
+        48,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "slime": {
+      "url": "/art/redesign/enemies/slime.png",
+      "cell": [
+        48,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "goblin": {
+      "url": "/art/redesign/enemies/goblin.png",
+      "cell": [
+        48,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "bat": {
+      "url": "/art/redesign/enemies/bat.png",
+      "cell": [
+        48,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "bandit": {
+      "url": "/art/redesign/enemies/bandit.png",
+      "cell": [
+        48,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "wolf": {
+      "url": "/art/redesign/enemies/wolf.png",
+      "cell": [
+        48,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "spider": {
+      "url": "/art/redesign/enemies/spider.png",
+      "cell": [
+        48,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "wisp": {
+      "url": "/art/redesign/enemies/wisp.png",
+      "cell": [
+        48,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "skeleton": {
+      "url": "/art/redesign/enemies/skeleton.png",
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "guardian": {
+      "url": "/art/redesign/enemies/guardian.png",
+      "cell": [
+        54,
+        57
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "siltmaw": {
+      "url": "/art/redesign/enemies/siltmaw.png",
+      "cell": [
+        62,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "bellwing": {
+      "url": "/art/redesign/enemies/bellwing.png",
+      "cell": [
+        62,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "bailiff": {
+      "url": "/art/redesign/enemies/bailiff.png",
+      "cell": [
+        48,
+        50
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "archiveHusk": {
+      "url": "/art/redesign/enemies/archiveHusk.png",
+      "cell": [
+        67,
+        67
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "hollow": {
+      "url": "/art/redesign/enemies/hollow.png",
+      "cell": [
+        100,
+        94
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "warden": {
+      "url": "/art/redesign/enemies/warden.png",
+      "cell": [
+        86,
+        88
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "covenantScout": {
+      "url": "/art/redesign/enemies/covenantScout.png",
+      "cell": [
+        72,
+        58
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "ashbound": {
+      "url": "/art/redesign/enemies/ashbound.png",
+      "cell": [
+        64,
+        66
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "executioner": {
+      "url": "/art/redesign/enemies/executioner.png",
+      "cell": [
+        92,
+        88
+      ],
+      "frames": 9,
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "footPad": 3
+    },
+    "sunward": {
+      "url": "/art/redesign/enemies/sunward.png",
+      "cell": [
+        80,
+        72
+      ],
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "votive": {
+      "url": "/art/redesign/enemies/votive.png",
+      "cell": [
+        80,
+        66
+      ],
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "inquisitor": {
+      "url": "/art/redesign/enemies/inquisitor.png",
+      "cell": [
+        108,
+        104
+      ],
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "inquisitor-phase-2": {
+      "url": "/art/redesign/enemies/inquisitor-phase-2.png",
+      "cell": [
+        108,
+        104
+      ],
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "inquisitor-phase-3": {
+      "url": "/art/redesign/enemies/inquisitor-phase-3.png",
+      "cell": [
+        108,
+        104
+      ],
+      "rows": [
+        "native",
+        "mirrored"
+      ],
+      "frames": 9,
+      "footPad": 3
+    }
+  },
+  "terrain": {
+    "village": {
+      "url": "/art/redesign/terrain/village.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "road": {
+      "url": "/art/redesign/terrain/road.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "forest": {
+      "url": "/art/redesign/terrain/forest.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "spire": {
+      "url": "/art/redesign/terrain/spire.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "pass": {
+      "url": "/art/redesign/terrain/pass.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "capital": {
+      "url": "/art/redesign/terrain/capital.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "archive": {
+      "url": "/art/redesign/terrain/archive.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "bellvault": {
+      "url": "/art/redesign/terrain/bellvault.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "covenant": {
+      "url": "/art/redesign/terrain/covenant.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "training": {
+      "url": "/art/redesign/terrain/training.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "witness": {
+      "url": "/art/redesign/terrain/witness.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "pilgrim": {
+      "url": "/art/redesign/terrain/pilgrim.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "sanctuary": {
+      "url": "/art/redesign/terrain/sanctuary.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "annex": {
+      "url": "/art/redesign/terrain/annex.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    }
+  },
+  "props": {
+    "pine-0": {
+      "url": "/art/redesign/props/pine-0.png",
+      "size": [
+        60,
+        84
+      ]
+    },
+    "pine-1": {
+      "url": "/art/redesign/props/pine-1.png",
+      "size": [
+        60,
+        84
+      ]
+    },
+    "pine-2": {
+      "url": "/art/redesign/props/pine-2.png",
+      "size": [
+        60,
+        84
+      ]
+    },
+    "oak-0": {
+      "url": "/art/redesign/props/oak-0.png",
+      "size": [
+        70,
+        71
+      ]
+    },
+    "oak-1": {
+      "url": "/art/redesign/props/oak-1.png",
+      "size": [
+        70,
+        71
+      ]
+    },
+    "oak-2": {
+      "url": "/art/redesign/props/oak-2.png",
+      "size": [
+        70,
+        71
+      ]
+    },
+    "rock-0": {
+      "url": "/art/redesign/props/rock-0.png",
+      "size": [
+        42,
+        30
+      ]
+    },
+    "rock-1": {
+      "url": "/art/redesign/props/rock-1.png",
+      "size": [
+        42,
+        30
+      ]
+    },
+    "rock-2": {
+      "url": "/art/redesign/props/rock-2.png",
+      "size": [
+        42,
+        30
+      ]
+    },
+    "house-0": {
+      "url": "/art/redesign/props/house-0.png",
+      "size": [
+        110,
+        104
+      ]
+    },
+    "house-1": {
+      "url": "/art/redesign/props/house-1.png",
+      "size": [
+        110,
+        104
+      ]
+    },
+    "house-2": {
+      "url": "/art/redesign/props/house-2.png",
+      "size": [
+        110,
+        104
+      ]
+    },
+    "fence-0": {
+      "url": "/art/redesign/props/fence-0.png",
+      "size": [
+        21,
+        24
+      ]
+    },
+    "fence-1": {
+      "url": "/art/redesign/props/fence-1.png",
+      "size": [
+        21,
+        24
+      ]
+    },
+    "fence-2": {
+      "url": "/art/redesign/props/fence-2.png",
+      "size": [
+        21,
+        24
+      ]
+    },
+    "bush-0": {
+      "url": "/art/redesign/props/bush-0.png",
+      "size": [
+        37,
+        31
+      ]
+    },
+    "bush-1": {
+      "url": "/art/redesign/props/bush-1.png",
+      "size": [
+        37,
+        31
+      ]
+    },
+    "bush-2": {
+      "url": "/art/redesign/props/bush-2.png",
+      "size": [
+        37,
+        31
+      ]
+    },
+    "lamp-0": {
+      "url": "/art/redesign/props/lamp-0.png",
+      "size": [
+        22,
+        48
+      ]
+    },
+    "lamp-1": {
+      "url": "/art/redesign/props/lamp-1.png",
+      "size": [
+        22,
+        48
+      ]
+    },
+    "lamp-2": {
+      "url": "/art/redesign/props/lamp-2.png",
+      "size": [
+        22,
+        48
+      ]
+    },
+    "well-0": {
+      "url": "/art/redesign/props/well-0.png",
+      "size": [
+        45,
+        39
+      ]
+    },
+    "well-1": {
+      "url": "/art/redesign/props/well-1.png",
+      "size": [
+        45,
+        39
+      ]
+    },
+    "well-2": {
+      "url": "/art/redesign/props/well-2.png",
+      "size": [
+        45,
+        39
+      ]
+    },
+    "column-0": {
+      "url": "/art/redesign/props/column-0.png",
+      "size": [
+        30,
+        54
+      ]
+    },
+    "column-1": {
+      "url": "/art/redesign/props/column-1.png",
+      "size": [
+        30,
+        54
+      ]
+    },
+    "column-2": {
+      "url": "/art/redesign/props/column-2.png",
+      "size": [
+        30,
+        54
+      ]
+    },
+    "arch-0": {
+      "url": "/art/redesign/props/arch-0.png",
+      "size": [
+        88,
+        104
+      ]
+    },
+    "arch-1": {
+      "url": "/art/redesign/props/arch-1.png",
+      "size": [
+        88,
+        104
+      ]
+    },
+    "arch-2": {
+      "url": "/art/redesign/props/arch-2.png",
+      "size": [
+        88,
+        104
+      ]
+    },
+    "crystal-0": {
+      "url": "/art/redesign/props/crystal-0.png",
+      "size": [
+        36,
+        46
+      ]
+    },
+    "crystal-1": {
+      "url": "/art/redesign/props/crystal-1.png",
+      "size": [
+        36,
+        46
+      ]
+    },
+    "crystal-2": {
+      "url": "/art/redesign/props/crystal-2.png",
+      "size": [
+        36,
+        46
+      ]
+    },
+    "banner-0": {
+      "url": "/art/redesign/props/banner-0.png",
+      "size": [
+        22,
+        42
+      ]
+    },
+    "banner-1": {
+      "url": "/art/redesign/props/banner-1.png",
+      "size": [
+        22,
+        42
+      ]
+    },
+    "banner-2": {
+      "url": "/art/redesign/props/banner-2.png",
+      "size": [
+        22,
+        42
+      ]
+    },
+    "crate-0": {
+      "url": "/art/redesign/props/crate-0.png",
+      "size": [
+        30,
+        24
+      ]
+    },
+    "crate-1": {
+      "url": "/art/redesign/props/crate-1.png",
+      "size": [
+        30,
+        24
+      ]
+    },
+    "crate-2": {
+      "url": "/art/redesign/props/crate-2.png",
+      "size": [
+        30,
+        24
+      ]
+    },
+    "lily-0": {
+      "url": "/art/redesign/props/lily-0.png",
+      "size": [
+        18,
+        12
+      ]
+    },
+    "lily-1": {
+      "url": "/art/redesign/props/lily-1.png",
+      "size": [
+        18,
+        12
+      ]
+    },
+    "lily-2": {
+      "url": "/art/redesign/props/lily-2.png",
+      "size": [
+        18,
+        12
+      ]
+    },
+    "wardhall-0": {
+      "url": "/art/redesign/props/wardhall-0.png",
+      "size": [
+        114,
+        126
+      ]
+    },
+    "wardhall-1": {
+      "url": "/art/redesign/props/wardhall-1.png",
+      "size": [
+        114,
+        126
+      ]
+    },
+    "wardhall-2": {
+      "url": "/art/redesign/props/wardhall-2.png",
+      "size": [
+        114,
+        126
+      ]
+    },
+    "balcony-0": {
+      "url": "/art/redesign/props/balcony-0.png",
+      "size": [
+        106,
+        110
+      ]
+    },
+    "balcony-1": {
+      "url": "/art/redesign/props/balcony-1.png",
+      "size": [
+        106,
+        110
+      ]
+    },
+    "balcony-2": {
+      "url": "/art/redesign/props/balcony-2.png",
+      "size": [
+        106,
+        110
+      ]
+    },
+    "stall-0": {
+      "url": "/art/redesign/props/stall-0.png",
+      "size": [
+        59,
+        46
+      ]
+    },
+    "stall-1": {
+      "url": "/art/redesign/props/stall-1.png",
+      "size": [
+        59,
+        46
+      ]
+    },
+    "stall-2": {
+      "url": "/art/redesign/props/stall-2.png",
+      "size": [
+        59,
+        46
+      ]
+    },
+    "skiff-0": {
+      "url": "/art/redesign/props/skiff-0.png",
+      "size": [
+        72,
+        28
+      ]
+    },
+    "skiff-1": {
+      "url": "/art/redesign/props/skiff-1.png",
+      "size": [
+        72,
+        28
+      ]
+    },
+    "skiff-2": {
+      "url": "/art/redesign/props/skiff-2.png",
+      "size": [
+        72,
+        28
+      ]
+    },
+    "shelf-0": {
+      "url": "/art/redesign/props/shelf-0.png",
+      "size": [
+        57,
+        52
+      ]
+    },
+    "shelf-1": {
+      "url": "/art/redesign/props/shelf-1.png",
+      "size": [
+        57,
+        52
+      ]
+    },
+    "shelf-2": {
+      "url": "/art/redesign/props/shelf-2.png",
+      "size": [
+        57,
+        52
+      ]
+    },
+    "bell-0": {
+      "url": "/art/redesign/props/bell-0.png",
+      "size": [
+        140,
+        140
+      ]
+    },
+    "bell-1": {
+      "url": "/art/redesign/props/bell-1.png",
+      "size": [
+        140,
+        140
+      ]
+    },
+    "bell-2": {
+      "url": "/art/redesign/props/bell-2.png",
+      "size": [
+        140,
+        140
+      ]
+    },
+    "organ-0": {
+      "url": "/art/redesign/props/organ-0.png",
+      "size": [
+        76,
+        108
+      ]
+    },
+    "organ-1": {
+      "url": "/art/redesign/props/organ-1.png",
+      "size": [
+        76,
+        108
+      ]
+    },
+    "organ-2": {
+      "url": "/art/redesign/props/organ-2.png",
+      "size": [
+        76,
+        108
+      ]
+    },
+    "lift-0": {
+      "url": "/art/redesign/props/lift-0.png",
+      "size": [
+        53,
+        40
+      ]
+    },
+    "lift-1": {
+      "url": "/art/redesign/props/lift-1.png",
+      "size": [
+        53,
+        40
+      ]
+    },
+    "lift-2": {
+      "url": "/art/redesign/props/lift-2.png",
+      "size": [
+        53,
+        40
+      ]
+    },
+    "oathhall-0": {
+      "url": "/art/redesign/props/oathhall-0.png",
+      "size": [
+        118,
+        118
+      ]
+    },
+    "oathhall-1": {
+      "url": "/art/redesign/props/oathhall-1.png",
+      "size": [
+        118,
+        118
+      ]
+    },
+    "oathhall-2": {
+      "url": "/art/redesign/props/oathhall-2.png",
+      "size": [
+        118,
+        118
+      ]
+    },
+    "wrappedbell-0": {
+      "url": "/art/redesign/props/wrappedbell-0.png",
+      "size": [
+        38,
+        64
+      ]
+    },
+    "wrappedbell-1": {
+      "url": "/art/redesign/props/wrappedbell-1.png",
+      "size": [
+        38,
+        64
+      ]
+    },
+    "wrappedbell-2": {
+      "url": "/art/redesign/props/wrappedbell-2.png",
+      "size": [
+        38,
+        64
+      ]
+    },
+    "trainingrack-0": {
+      "url": "/art/redesign/props/trainingrack-0.png",
+      "size": [
+        62,
+        56
+      ]
+    },
+    "trainingrack-1": {
+      "url": "/art/redesign/props/trainingrack-1.png",
+      "size": [
+        62,
+        56
+      ]
+    },
+    "trainingrack-2": {
+      "url": "/art/redesign/props/trainingrack-2.png",
+      "size": [
+        62,
+        56
+      ]
+    },
+    "brazier-0": {
+      "url": "/art/redesign/props/brazier-0.png",
+      "size": [
+        38,
+        48
+      ]
+    },
+    "brazier-1": {
+      "url": "/art/redesign/props/brazier-1.png",
+      "size": [
+        38,
+        48
+      ]
+    },
+    "brazier-2": {
+      "url": "/art/redesign/props/brazier-2.png",
+      "size": [
+        38,
+        48
+      ]
+    },
+    "hospice-0": {
+      "url": "/art/redesign/props/hospice-0.png",
+      "size": [
+        142,
+        132
+      ]
+    },
+    "hospice-1": {
+      "url": "/art/redesign/props/hospice-1.png",
+      "size": [
+        142,
+        132
+      ]
+    },
+    "hospice-2": {
+      "url": "/art/redesign/props/hospice-2.png",
+      "size": [
+        142,
+        132
+      ]
+    },
+    "glassspire-0": {
+      "url": "/art/redesign/props/glassspire-0.png",
+      "size": [
+        58,
+        106
+      ]
+    },
+    "glassspire-1": {
+      "url": "/art/redesign/props/glassspire-1.png",
+      "size": [
+        58,
+        106
+      ]
+    },
+    "glassspire-2": {
+      "url": "/art/redesign/props/glassspire-2.png",
+      "size": [
+        58,
+        106
+      ]
+    },
+    "vesselbed-0": {
+      "url": "/art/redesign/props/vesselbed-0.png",
+      "size": [
+        64,
+        66
+      ]
+    },
+    "vesselbed-1": {
+      "url": "/art/redesign/props/vesselbed-1.png",
+      "size": [
+        64,
+        66
+      ]
+    },
+    "vesselbed-2": {
+      "url": "/art/redesign/props/vesselbed-2.png",
+      "size": [
+        64,
+        66
+      ]
+    },
+    "lensbench-0": {
+      "url": "/art/redesign/props/lensbench-0.png",
+      "size": [
+        66,
+        58
+      ]
+    },
+    "lensbench-1": {
+      "url": "/art/redesign/props/lensbench-1.png",
+      "size": [
+        66,
+        58
+      ]
+    },
+    "lensbench-2": {
+      "url": "/art/redesign/props/lensbench-2.png",
+      "size": [
+        66,
+        58
+      ]
+    }
+  },
+  "features": {
+    "exit-0": {
+      "url": "/art/redesign/features/exit-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "exit-1": {
+      "url": "/art/redesign/features/exit-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "exit-2": {
+      "url": "/art/redesign/features/exit-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "shrine-0": {
+      "url": "/art/redesign/features/shrine-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "shrine-1": {
+      "url": "/art/redesign/features/shrine-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "shrine-2": {
+      "url": "/art/redesign/features/shrine-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "herb-0": {
+      "url": "/art/redesign/features/herb-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "herb-1": {
+      "url": "/art/redesign/features/herb-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "herb-2": {
+      "url": "/art/redesign/features/herb-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "chest-0": {
+      "url": "/art/redesign/features/chest-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "chest-1": {
+      "url": "/art/redesign/features/chest-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "chest-2": {
+      "url": "/art/redesign/features/chest-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "rune-0": {
+      "url": "/art/redesign/features/rune-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "rune-1": {
+      "url": "/art/redesign/features/rune-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "rune-2": {
+      "url": "/art/redesign/features/rune-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "inspect-0": {
+      "url": "/art/redesign/features/inspect-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "inspect-1": {
+      "url": "/art/redesign/features/inspect-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "inspect-2": {
+      "url": "/art/redesign/features/inspect-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "ore-0": {
+      "url": "/art/redesign/features/ore-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "ore-1": {
+      "url": "/art/redesign/features/ore-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "ore-2": {
+      "url": "/art/redesign/features/ore-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "echo-0": {
+      "url": "/art/redesign/features/echo-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "echo-1": {
+      "url": "/art/redesign/features/echo-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "echo-2": {
+      "url": "/art/redesign/features/echo-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "scroll-0": {
+      "url": "/art/redesign/features/scroll-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "scroll-1": {
+      "url": "/art/redesign/features/scroll-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "scroll-2": {
+      "url": "/art/redesign/features/scroll-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "coin-0": {
+      "url": "/art/redesign/features/coin-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "coin-1": {
+      "url": "/art/redesign/features/coin-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "coin-2": {
+      "url": "/art/redesign/features/coin-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "drop-0": {
+      "url": "/art/redesign/features/drop-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "drop-1": {
+      "url": "/art/redesign/features/drop-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "drop-2": {
+      "url": "/art/redesign/features/drop-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "clapper-0": {
+      "url": "/art/redesign/features/clapper-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "clapper-1": {
+      "url": "/art/redesign/features/clapper-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "clapper-2": {
+      "url": "/art/redesign/features/clapper-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "wheel-0": {
+      "url": "/art/redesign/features/wheel-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "wheel-1": {
+      "url": "/art/redesign/features/wheel-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "wheel-2": {
+      "url": "/art/redesign/features/wheel-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "npc-0": {
+      "url": "/art/redesign/features/npc-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "npc-1": {
+      "url": "/art/redesign/features/npc-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "npc-2": {
+      "url": "/art/redesign/features/npc-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "bell-0": {
+      "url": "/art/redesign/features/bell-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "bell-1": {
+      "url": "/art/redesign/features/bell-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "bell-2": {
+      "url": "/art/redesign/features/bell-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "book-0": {
+      "url": "/art/redesign/features/book-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "book-1": {
+      "url": "/art/redesign/features/book-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "book-2": {
+      "url": "/art/redesign/features/book-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "seal-0": {
+      "url": "/art/redesign/features/seal-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "seal-1": {
+      "url": "/art/redesign/features/seal-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "seal-2": {
+      "url": "/art/redesign/features/seal-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "lever-0": {
+      "url": "/art/redesign/features/lever-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "lever-1": {
+      "url": "/art/redesign/features/lever-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "lever-2": {
+      "url": "/art/redesign/features/lever-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "plaque-0": {
+      "url": "/art/redesign/features/plaque-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "plaque-1": {
+      "url": "/art/redesign/features/plaque-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "plaque-2": {
+      "url": "/art/redesign/features/plaque-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "altar-0": {
+      "url": "/art/redesign/features/altar-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "altar-1": {
+      "url": "/art/redesign/features/altar-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "altar-2": {
+      "url": "/art/redesign/features/altar-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "sourceDial-0": {
+      "url": "/art/redesign/features/sourceDial-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "sourceDial-1": {
+      "url": "/art/redesign/features/sourceDial-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "sourceDial-2": {
+      "url": "/art/redesign/features/sourceDial-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "returnDial-0": {
+      "url": "/art/redesign/features/returnDial-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "returnDial-1": {
+      "url": "/art/redesign/features/returnDial-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "returnDial-2": {
+      "url": "/art/redesign/features/returnDial-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "pump-0": {
+      "url": "/art/redesign/features/pump-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "pump-1": {
+      "url": "/art/redesign/features/pump-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "pump-2": {
+      "url": "/art/redesign/features/pump-2.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "admissions-0": {
+      "url": "/art/redesign/features/admissions-0.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "admissions-1": {
+      "url": "/art/redesign/features/admissions-1.png",
+      "size": [
+        32,
+        34
+      ]
+    },
+    "admissions-2": {
+      "url": "/art/redesign/features/admissions-2.png",
+      "size": [
+        32,
+        34
+      ]
+    }
+  },
+  "items": {
+    "iron": {
+      "url": "/art/redesign/items/iron.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "daggers": {
+      "url": "/art/redesign/items/daggers.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "staff": {
+      "url": "/art/redesign/items/staff.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "scepter": {
+      "url": "/art/redesign/items/scepter.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "bow": {
+      "url": "/art/redesign/items/bow.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "blade": {
+      "url": "/art/redesign/items/blade.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "edge": {
+      "url": "/art/redesign/items/edge.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "spire-weapon": {
+      "url": "/art/redesign/items/spire-weapon.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "buckler": {
+      "url": "/art/redesign/items/buckler.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "focus": {
+      "url": "/art/redesign/items/focus.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "cowl": {
+      "url": "/art/redesign/items/cowl.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "coat": {
+      "url": "/art/redesign/items/coat.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "brigandine": {
+      "url": "/art/redesign/items/brigandine.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "wraps": {
+      "url": "/art/redesign/items/wraps.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "boots": {
+      "url": "/art/redesign/items/boots.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "pendant": {
+      "url": "/art/redesign/items/pendant.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "ring": {
+      "url": "/art/redesign/items/ring.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "onyx": {
+      "url": "/art/redesign/items/onyx.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "crest": {
+      "url": "/art/redesign/items/crest.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "sigil": {
+      "url": "/art/redesign/items/sigil.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "hp": {
+      "url": "/art/redesign/items/hp.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "mp": {
+      "url": "/art/redesign/items/mp.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "cleanse": {
+      "url": "/art/redesign/items/cleanse.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "herb": {
+      "url": "/art/redesign/items/herb.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "ore": {
+      "url": "/art/redesign/items/ore.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "essence": {
+      "url": "/art/redesign/items/essence.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "dispatch": {
+      "url": "/art/redesign/items/dispatch.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "shard": {
+      "url": "/art/redesign/items/shard.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "bell-key": {
+      "url": "/art/redesign/items/bell-key.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "archive-bronze": {
+      "url": "/art/redesign/items/archive-bronze.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "rainmantle": {
+      "url": "/art/redesign/items/rainmantle.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "bellarm": {
+      "url": "/art/redesign/items/bellarm.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "letters-ring": {
+      "url": "/art/redesign/items/letters-ring.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "oathweave": {
+      "url": "/art/redesign/items/oathweave.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "dawnseal": {
+      "url": "/art/redesign/items/dawnseal.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "cipherheart": {
+      "url": "/art/redesign/items/cipherheart.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "covenant-key": {
+      "url": "/art/redesign/items/covenant-key.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "oathsteel": {
+      "url": "/art/redesign/items/oathsteel.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "hearthpin": {
+      "url": "/art/redesign/items/hearthpin.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "free-witness": {
+      "url": "/art/redesign/items/free-witness.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "sealed-writ": {
+      "url": "/art/redesign/items/sealed-writ.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "channel-docket": {
+      "url": "/art/redesign/items/channel-docket.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "release-edge": {
+      "url": "/art/redesign/items/release-edge.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "handlamp": {
+      "url": "/art/redesign/items/handlamp.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "open-hand": {
+      "url": "/art/redesign/items/open-hand.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "wardglass": {
+      "url": "/art/redesign/items/wardglass.png",
+      "size": [
+        24,
+        24
+      ]
+    }
+  },
+  "skills": {
+    "knight-1": {
+      "url": "/art/redesign/skills/knight-1.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "knight-2": {
+      "url": "/art/redesign/skills/knight-2.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "knight-3": {
+      "url": "/art/redesign/skills/knight-3.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "knight-4": {
+      "url": "/art/redesign/skills/knight-4.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "knight-5": {
+      "url": "/art/redesign/skills/knight-5.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "knight-6": {
+      "url": "/art/redesign/skills/knight-6.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "assassin-1": {
+      "url": "/art/redesign/skills/assassin-1.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "assassin-2": {
+      "url": "/art/redesign/skills/assassin-2.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "assassin-3": {
+      "url": "/art/redesign/skills/assassin-3.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "assassin-4": {
+      "url": "/art/redesign/skills/assassin-4.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "assassin-5": {
+      "url": "/art/redesign/skills/assassin-5.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "assassin-6": {
+      "url": "/art/redesign/skills/assassin-6.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warlock-1": {
+      "url": "/art/redesign/skills/warlock-1.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warlock-2": {
+      "url": "/art/redesign/skills/warlock-2.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warlock-3": {
+      "url": "/art/redesign/skills/warlock-3.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warlock-4": {
+      "url": "/art/redesign/skills/warlock-4.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warlock-5": {
+      "url": "/art/redesign/skills/warlock-5.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warlock-6": {
+      "url": "/art/redesign/skills/warlock-6.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "priest-1": {
+      "url": "/art/redesign/skills/priest-1.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "priest-2": {
+      "url": "/art/redesign/skills/priest-2.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "priest-3": {
+      "url": "/art/redesign/skills/priest-3.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "priest-4": {
+      "url": "/art/redesign/skills/priest-4.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "priest-5": {
+      "url": "/art/redesign/skills/priest-5.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "priest-6": {
+      "url": "/art/redesign/skills/priest-6.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "ranger-1": {
+      "url": "/art/redesign/skills/ranger-1.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "ranger-2": {
+      "url": "/art/redesign/skills/ranger-2.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "ranger-3": {
+      "url": "/art/redesign/skills/ranger-3.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "ranger-4": {
+      "url": "/art/redesign/skills/ranger-4.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "ranger-5": {
+      "url": "/art/redesign/skills/ranger-5.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "ranger-6": {
+      "url": "/art/redesign/skills/ranger-6.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warrior-1": {
+      "url": "/art/redesign/skills/warrior-1.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warrior-2": {
+      "url": "/art/redesign/skills/warrior-2.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warrior-3": {
+      "url": "/art/redesign/skills/warrior-3.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warrior-4": {
+      "url": "/art/redesign/skills/warrior-4.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warrior-5": {
+      "url": "/art/redesign/skills/warrior-5.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "warrior-6": {
+      "url": "/art/redesign/skills/warrior-6.png",
+      "size": [
+        24,
+        24
+      ]
+    }
+  },
+  "effects": {
+    "slash": {
+      "url": "/art/redesign/effects/slash.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "shadow": {
+      "url": "/art/redesign/effects/shadow.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "fire": {
+      "url": "/art/redesign/effects/fire.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "holy": {
+      "url": "/art/redesign/effects/holy.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "poison": {
+      "url": "/art/redesign/effects/poison.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "arrow": {
+      "url": "/art/redesign/effects/arrow.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "shock": {
+      "url": "/art/redesign/effects/shock.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "heal": {
+      "url": "/art/redesign/effects/heal.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "shield": {
+      "url": "/art/redesign/effects/shield.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "impact": {
+      "url": "/art/redesign/effects/impact.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "blood": {
+      "url": "/art/redesign/effects/blood.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "ice": {
+      "url": "/art/redesign/effects/ice.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "teleport": {
+      "url": "/art/redesign/effects/teleport.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    },
+    "roots": {
+      "url": "/art/redesign/effects/roots.png",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16
+    }
+  },
+  "ui": {
+    "slots": {
+      "url": "/art/redesign/ui/slots.png",
+      "cell": [
+        32,
+        32
+      ],
+      "columns": 6,
+      "rows": 2
+    }
+  },
+  "notes": "Original programmatically drawn pixel art, refined from the imported candidate library; 24 Chapter III and 38 Chapter IV additions. No extracted franchise art. See /licenses/art-provenance.md. Structural validation is not commercial art approval."
+}

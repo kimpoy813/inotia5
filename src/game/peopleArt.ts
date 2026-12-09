@@ -1,3 +1,5 @@
+import { naimaSprite } from './testamentArt'
+import { orenSprite } from './covenantArt'
 import { CLASS_ART } from '../data/art'
 import { DYES, SKINS } from '../data/classes'
 import { SPRITE_FRAMES, atlasCell, box, canvas, line, oval, poly, shade, type Ink } from './pixelInk'
@@ -6,7 +8,7 @@ import type { ClassId, Facing } from './types'
 export const DIRECTIONS:Facing[]=['south','west','east','north']
 export const HUMAN_W=60,HUMAN_H=54,PORTRAIT_W=56,PORTRAIT_H=51
 const edge='#171522',brass='#b48652',shine='#f3d49b',leather='#4a3034'
-const hairByPerson:Record<string,string>={tarek:'#89736b',lyra:'#c29a64',seris:'#c2b7cd',veyra:'#333044',iona:'#9f8b76'}
+const hairByPerson:Record<string,string>={tarek:'#89736b',lyra:'#c29a64',seris:'#c2b7cd',veyra:'#333044',iona:'#9f8b76',bess:'#a4a0a0',mara:'#3c2f35',corin:'#82604a',ren:'#414552',ellan:'#795e49',guard:'#655d55',gatekeeper:'#71697a'}
 
 function jewel(c:Ink,x:number,y:number,color:string){
   poly(c,edge,[x,y-4,x+4,y,x,y+4,x-4,y]);poly(c,color,[x,y-3,x+3,y,x,y+3,x-3,y]);box(c,shade(color,57),x,y-2,1,2)
@@ -26,6 +28,8 @@ function shield(c:Ink,x:number,y:number,panel:string){
 
 /** Sprite cells are always planted at the actor's feet, independent of walk phase and facing. */
 export function human(c:Ink,cls:ClassId,dye:number,skin:number,style:number,facing:Facing,frame:number,person?:string) {
+  if(person==='naima'){naimaSprite(c,facing,frame);return}
+  if(person==='oren'){orenSprite(c,facing,frame);return}
   const knight=cls==='knight',heavy=knight||cls==='warrior',monk=cls==='priest',caster=cls==='warlock'||monk,ranger=cls==='ranger',rogue=cls==='assassin'
   const hood=cls==='warlock'||ranger,back=facing==='north',side=facing==='east'||facing==='west'
   const slash=frame===5,cast=frame===6,hurt=frame===7,dash=frame===8,walking=frame>0&&frame<5
@@ -87,7 +91,10 @@ export function human(c:Ink,cls:ClassId,dye:number,skin:number,style:number,faci
   c.restore()
 
   // Head shape and plated/cloth details are drawn by direction, not a flipped front view.
-  c.save();c.translate(hx,bob)
+  // Draw the head into a native pixel cell, then reduce with NEAREST sampling.
+  // Adult proportions without fractional vector edges or changing the foot anchor.
+  const bodyInk=c,head=canvas(40,40);c=head.c
+  c.save();c.translate(20,51)
   if(hood){
     poly(c,edge,[-12,-32,-11,-43,-6,-48,2,-50,9,-46,12,-40,11,-29,6,-26,-7,-27]);
     poly(c,deep,[-10,-31,-10,-42,-6,-47,2,-48,8,-45,11,-40,10,-31,6,-28,-7,-29]);
@@ -125,11 +132,20 @@ export function human(c:Ink,cls:ClassId,dye:number,skin:number,style:number,faci
   if(monk&&!back){line(c,'#8d694a',-7,-40,8,-40,2);line(c,'#ebd2a0',-7,-40,8,-40);box(c,'#ffecbe',side?6:0,-41,2,3)}
   if(person==='iona'&&!back){line(c,brass,-7,-36,10,-36);box(c,'#6e5243',-5,-36,1,2);box(c,'#6e5243',6,-36,1,2)}
   if(person==='seris'&&!back){line(c,'#ddd0db',-8,-43,-7,-31,2);box(c,'#ebbad8',-7,-33,2,2)}
-  c.restore()
+  c.restore();c=bodyInk;c.imageSmoothingEnabled=false
+  c.drawImage(head.a,0,0,40,40,Math.round(hx-16),Math.round(bob-46),32,32)
+
+  if(person==='mara'){poly(c,'#3a2c31',[-8,-23,7,-23,9,-5,-6,-5,-9,-10]);poly(c,'#8c644b',[-6,-23,5,-23,7,-7,-5,-7]);line(c,'#be9464',-4,-21,-4,-9);box(c,'#443439',1,-14,5,5)}
 
   // One equipment silhouette per class, in the hand and at the angle of the active pose.
   const handX=(side?14:11)+(slash?4:0), handY=-14+bob+(cast?-6:0)
-  if(person==='iona'){
+  if(person==='bess'){
+    line(c,edge,handX,-15,handX+4,-10,2);line(c,brass,handX+4,-14,handX+4,-9)
+    poly(c,edge,[handX,-9,handX+8,-9,handX+7,1,handX+1,1]);box(c,'#916b48',handX+1,-8,6,8);box(c,'#efc47c',handX+2,-7,4,5);box(c,'#fff1ba',handX+2,-6,2,3);box(c,edge,handX+4,-7,1,6)
+  }else if(person==='mara'||person==='forge-city'){
+    line(c,edge,handX-1,1,handX+5,-24,5);line(c,'#a88052',handX,0,handX+5,-23,2)
+    poly(c,edge,[handX-2,-26,handX+9,-25,handX+10,-18,handX-4,-18]);box(c,'#83909a',handX-2,-25,10,5);box(c,'#d2cbb3',handX-2,-25,10,1);box(c,'#4b5064',handX+6,-23,3,4)
+  }else if(person==='iona'||person==='corin'||person==='ren'){
     poly(c,edge,[-15,-20,-5,-21,-3,-12,-5,-9,-14,-8]);poly(c,'#9d6b49',[-14,-19,-6,-20,-4,-12,-6,-10,-13,-9]);line(c,'#e7c38d',-13,-17,-6,-18);box(c,'#7f4d4c',-9,-15,2,4)
   }else if(caster){
     const tx=cast?handX+7:handX+4,ty=cast?-45:-39+bob
@@ -143,8 +159,8 @@ export function human(c:Ink,cls:ClassId,dye:number,skin:number,style:number,faci
     line(c,'#e8daaf',bx-1,by-14,bx,by+10);line(c,'#b38048',bx,by-14,bx+6,by-7,2);line(c,'#d1a466',bx+6,by-7,bx+7,by,2);line(c,'#aa7448',bx+7,by,bx+2,by+9,2);box(c,'#ecc791',bx+5,by-3,3,2)
     if(cast){line(c,'#f8e5ae',bx-5,by-2,bx+9,by-3);box(c,'#d3eabb',bx+8,by-4,2,2)}
   }else{
-    const tx=slash?24:dash?22:heavy?19:16,ty=slash?-25:dash?-11:heavy?-1:-5
-    blade(c,handX,handY,tx,ty,knight?4:2,brass)
+    const tx=slash?24:dash?22:knight?23:heavy?19:16,ty=slash?-25:dash?-11:knight?-38:heavy?-1:-5
+    blade(c,handX,handY,tx,ty,knight?5:2,brass)
     if(rogue&&!side){blade(c,-10,handY+2,slash?-22:-15,slash?-16:-5,2,'#986c9d')}
     if(cls==='warrior'&&!back){shield(c,side?-6:-12,handY-7,medium)}
   }

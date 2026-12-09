@@ -63,7 +63,7 @@ export const SKILLS = Object.fromEntries(Object.values(ROLES).flatMap(r => r.ski
 export const DYES = ['#a44b50','#4e9094','#847dab','#ae8546','#658757','#a7a6aa']
 export const SKINS = ['#e9bc92','#b98260','#875b53','#efcbb9']
 export const COMPANIONS = {
-  tarek: { name: 'Captain Tarek', classId: 'warrior', skin: 1, dye: 3, style: 0, mode: 'Defensive', title: 'The Fallen Commander', desc: 'Keeps enemies occupied and makes space for the party.' },
-  lyra: { name: 'Lyra', classId: 'priest', skin: 0, dye: 1, style: 1, mode: 'Support', title: 'The Wandering Healer', desc: 'Heals wounded allies and fights at a safe distance.' },
-  veyra: { name: 'Veyra', classId: 'assassin', skin: 2, dye: 0, style: 1, mode: 'Aggressive', title: 'The Shadow Emissary', desc: 'Pursues exposed enemies with quick, bleeding strikes.' },
+  tarek: { name: 'Captain Tarek', classId: 'warrior', skin: 1, dye: 3, style: 0, mode: 'Defensive', title: 'The Fallen Commander', desc: 'A former commander who must answer for his orders. Holds the line and makes space for the party.' },
+  lyra: { name: 'Lyra', classId: 'priest', skin: 0, dye: 1, style: 1, mode: 'Support', title: 'The Wandering Healer', desc: 'A former Synod novice listening for erased names. Heals wounded allies from a safe distance.' },
+  veyra: { name: 'Veyra', classId: 'assassin', skin: 2, dye: 0, style: 1, mode: 'Aggressive', title: 'The Shadow Emissary', desc: 'Your old order’s emissary, with a commission she keeps folded. Pursues exposed enemies with bleeding strikes.' },
 } as const

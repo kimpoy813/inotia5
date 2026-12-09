@@ -2,10 +2,10 @@ import type { EnemyId } from './enemies'
 import type { Point, RegionId } from '../game/types'
 export const TILE = 16
 export type Ground = 'grass' | 'path' | 'stone' | 'water' | 'bridge' | 'moss' | 'wall' | 'slate' | 'snow' | 'abyss' | 'cobbles' | 'marble' | 'grate'
-export type Decor = 'pine' | 'oak' | 'rock' | 'house' | 'fence' | 'bush' | 'lamp' | 'well' | 'column' | 'arch' | 'crystal' | 'banner' | 'crate' | 'lily' | 'wardhall' | 'balcony' | 'stall' | 'skiff' | 'shelf' | 'bell' | 'organ' | 'lift'
+export type Decor = 'pine' | 'oak' | 'rock' | 'house' | 'fence' | 'bush' | 'lamp' | 'well' | 'column' | 'arch' | 'crystal' | 'banner' | 'crate' | 'lily' | 'wardhall' | 'balcony' | 'stall' | 'skiff' | 'shelf' | 'bell' | 'organ' | 'lift' | 'oathhall' | 'wrappedbell' | 'trainingrack' | 'brazier' | 'hospice' | 'glassspire' | 'vesselbed' | 'lensbench'
 export type Prop = Point & { kind: Decor; variant: number; solid?: boolean }
-export type Feature = Point & { id: string; name: string; kind: 'npc' | 'exit' | 'loot' | 'shrine' | 'inspect' | 'rune' | 'chest'; to?: { region: RegionId; x: number; y: number }; needs?: string; item?: string; palette?: number; entry?: 'hidden' | 'warned'; icon?: string }
-export type Spawn = Point & { id: EnemyId; key: string; entry?: 'hidden' | 'warned' }
+export type Feature = Point & { id: string; name: string; kind: 'npc' | 'exit' | 'loot' | 'shrine' | 'inspect' | 'rune' | 'chest'; to?: { region: RegionId; x: number; y: number }; needs?: string; item?: string; palette?: number; entry?: 'hidden' | 'warned'; icon?: string; when?:{flag:string;is:string} }
+export type Spawn = Point & { id: EnemyId; key: string; entry?: 'hidden' | 'warned'; needs?:string; when?:{flag:string;is:string} }
 export type MapDef = { id: RegionId; name: string; sub: string; w: number; h: number; seed: number; tiles: Ground[]; blocked: boolean[]; props: Prop[]; features: Feature[]; spawns: Spawn[] }
 export const coord = (x: number, y: number): Point => ({ x: Math.round((x + .5) * TILE), y: Math.round((y + .5) * TILE) })
 export const VILLAGE_START = coord(18, 22)
@@ -23,7 +23,7 @@ function build(id: RegionId, name: string, sub: string, w: number, h: number, se
     }
   }
   const prop = (kind: Decor, x: number, y: number, variant=0, solid=false) => { m.props.push({kind,...coord(x,y),variant,solid}); if(solid) {
-    const xr = kind==='wardhall'?3:kind==='house'||kind==='balcony'?2:kind==='well'||kind==='shelf'||kind==='organ'?1:0, ya = kind==='wardhall'?4:kind==='house'||kind==='balcony'?2:kind==='well'?1:0
+    const xr = kind==='wardhall'||kind==='oathhall'||kind==='hospice'?3:kind==='house'||kind==='balcony'?2:kind==='well'||kind==='shelf'||kind==='organ'?1:0, ya = kind==='wardhall'?4:kind==='oathhall'||kind==='hospice'?2:kind==='house'||kind==='balcony'?2:kind==='well'?1:0
     for(let j=Math.floor(y)-ya;j<=Math.floor(y);j++) for (let i=Math.floor(x)-xr;i<=Math.floor(x)+xr;i++) if(i>0&&i<w&&j>0&&j<h) m.blocked[j*w+i]=true
   } }
   const feature = (id: string,name: string,kind: Feature['kind'],x: number,y: number, extra: Partial<Feature>={}) => { m.features.push({id,name,kind,...coord(x,y),...extra}) }
@@ -176,11 +176,145 @@ const bellvault = (()=>{
   exit('to-archive','The Drowned Archive',26,35,'archive',45,12);spawn('hollow',[[26,18]])
   return finish()
 })()
-export const MAPS: Record<RegionId,MapDef> = { village,road,forest,spire,pass,capital,archive,bellvault }
+// Chapter III is additive. No tiles, solids, or old feature coordinates above are changed.
+const covenant=(()=>{
+  const {rect,ellipse,road,prop,feature,exit,spawn,flora,finish}=build('covenant','Ashen Covenant Outpost','A refuge with the locks on the wrong side',58,40,1429,'snow')
+  ellipse(8,12,7,9,'abyss');ellipse(50,32,6,5,'abyss')
+  rect(10,4,43,23,'wall');rect(13,10,37,16,'cobbles');rect(27,24,7,6,'stone')
+  road([[4,34],[12,34],[21,31],[30,28],[30,23],[30,18],[49,18]],2,'path')
+  rect(18,22,11,5,'stone');rect(13,13,7,5,'slate')
+  for(const [x,y,v] of [[17,19,0],[29,16,1],[42,19,2]])prop('oathhall',x,y,v,true)
+  prop('arch',30,25,2);prop('arch',48,16,1);prop('banner',27,24,2);prop('banner',34,24,2)
+  prop('wrappedbell',36,21,1,true);prop('wrappedbell',38,21,2,true);prop('crate',19,24,1);prop('crate',20,24,2)
+  for(const [x,y] of [[13,33],[24,30],[28,24],[33,19],[46,18],[20,22]])prop('lamp',x,y,2)
+  feature('oren','Oren · Retired Courier','npc',24,25)
+  feature('veyra-covenant','Veyra','npc',20,27)
+  prop('brazier',28,25,0)
+  feature('covenant-shrine','Refuge Hearth','shrine',27,26)
+  feature('echo-commission','Returned Commissions','inspect',20,23,{icon:'book'})
+  exit('covenant-return','Vesperhold',4,34,'capital',49,8)
+  exit('to-training','The Quiet Curriculum',49,18,'training',5,26,'q17')
+  feature('covenant-side-stair','Veyra’s Side Stair','exit',15,15,{to:{region:'training',...coord(10,10)},needs:'covenant-oath-decided',when:{flag:'covenant-trust',is:'trust'}})
+  spawn('covenantScout',[[37,18],[43,21]],'warned')
+  spawn('ashbound',[[19,33]])
+  flora(72,(x,y)=>y>28||x<9||x>53,.95)
+  return finish()
+})()
+const training=(()=>{
+  const {rect,prop,feature,exit,spawn,finish}=build('training','The Quiet Curriculum','Every lesson had an unsigned last page',62,40,1511,'wall')
+  rect(3,21,21,14,'slate');rect(21,23,27,6,'marble');rect(7,6,19,13,'slate');rect(11,17,5,8,'stone')
+  rect(43,7,16,26,'cobbles');rect(29,17,8,13,'stone');rect(34,11,12,6,'slate');rect(34,14,5,12,'slate')
+  for(const [x,y,v] of [[9,7,0],[21,8,1],[8,16,2],[18,23,0],[49,8,1],[55,14,2]])prop('shelf',x,y,v,true)
+  for(const [x,y] of [[8,24],[21,30],[29,23],[37,22],[44,28],[48,15],[54,10],[13,17]])prop('lamp',x,y,2)
+  prop('trainingrack',16,16,0,true);prop('trainingrack',52,19,1,true)
+  prop('banner',30,19,2);prop('banner',35,19,2);prop('arch',42,22,2);prop('organ',54,22,2,true)
+  for(const [x,y] of [[6,30],[23,27],[32,22],[46,29]])prop('column',x,y,1,true)
+  feature('signature-register','Countersignature Register','inspect',12,10,{icon:'book',needs:'q18'})
+  feature('kill-order','Sealed Termination Order','inspect',50,12,{icon:'seal',needs:'q18'})
+  feature('echo-chalk','Chalk Calendar','inspect',48,27,{icon:'plaque',needs:'q19'})
+  feature('echo-latch','Two-Sided Latch','inspect',16,29,{icon:'lever'})
+  feature('training-shrine','Apprentices’ Vigil','shrine',10,26)
+  feature('training-cache','Retired Quartermaster’s Chest','chest',21,12,{item:'mp'})
+  exit('training-return','Ashen Covenant Outpost',4,26,'covenant',47,18)
+  exit('to-witness','Shrine of the Unwritten',55,10,'witness',26,35,'covenant-oath-decided')
+  spawn('covenantScout',[[30,25],[44,27]]);spawn('ashbound',[[22,24],[47,20]])
+  return finish()
+})()
+const witness=(()=>{
+  const {rect,ellipse,prop,feature,exit,spawn,m,finish}=build('witness','Shrine of the Unwritten','A name is not a command',52,42,1697,'abyss')
+  rect(8,7,37,22,'slate');rect(13,11,26,15,'stone');ellipse(26,18,9,7,'marble')
+  rect(19,28,14,11,'snow');rect(23,25,7,13,'stone');rect(19,28,14,1,'grate')
+  for(const [x,y] of [[11,11],[11,19],[11,25],[41,11],[41,19],[41,25]])prop('column',x,y,2,true)
+  for(const [x,y] of [[17,13],[36,13],[16,24],[36,24],[22,31],[31,32]])prop('lamp',x,y,2)
+  prop('arch',26,27,2);prop('wrappedbell',23,10,1,true);prop('wrappedbell',29,10,2,true);prop('brazier',26,12,2);prop('banner',21,12,2);prop('banner',32,12,2)
+  prop('crystal',10,31,2);prop('crystal',40,32,0)
+  feature('echo-footprints','Silt in the Threshold','inspect',22,34,{icon:'plaque',needs:'q19'})
+  feature('echo-whistle','Notched Whistle','inspect',31,34,{icon:'echo'})
+  feature('witness-shrine','Unwritten Vigil','shrine',22,36)
+  feature('witness-latch','Oath Latch','inspect',26,30,{icon:'lever'})
+  feature('unbinding-brazier','Unbinding Brazier','inspect',26,12.5,{icon:'altar',needs:'q20'})
+  exit('witness-return','The Quiet Curriculum',26,38,'training',54,12)
+  exit('witness-trail','Trail to the Refuge',31,37,'covenant',30,27)
+  spawn('executioner',[[26,18]]);m.spawns[m.spawns.length-1].needs='q20'
+  spawn('ashbound',[[31,23]]);Object.assign(m.spawns[m.spawns.length-1],{needs:'q20',when:{flag:'covenant-proof',is:'borrowed'}})
+  return finish()
+})()
+// Chapter IV: an inhabited refuge, an accessible research sanctuary, and a gated annex.
+const pilgrim=(()=>{
+  const {rect,road,prop,feature,exit,spawn,flora,finish}=build('pilgrim','Aurel Reach','A door outside the register',64,42,1847,'grass')
+  rect(0,0,64,6,'wall');rect(5,9,54,22,'cobbles');rect(20,17,13,11,'marble')
+  road([[3,28],[13,27],[26,25],[39,24],[55,16]],2,'stone')
+  rect(9,31,45,5,'water');rect(17,30,4,7,'bridge');rect(43,30,4,7,'bridge')
+  road([[18,37],[28,37],[46,37],[52,36]],1.8,'path')
+  prop('hospice',15,17,0,true);prop('hospice',39,16,1,true);prop('hospice',53,11,2,true)
+  prop('vesselbed',18,22,0);prop('vesselbed',33,23,1);prop('lensbench',23,19,0)
+  prop('glassspire',8,18,0,true);prop('glassspire',55,24,2,true);prop('well',51,39,2,true)
+  for(const [x,y] of [[11,25],[20,26],[29,23],[38,26],[49,24],[54,15],[18,31],[45,31]])prop('lamp',x,y,1)
+  prop('stall',34,27,1);prop('banner',8,26,0);prop('banner',56,18,0)
+  feature('naima','Naima · Hospitaller','npc',25,22)
+  feature('admissions-board','Admissions Board','inspect',17,21,{icon:'admissions',needs:'q22'})
+  feature('manual-pump','Hand-Operated Water Pump','inspect',48,37,{icon:'pump'})
+  feature('echo-door-count','The Door Count','inspect',32,25,{icon:'plaque'})
+  feature('pilgrim-shrine','The Open Ward','shrine',28,25)
+  exit('pilgrim-return','Ashen Covenant Outpost',3,28,'covenant',47,25)
+  exit('to-sanctuary','Glass Sanctuary · Public Stair',56,15,'sanctuary',7,32,'q22')
+  feature('witness-stair','Glass Sanctuary · Witness Door','exit',49,24,{to:{region:'sanctuary',...coord(48,30)},needs:'q22',when:{flag:'sanctuary-route',is:'witness'}})
+  spawn('sunward',[[36,37],[43,38]])
+  flora(46,(x,y)=>x<6||x>58||y>36,.12)
+  return finish()
+})()
+const sanctuary=(()=>{
+  const {rect,prop,feature,exit,spawn,m,finish}=build('sanctuary','The Glass Sanctuary','A correction is not a relic',58,42,1993,'wall')
+  rect(5,7,48,29,'marble');rect(24,4,11,9,'stone')
+  rect(13,17,8,9,'water');rect(36,17,8,9,'water');rect(25,15,8,19,'stone')
+  for(const [x,y,v] of [[8,12,0],[49,12,1],[8,29,2],[49,29,0]])prop('glassspire',x,y,v,true)
+  for(const [x,y] of [[12,10],[19,10],[39,10],[46,10]])prop('column',x,y,0,true)
+  for(const [x,y,v] of [[23,18,0],[35,18,1],[23,27,1],[35,27,0]])prop('glassspire',x,y,v,true)
+  prop('lensbench',10,16,1);prop('lensbench',47,16,2);prop('vesselbed',29,10,2)
+  for(const [x,y] of [[10,28],[22,15],[35,15],[47,28],[26,8],[32,8]])prop('lamp',x,y,1)
+  feature('echo-first-letter','First Research Letter','inspect',10,14,{icon:'book',needs:'q23'})
+  feature('echo-second-letter','The Corrected Experiment','inspect',47,14,{icon:'book',needs:'q23'})
+  feature('testament-table','The Empty Vessel Seat','inspect',29,12,{icon:'seal',needs:'q23'})
+  feature('echo-field-margin','An Unfinished Margin','inspect',46,33,{icon:'echo'})
+  feature('sanctuary-shrine','The Unclaimed Light','shrine',29,32)
+  exit('sanctuary-return','Aurel Reach',7,33,'pilgrim',54,17)
+  exit('to-annex','The Mercy Annex',29,5,'annex',29,40,'q23')
+  spawn('votive',[[24,22],[35,21],[17,29]])
+  spawn('sunward',[[9,26],[12,30]])
+  for(const e of m.spawns.filter(e=>e.id==='sunward'))e.when={flag:'sanctuary-route',is:'writ'}
+  return finish()
+})()
+const annex=(()=>{
+  const {rect,prop,feature,exit,spawn,m,finish}=build('annex','The Mercy Annex','Two seals on the same command',60,46,2131,'wall')
+  rect(5,28,49,14,'slate');rect(7,27,16,10,'cobbles');rect(37,27,15,11,'cobbles')
+  rect(14,5,31,19,'marble');rect(24,22,11,11,'stone');rect(24,25,11,1,'grate')
+  for(const [x,y,v] of [[9,32,0],[12,38,1],[44,33,2],[49,39,0]])prop('vesselbed',x,y,v,true)
+  for(const [x,y,v] of [[18,29,1],[40,29,2],[29,7,0]])prop('lensbench',x,y,v)
+  for(const [x,y,v] of [[16,10,1],[42,10,2],[16,22,0],[42,22,1]])prop('glassspire',x,y,v,true)
+  for(const [x,y] of [[22,9],[36,9],[19,22],[39,22],[25,29],[34,29],[17,37],[40,38]])prop('lamp',x,y,1)
+  prop('shelf',7,29,2,true);prop('shelf',51,29,1,true);prop('arch',29,26,0)
+  feature('annex-contract','Joint Research Contract','inspect',12,30,{icon:'book',needs:'q24'})
+  feature('source-selector','Feed Selector','inspect',21,32,{icon:'sourceDial',needs:'q24'})
+  feature('return-selector','Return Selector','inspect',37,32,{icon:'returnDial',needs:'q24'})
+  feature('mercy-console','The Mercy Console','inspect',29,28,{icon:'lever',needs:'q24'})
+  feature('annex-release','Patients’ Manual Release','inspect',29,7,{icon:'altar',needs:'q25'})
+  feature('annex-shrine','The Attendants’ Lamp','shrine',29,38)
+  exit('annex-return','The Glass Sanctuary',29,41,'sanctuary',29,8)
+  exit('annex-lift','Hospice Service Lift · Aurel Reach',32,40,'pilgrim',29,25,'q25')
+  spawn('sunward',[[17,35],[44,35]]);spawn('votive',[[39,30]])
+  spawn('inquisitor',[[29,14]]);m.spawns[m.spawns.length-1].needs='q25'
+  spawn('votive',[[35,17]]);Object.assign(m.spawns[m.spawns.length-1],{needs:'q25',when:{flag:'testament-method',is:'sever'}})
+  return finish()
+})()
+// Preserve the northern layout; append an exit on its existing eastern courtyard.
+covenant.features.push({id:'to-pilgrim',name:'Pilgrim Road · Aurel Reach',kind:'exit',...coord(49,25),to:{region:'pilgrim',...coord(5,28)},needs:'q21'})
+// A single new exit; the original capital and all eight legacy collision grids are intact.
+capital.features.push({id:'to-covenant',name:'Northern Road · Covenant Outpost',kind:'exit',...coord(50,7),to:{region:'covenant',...coord(6,33)},needs:'q16'})
+export const MAPS: Record<RegionId,MapDef> = { village,road,forest,spire,pass,capital,archive,bellvault,covenant,training,witness,pilgrim,sanctuary,annex }
 export function tileBlocked(map:MapDef,x:number,y:number,gate=false) {
   if(x<1||y<1||x>=map.w-1||y>=map.h-1)return true
   if(map.id==='spire'&&!gate&&(x===37||x===38)&&y>=20&&y<=24)return true
   const i=y*map.w+x, t=map.tiles[i]
-  if(map.id==='archive'&&t==='grate'&&!gate)return true
+  if((map.id==='archive'||map.id==='witness'||map.id==='annex')&&t==='grate'&&!gate)return true
   return map.blocked[i]||t==='wall'||t==='water'||t==='abyss'
 }
