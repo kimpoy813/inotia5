@@ -62,7 +62,7 @@ The Unclosed Shift Book has its own authored icon and the same persistent/full-b
 
 This is a **design mapping**, not a save-parser rename table. The stronger working maps are retained. Four inspect points were added: `dispatch-carbon`, `countermand-press`, `ward-rota`, `ward-exits`. No old tiles, solids, props, enemy spawns, feature coordinates or exits were changed for this increment. The repeated kit grayboxes were not substituted for finished maps.
 
-The proposed V return link to `synod-lab` must become an intentional reciprocal connection to the actual runtime network. Likewise, future `q29/q35/q41` starts and `q30/q36/q42` second-map / `q32/q38/q44` boss-map gates need explicit runtime entries. These are outstanding integration contracts, not currently open routes.
+The proposed V return link to `synod-lab` must become an intentional reciprocal connection to the actual runtime network. Likewise, future `q29/q35/q41` starts and `q30/q36/q42` second-map / `q32/q38/q44` boss-map gates need explicit runtime entries. These are outstanding integration contracts, not currently open routes. The concrete entry rules and test obligations for the first Chapter V increment are specified separately in [CHAPTER_V_INTEGRATION.md](CHAPTER_V_INTEGRATION.md); that document is a design contract, not a claim that V is playable.
 
 ## Verification and non-regression boundaries
 
