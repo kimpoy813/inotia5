@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "atlas": {
+  "enemy-slime": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-goblin": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-bat": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-spider": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-wolf": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-skeleton": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-wisp": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-siltmaw": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-guardian": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-bailiff": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-bellwing": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-archiveHusk": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-bandit": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-frostHound": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-covenantScout": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-iceWraith": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-omen": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-votive": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-radiantHusk": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-prismGuard": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-sunward": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-ashbound": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-hollow": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-inquisitor": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-executioner": {
+   "src": "jaigod",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  "enemy-warden": {
+   "src": "psy88620",
+   "cell": [
+    60,
+    54
+   ]
+  }
+ }
+}
