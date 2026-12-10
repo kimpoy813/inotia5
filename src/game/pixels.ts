@@ -1,6 +1,7 @@
 import { supportFeature } from './supportFeatures'
 import { SUPPORT_CELLS, supportCreature } from './supportArt'
 import { SIEGE_CELLS, siegeCreature } from './siegeArt'
+import { MEMORY_CELLS, memoryCreature } from './memoryArt'
 import { ENEMIES, type EnemyId } from '../data/enemies'
 import { random, TILE, type Decor, type Ground, type MapDef } from '../data/maps'
 import { SPRITE_FRAMES, atlasCell, box, canvas, line, oval, poly, shade, type Ink } from './pixelInk'
@@ -18,6 +19,9 @@ const PALETTES: Record<MapDef['id'],{grass:string; moss:string; path:string; sto
   'refugee-road':{grass:'#4b5d3e',moss:'#51684a',path:'#7b6d57',stone:'#6f6c60',night:'#2b3a2c',wood:'#4a3c2c'},
   'siege-citadel':{grass:'#4a4b41',moss:'#4f5747',path:'#6c6457',stone:'#67665f',night:'#2a2f33',wood:'#4b3f33'},
   'crown-prison':{grass:'#3c4045',moss:'#41474c',path:'#545a62',stone:'#5a5b61',night:'#232a33',wood:'#423a30'},
+  'memory-road':{grass:'#4a5a58',moss:'#506269',path:'#8b93a0',stone:'#7d8797',night:'#232b3a',wood:'#494839'},
+  'false-history':{grass:'#4d505c',moss:'#525567',path:'#8e8b9b',stone:'#8a8d9d',night:'#262634',wood:'#4e4a52'},
+  'memory-reliquary':{grass:'#3f4555',moss:'#454a5c',path:'#767d92',stone:'#717788',night:'#212636',wood:'#403e47'},
   annex:{grass:'#42585c',moss:'#445d61',path:'#637881',stone:'#73878d',night:'#182a39',wood:'#6e756b'},
   covenant:{grass:'#53666f',moss:'#465663',path:'#778086',stone:'#65747e',night:'#1b2939',wood:'#666878'},
   training:{grass:'#4a535b',moss:'#485254',path:'#545961',stone:'#5e6573',night:'#172333',wood:'#68616a'},
@@ -354,8 +358,8 @@ export function propTexture(kind:Decor,v:number,region:MapDef['id']) {
   return a
 }
 export function enemyAtlas(id:EnemyId,phase=1){
-  const w=SIEGE_CELLS[id]?.[0]??SUPPORT_CELLS[id]?.[0]??(id==='inquisitor'?108:id==='sunward'?80:id==='votive'?80:id==='executioner'?92:id==='ashbound'?64:id==='covenantScout'?72:id==='hollow'?100:id==='warden'?86:id==='archiveHusk'?67:id==='siltmaw'||id==='bellwing'?62:id==='guardian'?54:48)
-  const h=SIEGE_CELLS[id]?.[1]??SUPPORT_CELLS[id]?.[1]??(id==='inquisitor'?104:id==='sunward'?72:id==='votive'?66:id==='executioner'?88:id==='ashbound'?66:id==='covenantScout'?58:id==='hollow'?94:id==='warden'?88:id==='archiveHusk'?67:id==='guardian'?57:id==='skeleton'?53:id==='bailiff'?50:43),{a,c}=canvas(w*SPRITE_FRAMES,h*2)
+  const w=MEMORY_CELLS[id]?.[0]??SIEGE_CELLS[id]?.[0]??SUPPORT_CELLS[id]?.[0]??(id==='inquisitor'?108:id==='sunward'?80:id==='votive'?80:id==='executioner'?92:id==='ashbound'?64:id==='covenantScout'?72:id==='hollow'?100:id==='warden'?86:id==='archiveHusk'?67:id==='siltmaw'||id==='bellwing'?62:id==='guardian'?54:48)
+  const h=MEMORY_CELLS[id]?.[1]??SIEGE_CELLS[id]?.[1]??SUPPORT_CELLS[id]?.[1]??(id==='inquisitor'?104:id==='sunward'?72:id==='votive'?66:id==='executioner'?88:id==='ashbound'?66:id==='covenantScout'?58:id==='hollow'?94:id==='warden'?88:id==='archiveHusk'?67:id==='guardian'?57:id==='skeleton'?53:id==='bailiff'?50:43),{a,c}=canvas(w*SPRITE_FRAMES,h*2)
   for(let row=0;row<2;row++)for(let f=0;f<SPRITE_FRAMES;f++){
     atlasCell(c,w,h,f,row,()=>{if(row)c.scale(-1,1);drawEnemy(c,id,f,phase)})
   }
@@ -367,6 +371,7 @@ function drawEnemy(c:Ink,id:EnemyId,f:number,phase:number){
   if(supportCreature(c,id,f)){c.restore();return}
   if(testamentCreature(c,id,f,phase)){c.restore();return}
   if(siegeCreature(c,id,f,phase)){c.restore();return}
+  if(memoryCreature(c,id,f,phase)){c.restore();return}
   if(covenantCreature(c,id,f)){c.restore();return}
   switch(d.kind) {
     case 'slime':{

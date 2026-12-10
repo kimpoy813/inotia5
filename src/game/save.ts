@@ -1,5 +1,6 @@
 import { restoreAftermathEntries, restoreAftermathState } from '../data/aftermath'
 import { restoreChapterFiveEntry, restoreVerdictState } from '../data/chapterFive'
+import { restoreChapterSixEntry, restoreMemoryState } from '../data/chapterSix'
 import { restoreTestamentState } from '../data/chapterFour'
 import { COMPANIONS, ROLES, SKILLS } from '../data/classes'
 import { ITEMS } from '../data/items'
@@ -68,12 +69,14 @@ export function parseSave(v:unknown):Save|null {
   restoreTestamentEntry(s)
   restoreAftermathEntries(s)
   restoreAftermathState(s)
-  for(const [flag,values] of Object.entries({'covenant-trust':['trust','distance'],'covenant-proof':['verified','borrowed'],'covenant-witness':['free','sealed'],'sanctuary-route':['witness','writ','service'],'relay-source':['person','ward','ground'],'relay-return':['closed','keeper','release'],'testament-method':['relay','sever'],'testament-custody':['commons','escrow'],'c5-verdict':['public','protected']}))if(!values.includes(String(s.flags[flag])))delete s.flags[flag]
+  for(const [flag,values] of Object.entries({'covenant-trust':['trust','distance'],'covenant-proof':['verified','borrowed'],'covenant-witness':['free','sealed'],'sanctuary-route':['witness','writ','service'],'relay-source':['person','ward','ground'],'relay-return':['closed','keeper','release'],'testament-method':['relay','sever'],'testament-custody':['commons','escrow'],'c5-verdict':['public','protected'],'c6-memory-ethic':['ask','preserve'],'c6-remembrance':['names','silence']}))if(!values.includes(String(s.flags[flag])))delete s.flags[flag]
   if(s.quests.q18?.state==='done')s.flags['covenant-oath-decided']=true
   if(s.quests.q20?.progress[0])s.flags['executioner-cleared']=true
   restoreTestamentState(s)
   restoreChapterFiveEntry(s)
   restoreVerdictState(s)
+  restoreMemoryState(s)
+  restoreChapterSixEntry(s)
   if(s.quests.q10?.progress[0])s.flags['boss-cleared']=true
   for(const [id,val] of Object.entries(record(a.drops)))if(own(MAPS,id)&&Array.isArray(val)){
     const r=id as RegionId, m=MAPS[r], result:DropRecord[]=[]

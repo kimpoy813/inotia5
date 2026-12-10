@@ -74,7 +74,9 @@ describe('rewritten story and saved consequences',()=>{
     expect(result).not.toMatch(/Kiyan|Eara|Berkel|Shadow Tribe|Channel of Light|\{/)
   })
   test('chapter availability and quest IDs never imply the planned campaign is playable',()=>{
-    expect(CHAPTERS.map(c=>c.id)).toEqual([1,2,3,4,5]);expect(CHAPTER_PLAN.map(c=>c.id)).toEqual([6,7])
+    // Six chapters ship; only VII is still a plan. Playability is proven by the
+    // chapter list itself, never by a quest number or a map name.
+    expect(CHAPTERS.map(c=>c.id)).toEqual([1,2,3,4,5,6]);expect(CHAPTER_PLAN.map(c=>c.id)).toEqual([7])
     expect(CHAPTER_PLAN.every(c=>c.status==='planned')).toBe(true)
     for(const chapter of CHAPTERS)expect(QUESTS[chapter.last]).toBeDefined()
     expect(OPENINGS[1].map(s=>s.id)).toEqual(['morning-bell','empty-line','mark-answers'])

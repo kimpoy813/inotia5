@@ -2,6 +2,7 @@ import { SUPPORT_QUESTS } from '../data/chapterSupplies'
 import { AFTERMATH_QUESTS, RECALL_OPENING, chapterComplete, recallRecorded, restoreAftermathEntries, restoreAftermathState } from '../data/aftermath'
 import { LYRA_REFUSAL, RELAY_RETURNS, RELAY_SOURCES, RETURN_LABELS, SOURCE_LABELS, TESTAMENT_ART, restoreTestamentState, sanctuaryRoute, testamentAccountable, testamentCare } from '../data/chapterFour'
 import { VERDICTS, chapterFiveReady, type Verdict } from '../data/chapterFive'
+import { MEMORY_ETHICS, REMEMBRANCES, CHAPTER_SIX_ART, SOVEREIGN_ART, type MemoryEthic, type Remembrance } from '../data/chapterSix'
 import { COVENANT_ORDER_LINES } from '../data/chapterThree'
 import { lore } from '../data/continuity'
 import { COMPANIONS, ROLES } from '../data/classes'
@@ -36,6 +37,7 @@ export type Visual = Point & { kind:'slash'|'burst'|'cast'|'hit'|'heal'|'text'|'
 export type Toast = { id:number; text:string; kind:'info'|'good'|'bad'; until:number; scope?:'boss'|'quest' }
 const NAMES:Record<string,string>={chronicle:'Your Chronicle',tarek:'Captain Tarek',lyra:'Lyra',seris:'Seris',guard:'Wounded Sentinel',corin:'Corin',mara:'Mara',ellan:'Ellan',bess:'Bess',ruin:'The Oath Gate','oath-door':'The Spire','inscription':'Weathered Inscription',veilstone:'Fractured Waystone',mira:'Mira',gatekeeper:'Crown Gatekeeper',ren:'Provisioner Ren','forge-city':'Smith Kera','census-stone':'The Census of the Living','sealing-press':'The Sealing Press','bell-altar':'The Altar of the Last Bell'}
 const CAPTIONS:Record<string,string>={tarek:'The Fallen Commander',lyra:'The Wandering Healer',seris:'The Lost Guardian',mara:'Lumenford Blacksmith',corin:'Lumenford Merchant',guard:'The Lost Patrol',bess:'Keeper of the Lanterns',ellan:'Lumenford Villager'}
+const MEMORY_OPENING_LINES:StoryLine[]=['The household roll lists a family that never lived in Veyrholm. Every name is spelled correctly. Every signature is a copy of a signature that was taken, not given.','The Veil has been practising care without consent. It is very good at it, which is the problem.']
 const RUNES=['ember','tide','thorn']
 const HARMFUL:StatusId[]=['poison','burn','bleed','stun','slow','silence','sunder','root']
 const STATUS_NAMES:Partial<Record<StatusId,string>>={stun:'Stunned',root:'Rooted',silence:'Silenced',sunder:'Sundered',shield:'Guarded',veil:'Veiled',might:'Inspired',regen:'Renewal',poison:'Poisoned',burn:'Burning',bleed:'Bleeding',slow:'Slowed'}
@@ -62,7 +64,7 @@ export class Game {
   private touchCombat=false
   bossSeen=false
   runeIndex=0
-  chapterSignal:1|2|3|4|5|false=false
+  chapterSignal:1|2|3|4|5|6|false=false
   enteredAt=0
   onPersist:(s:Save)=>Promise<boolean>
   private callbacks=new Set<()=>void>()
@@ -100,7 +102,7 @@ export class Game {
   snapshot=()=>this.revision
   refresh(){this.revision++;for(const cb of this.callbacks)cb()}
   get map(){return MAPS[this.save.region]}
-  get gate(){return this.map.id==='annex'?this.save.flags['annex-gate']===true:this.map.id==='witness'?this.save.flags['witness-gate']===true:this.map.id==='archive'?this.save.flags['water-gates']===true:this.map.id==='siege-citadel'?this.save.quests.q32?.state==='done':this.map.id==='crown-prison'?this.save.quests.q33?.state==='done':this.save.flags.gate===true}
+  get gate(){return this.map.id==='annex'?this.save.flags['annex-gate']===true:this.map.id==='witness'?this.save.flags['witness-gate']===true:this.map.id==='archive'?this.save.flags['water-gates']===true:this.map.id==='siege-citadel'?this.save.quests.q32?.state==='done':this.map.id==='crown-prison'?this.save.quests.q33?.state==='done':this.map.id==='memory-reliquary'?this.save.quests.q38?.state==='done':this.save.flags.gate===true}
   get entry(){return this.save.flags.decision==='warned'?'warned':'hidden'}
   get activeActor(){return this.party.find(a=>a.key===this.save.controlled)??this.party[0]}
   get actor(){return this.activeActor.character!}
@@ -142,6 +144,7 @@ export class Game {
       }else if(id!=='archiveHusk'||!this.save.flags['husk-cleared'])this.spawn(spawn)
     }
     if(region==='refugee-road')this.save.flags['c5-entered']=true
+    if(region==='memory-road')this.save.flags['c6-entered']=true
     this.epoch++;this.enteredAt=this.time;this.mark('visit',region,1)
     if(!initial&&region!==prior)void this.persist()
   }
@@ -719,6 +722,8 @@ export class Game {
     if(q.id==='q27'&&!recallRecorded(this.save)){this.toast('Choose a recall at the countermand press first.','bad');return}
     if(q.id==='q28'&&!['stay','convoy'].includes(String(this.save.flags['testament-handover'])))return
     if(q.id==='q34'&&!VERDICTS.includes(this.save.flags['c5-verdict'] as Verdict)){this.toast('Record a verdict at the altar before reporting to Edrin.','bad');return}
+    if(q.id==='q37'&&!MEMORY_ETHICS.includes(this.save.flags['c6-memory-ethic'] as MemoryEthic)){this.toast('Decide who is asked before you report to Mirae.','bad');return}
+    if(q.id==='q40'&&!REMEMBRANCES.includes(this.save.flags['c6-remembrance'] as Remembrance)){this.toast('Write the rule on the reading roll before you speak to Vesper.','bad');return}
     const wasTracked=this.save.tracked===q.id
     const requested:Record<string,[string,number]>={q3:['herb',3],'side-lamps':['essence',2],'side-iron':['ore',2],q15:['bell-key',1]}
     const delivery=requested[q.id]
@@ -728,6 +733,8 @@ export class Game {
     if(prize&&!add(this.save.bag,prize))this.loot(prize,1,this.activeActor)
     if(q.id==='q9')this.save.flags.gate=true
     if(q.id==='q34')this.chapterSignal=5
+    if(q.id==='q39')this.save.flags['c6-yesra-freed']=true
+    if(q.id==='q40')this.chapterSignal=6
     if(q.id==='q16')restoreNorthernEntry(this.save)
     if(q.id==='q21')restoreTestamentEntry(this.save)
     if(q.id==='q21'||q.id==='q26')restoreAftermathEntries(this.save)
@@ -801,6 +808,20 @@ export class Game {
       this.say('c5-sela',[...q.finish],[],q.title,'/art/expansion/cinematics/chapter-5-opening.png')
     }else if(q.id==='q33'){
       this.say('c5-edrin',[...q.finish],[],'The Crown Marshal · A vault that still thinks it is a wall','/art/expansion/cinematics/chapter-5-ending.png')
+    }else if(q.id==='q35'){
+      this.say('c6-halden',[...q.finish,{speaker:'chronicle',text:'The Veil’s road does not lead to the dead. It leads to the copies the house made in order to stop asking them. Chapter VII waits below the reliquary; the Sovereign has already noticed the door.'}],[],q.title,CHAPTER_SIX_ART)
+    }else if(q.id==='q36'){
+      this.say('c6-orla',[...q.finish,'A copy that can say no is a witness. A copy that cannot is a message.'],[],q.title,CHAPTER_SIX_ART)
+    }else if(q.id==='q37'){
+      this.say('c6-mirae',[this.save.flags['c6-memory-ethic']==='ask'?'You write the asking into the household. The house will keep the copy, but it will keep the question with it. Mirae dates the page before she lets you go.' :'You preserve the record whole and do not pretend the copies agreed to it. Mirae writes the date anyway. “Keeping is not the same as asking. I would rather the house be honest about which one it is doing.”',...q.finish,'The copy is asked. Its answer is recorded.'],[],q.title,CHAPTER_SIX_ART)
+    }else if(q.id==='q38'){
+      this.say('c6-bren',[...q.finish,'The instrument’s ledger is evidence, not a receipt.'],[],q.title,CHAPTER_SIX_ART)
+    }else if(q.id==='q39'){
+      this.say('c6-yesra',[...q.finish,'The mask is broken. The morning it kept is dated.'],[],q.title,CHAPTER_SIX_ART)
+    }else if(q.id==='q40'){
+      this.chapterSignal=6
+      const names=this.save.flags['c6-remembrance']==='names'
+      this.say('c6-vesper',[names?'The reading roll goes up beside the reliquary door. Every borrowed memory is returned by name, and anyone may read what was borrowed from whom. The Sovereign will call it a robbery. The families will call it a receipt.':'The returns are made in private, with the reasons kept by the families who gave them. The Crown will read an empty column and call the account incomplete. Vesper writes that objection down too.',...q.finish,{speaker:'chronicle',text:'Chapter VI is complete. Chapter VII and the full-campaign endings remain unimplemented. The ethic you chose and the roll you wrote remain in this save for the continuation.'}],[],'Chapter VI complete · Beyond the Memory',SOVEREIGN_ART)
     }else if(q.id==='q34'){
       this.chapterSignal=5
       const open=this.save.flags['c5-verdict']==='public'
@@ -841,6 +862,42 @@ export class Game {
       {label:'Open tribunal · the ledger read aloud',run:()=>choose('public')},
       {label:'Witness council · the ledger held in escrow',run:()=>choose('protected')},
     ],QUESTS.q34.title,'/art/expansion/cinematics/chapter-5-ending.png')
+  }
+  /** Chapter VI's ethic: who is asked before a copy is kept. Written once. */
+  private chooseMemoryEthic(){
+    const q=this.save.quests.q37
+    if(!q||q.state==='done')return
+    if(!q.progress[0]){this.say('hero',['Read the household roll at Veyrholm first. I will not decide who is asked while a copy is still pretending to be a household.']);return}
+    if(MEMORY_ETHICS.includes(this.save.flags['c6-memory-ethic'] as MemoryEthic)){this.say('hero',['The ethic is already written. Mirae is waiting to hear what the house chose.']);return}
+    const choose=(ethic:MemoryEthic)=>{
+      const state=this.save.quests.q37
+      if(!state||state.state==='done'||!state.progress[0]||MEMORY_ETHICS.includes(this.save.flags['c6-memory-ethic'] as MemoryEthic))return
+      this.save.flags['c6-memory-ethic']=ethic
+      this.mark('puzzle','c6-consent',1);void this.persist()
+      this.say('hero',[ethic==='ask'?'You put the question in the household’s own hand: the copy may stay, but only while it can say no. The house offers the garden again. This time the offer includes a door.':'You keep the record whole and write, beside it, that the copies did not consent. The page is honest even where the house is not. Mirae will decide what to tell the copy.'],[],QUESTS.q37.title,CHAPTER_SIX_ART)
+    }
+    this.say('hero',[...MEMORY_OPENING_LINES,{speaker:'hero',text:'A memory can be offered or taken. Both look like keeping it.'}],[
+      {label:'Ask the living · a copy is offered, never taken',run:()=>choose('ask')},
+      {label:'Preserve the record · copies outlive the asking',run:()=>choose('preserve')},
+    ],QUESTS.q37.title,CHAPTER_SIX_ART)
+  }
+  /** Chapter VI's conclusion: how returns reach the people they were taken from. */
+  private chooseRemembrance(){
+    const q=this.save.quests.q40
+    if(!q||q.state==='done')return
+    if(!this.save.flags['c6-sovereign-cleared']){this.say('hero',['The Sovereign still holds the reliquary. It will not release a roll it considers its own archive.']);return}
+    if(REMEMBRANCES.includes(this.save.flags['c6-remembrance'] as Remembrance)){this.say('hero',['The roll is written. Vesper is waiting to hear it read.']);return}
+    const choose=(roll:Remembrance)=>{
+      const state=this.save.quests.q40
+      if(!state||state.state==='done'||REMEMBRANCES.includes(this.save.flags['c6-remembrance'] as Remembrance))return
+      this.save.flags['c6-remembrance']=roll
+      this.mark('puzzle','c6-remembrance',1);void this.persist()
+      this.say('hero',[roll==='names'?'You write the open roll: every borrowed memory returned by name, readable by anyone who gave one. The Sovereign can call it a burglary. The families can call it a receipt.':'You write the quiet roll: the returns are made, and the reasons stay with the families. The Crown will read an empty column and call it an incomplete account.'],[],QUESTS.q40.title,SOVEREIGN_ART)
+    }
+    this.say('hero',['The reliquary keeps a reason for every memory it returned and every one it refused to. Two columns are empty: the one where a person said yes, and the one where they said no.',{speaker:'hero',text:'A roll that nobody can read is a promise made to the wall. A roll that everyone can read is a promise made to the Crown. Neither is automatically the kind one.'}],[
+      {label:'The open roll · every borrowed memory is returned by name',run:()=>choose('names')},
+      {label:'The quiet roll · returns are made, but the reasons stay with the families',run:()=>choose('silence')},
+    ],QUESTS.q40.title,SOVEREIGN_ART)
   }
   private chooseCovenantRecall(){
     const q=this.save.quests.q27
@@ -1047,6 +1104,37 @@ export class Game {
       if(this.save.quests.q34?.state==='active')choices.push({label:'Deliver the verdict',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q34)}})
       if(this.save.quests.q34?.state==='done')lines=[this.save.flags['c5-verdict']==='public'?'I signed in front of the families. The tribunal may dislike the reading. It cannot claim it did not happen.':'I signed into the witnesses’ roll. They hold my name the way they hold their own. That is more than the Crown ever offered them.']
     }
+    if(f.id==='c6-halden'){
+      if(this.save.quests.q35?.state==='active'&&this.save.quests.q35.progress[1])choices.push({label:'Report: The Memory Road',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q35)}})
+      choices.push({label:'Read the memory loom again',run:()=>{this.save.flags['echo:c6-loom']=true;this.say('c6-halden',['The loom is not a door. It is a shelf of doors that the Veil forgot to label. Every one of them leads to somebody who was not asked.']);}})
+      if(this.save.quests.q40?.state==='done')lines=[this.save.flags['c6-remembrance']==='names'?'The reading roll is up. Three families have already added corrections in their own hands. The Crown’s auditor is reading it for the fourth time.':'The borrowed memories are home. The reasons stayed with the families. I do not have a column for that, and I have stopped pretending the ledger is complete.']
+    }
+    if(f.id==='c6-orla'){
+      if(this.save.quests.q36?.state==='active'){
+        const ready=this.save.quests.q36.progress[0]>0&&this.save.quests.q36.progress[1]>=3
+        choices.push({label:ready?'Report: The Copy That Was Asked':'Read the household and quiet the copies',run:()=>{
+          if(!ready){this.say('c6-orla',['The household roll first. Then the copies that were not asked to be here. I will not open the door on a half-read house.']);return}
+          this.mark('talk',f.id,1);this.finish(QUESTS.q36)}})
+      }
+      if(this.save.quests.q37?.state==='active')choices.push({label:'Ask who gets to be asked',run:()=>this.chooseMemoryEthic()})
+      if(this.save.quests.q36?.state==='done')lines.push('The door stays locked from my side. It is the only locked door in this house that a person chose.')
+    }
+    if(f.id==='c6-mirae'){
+      if(this.save.quests.q37?.state==='active'&&this.save.quests.q37.progress[1])choices.push({label:'Report: What the House Cannot Copy',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q37)}})
+      if(this.save.quests.q37?.state==='done')lines=[this.save.flags['c6-memory-ethic']==='ask'?'The copy asked whether it could leave. The house gave it a corridor and called that an answer. At least the question is written down now.':'The record says the copies did not consent. I read it to the boy. He did not understand it, and that is not the same as its being a lie.']
+    }
+    if(f.id==='c6-bren'){
+      if(this.save.quests.q38?.state==='active')choices.push({label:'Report: The Instrument and the Debt',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q38)}})
+      if(this.save.quests.q38?.state==='done')lines.push('Seventy-one borrowed. Forty restored. Thirty-one unaccounted. I am going to keep counting until the column has a name.')
+    }
+    if(f.id==='c6-yesra'){
+      if(this.save.quests.q39?.state==='active')choices.push({label:'Hear Yesra out',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q39)}})
+      if(this.save.quests.q39?.state==='done')lines.push('I still have the morning where the child lived. It has a date under it now. A dated lie is easier to carry than a kind one.')
+    }
+    if(f.id==='c6-vesper'){
+      if(this.save.quests.q40?.state==='active')choices.push({label:'Give Vesper the record',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q40)}})
+      if(this.save.quests.q40?.state==='done')lines=[this.save.flags['c6-remembrance']==='names'?'The reading roll answers to the families first and the Crown second. That is not what the Sovereign would call order. It is what I would call one.':'The returns are private. The reasons are with the families. The Crown will call the account incomplete. I call it returned.']
+    }
     if(f.id==='gatekeeper')lines=[this.save.flags['bell-fate']==='names'?'My father was on that list. All this time I thought he’d deserted. I don’t know how to take my helmet off in front of you.':this.entry==='warned'?'Your captain’s letter is on every desk in the city. That doesn’t mean it’s being read.':'It’s quiet on the census today. That usually means someone is working very hard to keep it that way.']
     if(f.id==='mira'&&this.save.quests['side-letter']?.state==='done')lines=[this.save.flags['bell-fate']==='names'?'Iona said Meret’s name to a whole square of people. I heard it all the way out here.':this.save.flags['bell-fate']==='sheltered'?'Iona kept my daughter’s name between us. I’ll say it to the street when I’m ready.':'I’ve put Meret’s letter on the sill. She always knew how to bring a little light in.']
     if(f.id==='iona'&&this.save.quests.q16?.state==='done')lines=[this.save.flags['bell-fate']==='names'?'Yesterday the chapel opened without a birth roll. There was a queue this morning.':'The first family came to the archives today. They asked what the pages could remember. We found out together.']
@@ -1111,6 +1199,10 @@ export class Game {
         return
       }
       case 'inspect':{
+        if(f.id==='c6-remembrance'){
+          if(this.save.quests.q40?.state!=='active'){this.say('hero',['The reading roll is not open yet. The Sovereign holds the reliquary it belongs to.']);return}
+          this.chooseRemembrance();return
+        }
         if(f.id==='c5-altar'){if(this.save.quests.q33?.state==='done'){this.chooseVerdict();return}this.say('hero',['The altar is not ready. The ledger is still in the vault, under a soldier who believes the wall is worth more than the people behind it.']);return}
         if(f.id==='c5-convoy-ledger'){
           this.save.flags['echo:c5-convoy-ledger']=true;this.mark('inspect',f.id,1)
@@ -1126,6 +1218,26 @@ export class Game {
           if(this.save.quests.q32?.progress[1]){this.say('hero',['The seal is open. The vault stairs are behind it.']);return}
           this.mark('inspect',f.id,1)
           this.say('hero',['Two oaths, one water. The yard seal answers a witness, not a rank. The stone parts along the old conduit line and leaves the cistern untouched.'],[],'The rune-sealed yard','/art/expansion/cinematics/chapter-5-ending.png');void this.persist();return
+        }
+        if(f.id==='c6-loom'){
+          this.save.flags['echo:c6-loom']=true;this.mark('inspect',f.id,1)
+          this.say('hero',['The loom is a shelf of doors the Veil forgot to label. Each thread is a morning somebody lived and a second one they did not. The second one is wound tighter, and the tightest spool is labelled with a household that never existed.',{speaker:'c6-halden',text:'A copy is not a resurrection. It is a claim about a person, made by someone who was not them. Read the claim before you decide whether the house had the right to spin it.'}],[],'The memory loom',CHAPTER_SIX_ART);void this.persist();return
+        }
+        if(f.id==='c6-household'){
+          this.save.flags['echo:c6-household']=true;this.mark('inspect',f.id,1,true,'q37')
+          this.say('hero',['The household a copy was offered instead of its own: a father who came home, a child who was born, a table laid for six. The ink is the Veil’s. The handwriting in the margin is a copy’s, correcting the date of its own death.','A note at the foot reads: “Copy asked whether the record could be changed. Referred to household.” There is no household. There is a corridor.'],[],QUESTS.q37.title,CHAPTER_SIX_ART);void this.persist();return
+        }
+        if(f.id==='c6-false-roll'){
+          this.save.flags['echo:c6-false-roll']=true;this.mark('inspect',f.id,1)
+          this.say('hero',['The false household roll: every resident is entered twice, once as a person and once as a column the house may draw on. The second column is longer. Somebody has been adding to it since the gate failed.',{speaker:'c6-orla',text:'That is the roll I keep the door for. A name in the first column can refuse. A name in the second cannot, because it is not a person any more. It is stock.'}],[],QUESTS.q36.title,CHAPTER_SIX_ART);void this.persist();return
+        }
+        if(f.id==='c6-memory-writ'){
+          this.mark('inspect',f.id,1)
+          this.say('hero',['A writ for the unasked: it authorises the keeping of a memory whose owner never signed. Every line is witnessed by a clerk. The witnesses are all still alive, which the writ treats as an oversight rather than a safeguard.',{speaker:'c6-orla',text:'I keep the door and the pen. If you want the door to mean anything, the pen has to mean something first.'}],[],QUESTS.q36.title,CHAPTER_SIX_ART);void this.persist();return
+        }
+        if(f.id==='c6-host'){
+          this.save.flags['echo:c6-host']=true;this.mark('inspect',f.id,1)
+          this.say('hero',['The borrowed host is a borrowed morning, worn until it fits a child. You do not tear it off. You loosen it a little at a time, and you tell the child what is happening, because a copy that understands the seam is a witness, and a copy that does not is a wound with a face.',{speaker:'c6-yesra',text:'Six years I wore one of these. The kindest thing anyone did was describe it to me while they took it off.'}],[],QUESTS.q39.title,CHAPTER_SIX_ART);void this.persist();return
         }
         if(f.id==='c5-side-record'){
           const side=this.save.quests['c5-side-testimony']
