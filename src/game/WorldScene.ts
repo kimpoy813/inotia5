@@ -15,6 +15,9 @@ import { SCENERY_URLS, sceneryProp } from './sceneryArt'
 import { assetRef, humanAsset, terrainAsset, variantAsset } from './assetRegistry'
 import { EFFECT_IDS, SKILL_EFFECTS } from './effectArt'
 import { SceneAssets } from './SceneAssets'
+import { GROUND_BLOCK, createGroundPainter } from './highDensityGround'
+import { SLATE_PALETTE, SPIRE_PALETTE, VILLAGE_PALETTE, broadleaf3q, cottage3q, fence3q, pine3q, rock3q, spire3q } from './structures'
+import { GROUND_ROWS } from './assetRegistry'
 import type { Character, Point } from './types'
 
 const heightOver=(a:Actor)=>isBoss(a.foe)?a.foe==='inquisitor'?98:85:a.foe==='sunward'?65:a.foe==='votive'?55:a.foe==='ashbound'?58:a.foe==='covenantScout'?52:a.foe==='archiveHusk'?61:a.foe==='guardian'?53:a.foe==='skeleton'?48:a.foe==='bailiff'?46:a.foe?['slime','spider','wolf','siltmaw'].includes(a.foe)?25:36:43
@@ -22,6 +25,24 @@ const fliers=new Set(['wisp','bat','bellwing','omen','votive'])
 const color=(s:string)=>parseInt(s.slice(1),16)
 const markGold=0xf4cf83
 const uv=(i:number)=>i%1
+/** Offscreen canvas whose drawing surface is `density`x the logical 16px tile. */
+/** How many device pixels one art pixel occupies. The canvas is sized at
+ * `viewport / factor`, and the camera is zoomed by the same factor, so the world
+ * framing is unchanged while tiles gain real resolution. */
+export const renderFactor=()=>2
+/** Camera zoom. Higher shows less world: ~24 tiles across on desktop, close to the
+ * reference framing, instead of the old ~40. Collision and world units are untouched. */
+export const cameraZoom=()=>{
+  // Tiles are 16px and the canvas runs at half viewport size, so the visible width is
+  // viewport / zoom / 16 tiles. 1.5 puts ~27 tiles across at 1280 wide: close enough to
+  // the reference framing to read character detail, wide enough to see landmarks.
+  return 1.5
+}
+/** Offscreen canvas whose drawing surface is `density`x the logical tile footprint. */
+const groundBlockCanvas=(cols:number,rows:number,density:number)=>{
+  const a=document.createElement('canvas');a.width=cols*TILE*density;a.height=rows*TILE*density
+  const c=a.getContext('2d',{willReadFrequently:true})!;c.imageSmoothingEnabled=false;return {a,c}
+}
 const particleColors={village:0xe9cd89,road:0xdbc28f,forest:0xa0cdb6,spire:0xc0a8d8,pass:0xc5dfed,capital:0x91bac8,archive:0x91c1b9,bellvault:0xc0a8cd,covenant:0xc5d5df,training:0xc6b9a1,witness:0xb0cbdf,pilgrim:0xe1c99d,sanctuary:0xc2dfce,annex:0xb1ccd3,'refugee-road':0xc9b98f,'siege-citadel':0xd0a984,'crown-prison':0x9fb2c4,'memory-road':0xb9c7de,'false-history':0xc9bfd8,'memory-reliquary':0xa8b4cf}
 type DrawEvent= Visual & { born:number; duration:number; sprite?:Phaser.GameObjects.Sprite }
 export class WorldScene extends Phaser.Scene {
@@ -72,6 +93,7 @@ export class WorldScene extends Phaser.Scene {
     this.foreground=this.add.graphics().setDepth(3100)
     this.glow=this.add.graphics().setDepth(2900)
     this.cameras.main.setRoundPixels(true)
+    this.cameras.main.setZoom(cameraZoom())
     this.rebuild()
     this.artRevision=this.art.revision
   }
@@ -104,6 +126,28 @@ export class WorldScene extends Phaser.Scene {
     const light=this.add.image(x,y,'softlight').setTint(tint).setScale(scale).setAlpha(alpha).setBlendMode(Phaser.BlendModes.ADD).setDepth(-2000)
     this.environment.push(light);return light
   }
+  /** Three-quarter architecture and vegetation, drawn at 2x and displayed at the same
+   * logical footprint the flat props used. Returns the key of a cached texture. */
+  private structure(kind:'house'|'pine'|'oak'|'rock'|'fence'|'spire',variant:number,region:string){
+    const size:{[k:string]:[number,number]}={house:[116,104],pine:[46,78],oak:[64,62],rock:[40,28],fence:[70,18],spire:[44,64]}
+    const [w,h]=size[kind]
+    const key=`struct-${kind}-${variant%3}-${region}`
+    if(this.textures.exists(key))return key
+    const density=2
+    const a=document.createElement('canvas');a.width=w*density;a.height=h*density
+    const c=a.getContext('2d')!;c.imageSmoothingEnabled=false;c.scale(density,density)
+    const slate=['spire','bellvault','archive','capital'].includes(region)
+    const pal=region==='spire'||region==='bellvault'?SPIRE_PALETTE:slate?SLATE_PALETTE:VILLAGE_PALETTE
+    if(kind==='house')cottage3q(c,w,h,pal,variant)
+    else if(kind==='pine')pine3q(c,w,h,variant)
+    else if(kind==='oak')broadleaf3q(c,w,h,variant)
+    else if(kind==='rock')rock3q(c,w,h,variant)
+    else if(kind==='fence')fence3q(c,w,h,variant)
+    else spire3q(c,w,h,variant)
+    this.store(key,a)
+    return key
+  }
+
   private rebuild(preserveCamera=false){
     const scroll={x:this.cameras.main.scrollX,y:this.cameras.main.scrollY}
     this.primeArt()
@@ -118,12 +162,40 @@ export class WorldScene extends Phaser.Scene {
     const terrainSheet=this.textures.exists('scenery-terrain')?this.textures.get('scenery-terrain').getSourceImage() as HTMLImageElement:undefined
     const groundKey=this.art.request(terrainAsset(map.id))
     const regionSheet=groundKey?this.textures.get(groundKey).getSourceImage() as HTMLImageElement:undefined
-    for(let y=0;y<map.h;y+=16)for(let x=0;x<map.w;x+=16){
-      const key=`ground-${map.id}-${regionSheet?'refined':'legacy'}-${x}-${y}`,w=Math.min(16,map.w-x),h=Math.min(16,map.h-y)
-      if(!this.textures.exists(key))this.store(key,groundTexture(map,x,y,w,h,terrainSheet,regionSheet))
-      this.environment.push(this.add.image(x*TILE,y*TILE,key).setOrigin(0).setDepth(-2100))
+    // High-density compositor: the atlas supplies material, and the painter supplies the
+    // light, gradient, micro-texture and neighbour-aware transitions that a 16px cell
+    // cannot carry. One image per 16px tile, drawn at 1x so geometry never changes.
+    const painter=regionSheet?createGroundPainter({map,sheet:regionSheet,rows:GROUND_ROWS,at:(x,y)=>x<0||y<0||x>=map.w||y>=map.h?undefined:map.tiles[y*map.w+x]}):undefined
+    const density=2,block=GROUND_BLOCK
+    for(let by=0;by<map.h;by+=block)for(let bx=0;bx<map.w;bx+=block){
+      const key=`ground-${map.id}-${painter?'hd':'legacy'}-${bx}-${by}`
+      const cols=Math.min(block,map.w-bx),rows=Math.min(block,map.h-by)
+      if(!this.textures.exists(key)){
+        if(painter){
+          const {a,c}=groundBlockCanvas(cols,rows,density)
+          let painted=false
+          for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)painted=painter(c,bx+i,by+j,i*TILE*density,j*TILE*density,density)||painted
+          if(painted)this.store(key,a)
+          else this.store(key,groundTexture(map,bx,by,cols,rows,terrainSheet,regionSheet))
+        }else this.store(key,groundTexture(map,bx,by,cols,rows,terrainSheet,regionSheet))
+      }
+      this.environment.push(this.add.image(bx*TILE,by*TILE,key).setOrigin(0).setDepth(-2100).setDisplaySize(cols*TILE,rows*TILE))
     }
     for(const [i,p] of map.props.entries()){
+      // Architecture and vegetation are drawn as real three-quarter volumes. The old
+      // flat cut-outs were the main reason the world read as cardboard.
+      const structured:{[k:string]:'house'|'pine'|'oak'|'rock'|'fence'|'spire'}={house:'house',pine:'pine',oak:'oak',rock:'rock',fence:'fence',bush:'oak',crystal:'spire'}
+      const kind=structured[p.kind]
+      if(kind){
+        const key=this.structure(kind,p.variant,map.id)
+        const pic=this.add.image(p.x,p.y,key).setOrigin(.5,1).setDepth(p.y)
+        // struct-* textures carry 2x native pixels; display them at the logical footprint.
+        const [lw,lh]=({house:[116,104],pine:[46,78],oak:[64,62],rock:[40,28],fence:[70,18],spire:[44,64]} as Record<string,[number,number]>)[kind]
+        const small=p.kind==='bush'
+        pic.setDisplaySize(small?lw*.42:lw,small?lh*.40:lh)
+        this.environment.push(pic);this.props.set(String(i),pic)
+        continue
+      }
       const painted=sceneryProp(p.kind,p.variant,map.id,i)
       const imported=painted&&this.textures.exists(`scenery-${painted.id}`)?painted:undefined
       const refined=this.staticProp(p.kind)?this.art.request(variantAsset('props',p.kind,p.variant)):undefined
@@ -384,10 +456,14 @@ export class WorldScene extends Phaser.Scene {
   }
 }
 export function mountWorld(parent:HTMLElement,sim:Game){
-  const size=()=>{const d=parent.getBoundingClientRect(),factor=d.width<1500?2:3;return {width:Math.max(150,Math.round(d.width/factor)),height:Math.max(150,Math.round(d.height/factor))}}
+  // Internal resolution and camera zoom move together: `factor` is how many device
+  // pixels one art pixel is worth. Lower factor = more real pixels per world tile,
+  // identical framing and identical 16px collision grid.
+  const size=()=>{const d=parent.getBoundingClientRect(),f=renderFactor();return {width:Math.max(150,Math.round(d.width/f)),height:Math.max(150,Math.round(d.height/f))}}
   const game=new Phaser.Game({type:Phaser.AUTO,parent,...size(),backgroundColor:'#152126',pixelArt:true,roundPixels:true,
     scale:{mode:Phaser.Scale.NONE},render:{antialias:false,roundPixels:true,powerPreference:'low-power'},input:{keyboard:false,gamepad:false},
     audio:{noAudio:true},fps:{target:60},banner:false,scene:[new WorldScene(sim)]})
-  const ro=new ResizeObserver(()=>{if(game.isBooted){const {width,height}=size();game.scale.resize(width,height);game.scale.updateBounds()}});ro.observe(parent)
+  ;(window as unknown as {__veilbound?:Phaser.Game}).__veilbound=game
+  const ro=new ResizeObserver(()=>{if(game.isBooted){const {width,height}=size();game.scale.resize(width,height);game.scale.updateBounds();game.scene.getScene('World')?.cameras.main.setZoom(cameraZoom())}});ro.observe(parent)
   return ()=>{ro.disconnect();game.destroy(true)}
 }
