@@ -2,6 +2,7 @@ import { handoverRecorded, recallRecorded } from './aftermath'
 import type { RegionId, Save } from '../game/types'
 import { lore } from './continuity'
 import { TESTAMENT_ART } from './chapterFour'
+import { CHAPTER_FIVE_ART } from './chapterFive'
 
 /** Playable chapters. III and IV continue the existing journey; only I and II offer separate starts. */
 export const CHAPTERS = [
@@ -9,13 +10,13 @@ export const CHAPTERS = [
   { id:2, numeral:'II', name:'The Bell Below', place:'Vesperhold & the Drowned Archive', art:'/art/vesperhold.webp', detail:'A city buys its peace with stolen names. Find the record of a voluntary bargain—and decide who gets to tell the truth.', last:'q16' },
   { id:3, numeral:'III', name:'The Ashen Covenant', place:'The Northern Outpost & the Unwritten Shrine', art:'/art/chapters/covenant.webp', detail:'Read the commission Veyra concealed. Test a witness’s memory against the world, then face the order that still claims your life.', last:'q27' },
   { id:4, numeral:'IV', name:'The Channel’s Testament', place:'Aurel Reach & the Glass Sanctuary', art:TESTAMENT_ART, detail:lore('Follow {channel}’s corrected research. Lyra refuses the empty seat; decide how to free the wards without giving another institution their keys.'), last:'q28' },
+  { id:5, numeral:'V', name:'The War of the Two Oaths', place:'The Refugee Road & the Siege of Greyhaven', art:CHAPTER_FIVE_ART, detail:'A starving city is held by Crown bronze and Covenant sappers. Write a verdict that the people it names can still correct.', last:'q34' },
 ] as const
 export const CHAPTER_PLAN = [
-  { id:5, numeral:'V', name:'The War of the Two Oaths', premise:'A city under siege. Tarek must give evidence against the institution that made him.', status:'planned' },
   { id:6, numeral:'VI', name:'Beyond the Memory', premise:'Enter the Veil’s false histories. Learn which memories belong to people who can still choose.', status:'planned' },
   { id:7, numeral:'VII', name:'Eclipse of the Veil', premise:'Face the intelligence behind the barrier. Decide what freedom must cost—and who may consent to pay.', status:'planned' },
 ] as const
-export const regionChapter=(id:RegionId)=> ['pilgrim','sanctuary','annex'].includes(id)?CHAPTERS[3]:['covenant','training','witness'].includes(id)?CHAPTERS[2]:['pass','capital','archive','bellvault'].includes(id)?CHAPTERS[1]:CHAPTERS[0]
+export const regionChapter=(id:RegionId)=> ['refugee-road','siege-citadel','crown-prison'].includes(id)?CHAPTERS[4]:['pilgrim','sanctuary','annex'].includes(id)?CHAPTERS[3]:['covenant','training','witness'].includes(id)?CHAPTERS[2]:['pass','capital','archive','bellvault'].includes(id)?CHAPTERS[1]:CHAPTERS[0]
 export type Echo = { id:string; title:string; region:RegionId; art:string; excerpt:string; text:string; afterQuest?:string }
 export const ECHOES: Echo[] = [
   {id:'c3-winter-ledger',title:'The Six Nights Still Owed',region:'training',art:'/art/chapters/covenant.webp',excerpt:'West classroom · Ration issue ledger',text:'Issued at dusk on the first day; return due on the seventh. The counter stopped the six apprentices’ family pay on the first day. Every signature below the error is tidy. Yours appears on the delivery receipt for the replacement ledger. You carried it. You did not count the nights.'},
@@ -105,7 +106,7 @@ export function narrativeRecord(save:Save): {title:string; text:string}[] {
     if(save.flags['testament-custody'])rows.push({title:'Who keeps the correction',text:save.flags['testament-custody']==='commons'?'The release instructions are public; patient identities are not. Copying can teach a rescuer or arm a pursuer. You have chosen to keep teaching in the open.':'Independent wardkeepers hold the protocol in escrow. Patient identities stay private. The copies must remain answerable to the people in their care, not become another closed register.'})
     rows.push({title:'The ward after the rescue',text:save.flags['testament-safe']===true?'The account closed with a usable ward and a working fallback.': 'The interrupted care required relocation. Everyone left the seat, but the cost to the ordinary wards remains in the account.'})
     rows.push({title:'Witnesses for the citadel',text:save.flags['testament-accountable']===true?'Living countersignatures travel with the protocol. People who can correct the record will help carry it.':'The protocol left without independent countersignatures. Neither publication nor a sealed writ created a living witness.'})
-    rows.push({title:'The work after the release',text:save.quests.q28?.state==='done'?'The wardkeepers’ handover is recorded. Chapters V–VII and the full-campaign endings remain unimplemented.':'The protocol is settled, but ordinary care still needs a handover. Read the hospice rota and test the ward exits before agreeing on a plan with Naima. Chapters V–VII and the full-campaign endings remain unimplemented.'})
+    rows.push({title:'The work after the release',text:save.quests.q28?.state==='done'?'The wardkeepers’ handover is recorded. The service road south of the annex opens onto the displaced road; Chapters VI–VII and the full-campaign endings remain unimplemented.':'The protocol is settled, but ordinary care still needs a handover. Read the hospice rota and test the ward exits before agreeing on a plan with Naima. The displaced road south of the annex can be reached either way; Chapters VI–VII and the full-campaign endings remain unimplemented.'})
   }
   if(recallRecorded(save))rows.push({title:'An order recalled, not forgotten',text:save.flags['covenant-recall']==='public'?'The command and its author are public; its destinations are redacted. The recall is provable, and the Crown will hear of it before you arrive.':'Private counterorders travel down the relays. The routes remain less visible, but you must keep the original and prove that the recalls were received.'})
   if(save.quests.q27?.state==='done')rows.push({title:'An undertaking, not a pardon',text:'Veyra answers for the orders she signed and the copies she left running. You have not become her next commander, and her undertaking does not erase the earlier writ or Oren’s right to refuse.'})

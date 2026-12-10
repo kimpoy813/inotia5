@@ -311,6 +311,10 @@ const annex=(()=>{
   spawn('votive',[[35,17]]);Object.assign(m.spawns[m.spawns.length-1],{needs:'q25',when:{flag:'testament-method',is:'sever'}})
   return finish()
 })()
+// Chapter V enters through the annex's existing southern service door. The exit
+// sits on the apron beside the shrine, outside the sealed ward grates, and does
+// not replace or move any shipped feature. It closes if custody was never recorded.
+annex.features.push({id:'to-refugee-road',name:'Service Road · The Displaced',kind:'exit',...coord(35,40),to:{region:'refugee-road',...coord(2,20)},needs:'q28'})
 // Preserve the northern layout; append an exit on its existing eastern courtyard.
 covenant.features.push({id:'to-pilgrim',name:'Pilgrim Road · Aurel Reach',kind:'exit',...coord(49,25),to:{region:'pilgrim',...coord(5,28)},needs:'q21'})
 // A single new exit; the original capital and all eight legacy collision grids are intact.
@@ -346,11 +350,87 @@ annex.features.push(
 )
 sanctuary.spawns.push({id:'radiantHusk',key:'c4-husk-basin',...coord(48,24),needs:'c4-side-testimony'},{id:'radiantHusk',key:'c4-husk-stores',...coord(11,23),needs:'c4-side-testimony'})
 annex.spawns.push({id:'prismGuard',key:'c4-prism-bench',...coord(47,34),needs:'c4-side-testimony'})
-export const MAPS: Record<RegionId,MapDef> = { village,road,forest,spire,pass,capital,archive,bellvault,covenant,training,witness,pilgrim,sanctuary,annex }
+// Chapter V: a refugee road, the besieged citadel, and the Crown's detention vault.
+// Layouts are authored here (not the proposed grayboxes) with reciprocal exits and
+// a boss yard on the citadel map whose rune-seal and return door sit outside it.
+const refuge=(()=>{
+  const {rect,ellipse,road,prop,feature,exit,spawn,flora,finish}=build('refugee-road','The Road of the Displaced','Ruts, torn canvas and a queue that has stopped moving',54,38,5171,'grass')
+  ellipse(7,9,6,6,'water');ellipse(46,7,8,5,'moss');ellipse(9,29,6,5,'moss')
+  road([[2,20],[9,20],[17,19],[26,20],[35,19],[44,20],[51,20]],2.4)
+  road([[17,19],[15,24],[13,30],[16,33]],1.5);road([[36,19],[38,25],[42,30]],1.4)
+  rect(20,25,15,7,'path');rect(22,26,11,4,'stone')
+  ;[[18,10,0],[24,12,1],[31,10,2],[41,13,0]].forEach(([x,y,v])=>prop('house',x,y,v,true))
+  prop('oathhall',9,16,2,true);prop('banner',16,21,0);prop('banner',38,21,1);prop('crate',14,27);prop('crate',15,27,1)
+  prop('brazier',26,27,0);prop('brazier',27,27,1);prop('column',33,26,2,true)
+  for(const [x,y] of [[6,21],[13,20],[21,21],[29,21],[37,20],[45,21],[49,19]])prop('lamp',x,y,1)
+  feature('c5-ilan','Ilan · Road Warden','npc',27,24)
+  feature('refugee-shrine','The Soup Line','shrine',24,22)
+  feature('c5-convoy-ledger','The Convoy Ration Ledger','inspect',29,23,{icon:'scroll',needs:'q29'})
+  feature('c5-supply-a','Siege Bronze','chest',13,31,{item:'c5-siege-bronze',qty:2})
+  feature('c5-herb','Torn Herb Satchel','chest',42,31,{item:'herb',qty:3})
+  exit('to-annex','The Mercy Annex · Service Road',2,20,'annex',34,40)
+  exit('to-siege','Siege of Greyhaven',51,20,'siege-citadel',27,34,'q30')
+  spawn('c5-siege-hound',[[8,14],[22,8],[33,14],[46,15],[12,26]])
+  spawn('c5-crown-lancer',[[44,6],[6,14],[47,27]])
+  flora(150,(x,y)=>y<13||y>30||x<6||x>48,.82)
+  return finish()
+})()
+const siege=(()=>{
+  const {rect,ellipse,prop,feature,exit,spawn,flora,finish}=build('siege-citadel','The Siege of Greyhaven','The walls hold. The people inside are still deciding whom they hold.',56,40,5319,'stone')
+  rect(0,0,56,5,'wall');rect(0,0,5,40,'wall');rect(51,0,5,40,'wall');rect(0,35,56,5,'wall')
+  rect(6,6,44,27,'cobbles');rect(22,11,12,18,'slate');rect(26,28,4,7,'stone')
+;rect(20,15,16,1,'grate');rect(20,25,16,1,'grate')
+  ellipse(12,31,3,2,'water');ellipse(44,31,3,2,'water')
+  for(const [x,y,v] of [[9,8,0],[46,8,1],[9,31,2],[46,31,0],[17,22,1],[38,22,2]])prop('column',x,y,v,true)
+  prop('oathhall',13,12,0,true);prop('oathhall',42,12,1,true)
+  prop('wrappedbell',27,9,1,true);prop('wrappedbell',30,9,2,true)
+  prop('brazier',22,13,0);prop('brazier',33,13,1);prop('brazier',22,23,2);prop('brazier',33,23,0)
+  prop('trainingrack',12,19,0,true);prop('crate',43,25);prop('crate',44,25,1)
+  for(const [x,y] of [[7,20],[17,7],[27,7],[38,7],[48,20],[17,28],[38,28]])prop('lamp',x,y,1)
+  feature('c5-sela','Sela · Crown Witness','npc',17,20)
+  feature('c5-record','The Recovered Record','inspect',46,17,{icon:'scroll',needs:'q31'})
+  feature('c5-side-record','A Witness Account','inspect',9,26,{icon:'echo',needs:'c5-side-testimony'})
+  feature('c5-seal','The Rune-Sealed Yard','inspect',27,26,{icon:'rune',needs:'q31'})
+  feature('c5-citadel-cache','Siege Store Locker','chest',13,26,{item:'c5-siege-bronze',qty:3})
+  feature('c5-ore','Collapsed Smithy','chest',45,17,{item:'ore',qty:2})
+  feature('c5-essence','Rubble Candle Soot','chest',15,33,{item:'essence',qty:2})
+  feature('c5-cowl','Marshal’s Spare Helm','chest',41,30,{item:'c5-cowl',qty:1})
+  feature('citadel-shrine','The Gatehouse Shrine','shrine',9,23)
+  exit('to-refuge','The Refugee Road',27,34,'refugee-road',51,23)
+  exit('to-prison','Crown Detention Vault',49,19,'crown-prison',27,36,'q32')
+  spawn('c5-covenant-saboteur',[[45,10],[10,17],[40,20]])
+  spawn('c5-war-golem',[[14,16],[39,16]])
+  spawn('c5-crown-lancer',[[27,20]])
+  flora(24,(x,y)=>x<6||x>49||y>33,.1)
+  return finish()
+})()
+const prison=(()=>{
+  const {rect,prop,feature,exit,spawn,finish}=build('crown-prison','The Crown Detention Vault','Every cell faces the altar. Every road out passes the marshal.',48,36,5477,'wall')
+  rect(4,3,40,30,'slate');rect(18,4,12,26,'cobbles');rect(18,26,12,7,'marble');rect(23,22,2,4,'grate')
+  for(let i=0;i<5;i++){rect(6,6+i*5,9,3,'grate');rect(33,6+i*5,9,3,'grate')}
+  for(const [x,y,v] of [[8,4,0],[39,4,1],[8,28,2],[39,28,0],[17,6,1],[30,6,2],[17,24,0],[30,24,1]])prop('column',x,y,v,true)
+  prop('wrappedbell',23,8,1,true);prop('wrappedbell',24,8,2,true)
+  prop('brazier',20,10,0);prop('brazier',27,10,1);prop('brazier',20,18,2);prop('brazier',27,18,0)
+  prop('shelf',12,12,1,true);prop('shelf',35,12,2,true);prop('crate',12,20);prop('crate',36,21,1)
+  for(const [x,y] of [[18,12],[29,12],[18,20],[29,20],[10,31],[37,31]])prop('lamp',x,y,2)
+  feature('c5-edrin','Edrin · Crown Knight','npc',15,28)
+  feature('c5-altar','The Altar of Two Oaths','inspect',23,6,{icon:'altar',needs:'q34'})
+  feature('c5-side-seal','Impounded Testimony','chest',35,24,{item:'c5-guard',qty:1})
+  feature('c5-prison-bronze','Vault Bronze','chest',12,24,{item:'c5-siege-bronze',qty:2})
+  feature('prison-shrine','The Condemned’s Lamp','shrine',38,32)
+  exit('to-citadel','The Siege of Greyhaven',27,31,'siege-citadel',49,22)
+  spawn('c5-war-golem',[[13,15],[34,15]])
+  spawn('c5-crown-lancer',[[23,13]])
+  // The marshal holds the vault itself: he is the yard's last door, not a road guard.
+  spawn('c5-crown-marshal',[[27,8]])
+  return finish()
+})()
+export const MAPS: Record<RegionId,MapDef> = { village,road,forest,spire,pass,capital,archive,bellvault,covenant,training,witness,pilgrim,sanctuary,annex,
+  'refugee-road':refuge,'siege-citadel':siege,'crown-prison':prison }
 export function tileBlocked(map:MapDef,x:number,y:number,gate=false) {
   if(x<1||y<1||x>=map.w-1||y>=map.h-1)return true
   if(map.id==='spire'&&!gate&&(x===37||x===38)&&y>=20&&y<=24)return true
   const i=y*map.w+x, t=map.tiles[i]
-  if((map.id==='archive'||map.id==='witness'||map.id==='annex')&&t==='grate'&&!gate)return true
+  if((map.id==='archive'||map.id==='witness'||map.id==='annex'||map.id==='siege-citadel'||map.id==='crown-prison')&&t==='grate'&&!gate)return true
   return map.blocked[i]||t==='wall'||t==='water'||t==='abyss'
 }

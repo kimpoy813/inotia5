@@ -150,7 +150,7 @@ for(const [custody,label,account,method,backed,reward] of [
     await expect.poll(()=>saved(page)).toMatchObject({tracked:'q28',quests:{q28:{state:'active',progress:[0,0,0]}}})
     await capture(page,info,`testament-complete-${custody}`)
     await page.keyboard.press('j');await page.getByRole('button',{name:'Threads',exact:true}).click()
-    await expect(page.locator('.story-threads')).toContainText('Chapters V–VII and the full-campaign endings remain unimplemented')
+    await expect(page.locator('.story-threads')).toContainText('Chapters VI–VII and the full-campaign endings remain unimplemented')
     await expect(page.locator('.story-threads')).toContainText(custody==='commons'?'patient identities are not':'Patient identities stay private')
     await expect(page.locator('.story-threads')).toContainText(backed?'usable ward':'required relocation')
     expect((await saved(page))?.bag.filter(i=>i.id===reward)).toHaveLength(1);expect(errors).toEqual([])
@@ -160,7 +160,11 @@ for(const [custody,label,account,method,backed,reward] of [
 test('the sanctuary research uses the selected story edition and never confirms a missing person’s fate',async({page},info)=>{
   const original=process.env.VITE_STORY_EDITION==='original'
   await page.goto('/');await page.getByRole('button',{name:'Open Chronicle',exact:true}).click()
-  await expect(page.locator('.chapter-detail-card')).toHaveCount(4);await expect(page.locator('.chapter-roadmap li')).toHaveCount(3)
+  // Five chapters are playable now; only VI–VII remain on the roadmap, and V is
+  // never offered as a starting point because it is played, not skipped to.
+  await expect(page.locator('.chapter-detail-card')).toHaveCount(5)
+  await expect(page.locator('.chapter-roadmap li')).toHaveCount(2)
+  await expect(page.getByRole('button',{name:/Start.*Chapter V/})).toHaveCount(0)
   await expect(page.getByRole('button',{name:/Start.*Chapter IV/})).toHaveCount(0)
   await page.getByRole('button',{name:'Close',exact:true}).click()
   await load(page,stage(22,'sanctuary',10,15));await page.getByRole('button',{name:'Examine First Research Letter',exact:true}).click()

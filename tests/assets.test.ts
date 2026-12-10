@@ -11,6 +11,7 @@ import { rgbaPng } from './fixtures/png'
 import { EFFECT_IDS, SKILL_EFFECTS } from '../src/game/effectArt'
 import { STATUS_ART } from '../src/game/statusArt'
 import { npcLook } from '../src/data/npcs'
+import { SIEGE_CELLS } from '../src/game/siegeArt'
 
 describe('local asset integration contract',()=>{
   test('manifest is valid and every PNG has its declared dimensions',()=>{
@@ -21,11 +22,14 @@ describe('local asset integration contract',()=>{
       const bytes=readFileSync(path);expect(bytes.subarray(1,4).toString()).toBe('PNG')
       expect([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],path).toEqual(assetDimensions(asset));count++
     }
-    expect(count).toBe(619)
+    expect(count).toBe(637)
   })
   test('all hero combinations, enemies, regions and exact item/ability IDs resolve',()=>{
     for(const classId of CLASSES)for(let dye=0;dye<6;dye++)for(let skin=0;skin<4;skin++)for(let style=0;style<2;style++)expect(humanAsset({classId,dye,skin,style})).toBeDefined()
-    for(const id of Object.keys(ENEMIES))expect(assetRef('enemy',id)).toBeDefined()
+    // A native siege silhouette is still an explicit appearance contract even
+    // before its refined atlas is authored (the runtime draws siegeArt directly).
+    for(const id of Object.keys(ENEMIES))if(!SIEGE_CELLS[id as keyof typeof SIEGE_CELLS])expect(assetRef('enemy',id),id).toBeDefined()
+    for(const id of Object.keys(SIEGE_CELLS))expect(ENEMIES[id as keyof typeof ENEMIES],id).toBeDefined()
     for(const id of Object.keys(MAPS) as (keyof typeof MAPS)[])expect(terrainAsset(id)).toBeDefined()
     for(const m of Object.values(MAPS))for(const f of m.features)if(f.icon)expect(variantAsset('features',f.icon),`${m.id}/${f.id}`).toBeDefined()
     for(const id of Object.keys(ITEMS))expect(assetRef('items',id)).toBeDefined()

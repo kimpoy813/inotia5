@@ -1,6 +1,7 @@
 import { SUPPORT_QUESTS } from '../data/chapterSupplies'
 import { AFTERMATH_QUESTS, RECALL_OPENING, chapterComplete, recallRecorded, restoreAftermathEntries, restoreAftermathState } from '../data/aftermath'
 import { LYRA_REFUSAL, RELAY_RETURNS, RELAY_SOURCES, RETURN_LABELS, SOURCE_LABELS, TESTAMENT_ART, restoreTestamentState, sanctuaryRoute, testamentAccountable, testamentCare } from '../data/chapterFour'
+import { VERDICTS, chapterFiveReady, type Verdict } from '../data/chapterFive'
 import { COVENANT_ORDER_LINES } from '../data/chapterThree'
 import { lore } from '../data/continuity'
 import { COMPANIONS, ROLES } from '../data/classes'
@@ -61,7 +62,7 @@ export class Game {
   private touchCombat=false
   bossSeen=false
   runeIndex=0
-  chapterSignal:1|2|3|4|false=false
+  chapterSignal:1|2|3|4|5|false=false
   enteredAt=0
   onPersist:(s:Save)=>Promise<boolean>
   private callbacks=new Set<()=>void>()
@@ -99,7 +100,7 @@ export class Game {
   snapshot=()=>this.revision
   refresh(){this.revision++;for(const cb of this.callbacks)cb()}
   get map(){return MAPS[this.save.region]}
-  get gate(){return this.map.id==='annex'?this.save.flags['annex-gate']===true:this.map.id==='witness'?this.save.flags['witness-gate']===true:this.map.id==='archive'?this.save.flags['water-gates']===true:this.save.flags.gate===true}
+  get gate(){return this.map.id==='annex'?this.save.flags['annex-gate']===true:this.map.id==='witness'?this.save.flags['witness-gate']===true:this.map.id==='archive'?this.save.flags['water-gates']===true:this.map.id==='siege-citadel'?this.save.quests.q32?.state==='done':this.map.id==='crown-prison'?this.save.quests.q33?.state==='done':this.save.flags.gate===true}
   get entry(){return this.save.flags.decision==='warned'?'warned':'hidden'}
   get activeActor(){return this.party.find(a=>a.key===this.save.controlled)??this.party[0]}
   get actor(){return this.activeActor.character!}
@@ -140,6 +141,7 @@ export class Game {
         if(item&&q?.state!=='done'&&!q?.progress[i]&&!this.drops.some(d=>d.stack?.id===item)&&!countItem(this.save.bag,item))this.loot(item,1,spawn)
       }else if(id!=='archiveHusk'||!this.save.flags['husk-cleared'])this.spawn(spawn)
     }
+    if(region==='refugee-road')this.save.flags['c5-entered']=true
     this.epoch++;this.enteredAt=this.time;this.mark('visit',region,1)
     if(!initial&&region!==prior)void this.persist()
   }
@@ -405,7 +407,7 @@ export class Game {
         this.save.flags[BOSS_RULES[a.foe].cleared]=true
         this.projectiles=this.projectiles.filter(p=>!p.owner.foe)
         for(const summon of this.enemies)if(summon.summoned&&summon.hp>0){summon.hp=0;summon.deadAt=this.time;summon.state='dead';summon.warning=undefined}
-        this.toast(a.foe==='inquisitor'?'The vessel seat is unclaimed · Open the patients’ manual release':a.foe==='executioner'?'The commission ends · Examine the unbinding brazier':a.foe==='warden'?'Warden felled · Recover the Oath Shard':'The watch is over · Recover the Last Bell Clapper','good');void this.persist()
+        this.toast(a.foe==='inquisitor'?'The vessel seat is unclaimed · Open the patients’ manual release':a.foe==='executioner'?'The commission ends · Examine the unbinding brazier':a.foe==='c5-crown-marshal'?'The marshal yields · Recover the disposition ledger':a.foe==='warden'?'Warden felled · Recover the Oath Shard':'The watch is over · Recover the Last Bell Clapper','good');void this.persist()
       }
     }else if(a===this.activeActor){
       const next=this.party.find(p=>p!==a&&this.health(p)>0);if(next){this.control(next.key as ActorKey);this.toast(`${a.key==='hero'?this.save.name:COMPANIONS[a.key as CompanionId].name} is down`,'bad')}
@@ -683,6 +685,7 @@ export class Game {
     this.syncParty();this.refresh();void this.persist()
   }
   private startQuest(q:Quest){
+    if(q.id==='q29'&&!chapterFiveReady(this.save)){this.toast('Chapter V requires the completed I–IV records, the recall and a settled testament custody.','bad');return}
     if(this.save.quests[q.id]||q.after&&this.save.quests[q.after]?.state!=='done')return false
     this.save.quests[q.id]={state:'active',progress:q.objectives.map(()=>0)}
     if(q.category==='Main')this.save.tracked=q.id
@@ -715,6 +718,7 @@ export class Game {
     const state=this.save.quests[q.id];if(state?.state!=='ready')return
     if(q.id==='q27'&&!recallRecorded(this.save)){this.toast('Choose a recall at the countermand press first.','bad');return}
     if(q.id==='q28'&&!['stay','convoy'].includes(String(this.save.flags['testament-handover'])))return
+    if(q.id==='q34'&&!VERDICTS.includes(this.save.flags['c5-verdict'] as Verdict)){this.toast('Record a verdict at the altar before reporting to Edrin.','bad');return}
     const wasTracked=this.save.tracked===q.id
     const requested:Record<string,[string,number]>={q3:['herb',3],'side-lamps':['essence',2],'side-iron':['ore',2],q15:['bell-key',1]}
     const delivery=requested[q.id]
@@ -723,6 +727,7 @@ export class Game {
     const prize=q.id==='q16'?this.save.flags['bell-fate']==='names'?'dawnseal':'cipherheart':q.id==='q21'?this.save.flags['covenant-witness']==='free'?'free-witness':'sealed-writ':q.id==='q26'?this.save.flags['testament-custody']==='commons'?'open-hand':'wardglass':q.prize
     if(prize&&!add(this.save.bag,prize))this.loot(prize,1,this.activeActor)
     if(q.id==='q9')this.save.flags.gate=true
+    if(q.id==='q34')this.chapterSignal=5
     if(q.id==='q16')restoreNorthernEntry(this.save)
     if(q.id==='q21')restoreTestamentEntry(this.save)
     if(q.id==='q21'||q.id==='q26')restoreAftermathEntries(this.save)
@@ -777,7 +782,7 @@ export class Game {
       this.chapterSignal=false
       const care=this.save.flags['testament-safe']===true,accountable=this.save.flags['testament-accountable']===true
       const response=this.save.flags['testament-custody']==='commons'?'Naima posts the release instructions without the patients’ names. “Anyone can learn to open it. Including someone who means to close it again. We keep teaching the difference.”':'Naima gives three wardkeepers separate copies. No Crown or Synod seal. “An escrow, not a secret forever. If they stop answering to the patients, we open the book.”'
-      this.say('naima',[response,care?'The wards remain usable. The people who stay do so with water, light and a working way out.':'Without the feed or a repaired pump, the wardkeepers move patients into the city. Everyone is out of the seat, but the interrupted care is a real cost.',accountable?'Living countersignatures go with the protocol. The public will hear from people who can correct the account.':'The protocol travels without independent countersignatures. A sealed claim is not a substitute; you will need living witnesses at the citadel.',...q.finish,{speaker:'chronicle',text:'The protocol is settled; the handover is not. Naima’s new shift rota is in the hospice court. Check the ordinary ward exits, then decide how care will continue. Chapters V–VII remain unimplemented.'}],[],'The sanctuary protocol · The Channel’s Testament',TESTAMENT_ART)
+      this.say('naima',[response,care?'The wards remain usable. The people who stay do so with water, light and a working way out.':'Without the feed or a repaired pump, the wardkeepers move patients into the city. Everyone is out of the seat, but the interrupted care is a real cost.',accountable?'Living countersignatures go with the protocol. The public will hear from people who can correct the account.':'The protocol travels without independent countersignatures. A sealed claim is not a substitute; you will need living witnesses at the citadel.',...q.finish,{speaker:'chronicle',text:'The protocol is settled; the handover is not. Naima’s new shift rota is in the hospice court. Check the ordinary ward exits, then decide how care will continue. The displaced road to Greyhaven opens after the shift book is settled; Chapters VI–VII remain unimplemented.'}],[],'The sanctuary protocol · The Channel’s Testament',TESTAMENT_ART)
     }else if(q.id==='q27'){
       this.chapterSignal=chapterComplete(this.save,3)?3:false
       const response=this.save.flags['covenant-recall']==='public'?'The redacted command is posted at each relay. Veyra’s signature remains visible. Anyone can prove what was ordered; the Crown will hear that proof before you reach its gate.':'The relay keepers receive private counterorders. Fewer pursuers will know the route, but you carry the burden of proving what was recalled. The original is retained, not burned.'
@@ -785,7 +790,21 @@ export class Game {
     }else if(q.id==='q28'){
       this.chapterSignal=chapterComplete(this.save,4)?4:false
       const response=this.save.flags['testament-handover']==='stay'?'The volunteers keep the hospice open. A small escort will carry the protocol; fewer hands can travel to the citadel. Patients who want to leave may still go.':'The volunteers will accompany a staffed convoy. Patients may take city beds instead; no one is put on a road by decree. The hospice will close its ordinary wards for the departure, and the travelling party accepts responsibility for more people.'
-      this.say('naima',[response,this.save.flags['testament-safe']===false?'The earlier relocation is not crossed out. Preparing a safer handover now does not make the interrupted care disappear.':'The handover records a working ward, not a miracle without a maintenance bill.',...q.finish,{speaker:'chronicle',text:'Chapter IV is complete. Chapters V–VII and the three full-campaign endings are not yet playable. The recall and handover remain in this save for the continuation.'}],[],'Chapter IV complete · The Channel’s Testament',TESTAMENT_ART)
+      this.say('naima',[response,this.save.flags['testament-safe']===false?'The earlier relocation is not crossed out. Preparing a safer handover now does not make the interrupted care disappear.':'The handover records a working ward, not a miracle without a maintenance bill.',...q.finish,{speaker:'chronicle',text:'Chapter IV is complete. The service road to Greyhaven is open in the annex; the displaced road leads to Chapter V. Chapters VI–VII and the three full-campaign endings are not yet playable. The recall and handover remain in this save for the continuation.'}],[],'Chapter IV complete · The Channel’s Testament',TESTAMENT_ART)
+    }else if(q.id==='q29'){
+      this.say('c5-ilan',[this.save.quests.q28?.state==='done'?'The annex sent word ahead. A keeper, a convoy, and a wall’s worth of complaints about bread. I will take the complaints. You can take the road.':'The annex sent word ahead. I hope you are more useful than the seal on that letter.',...q.finish],[],'The road of the displaced','/art/expansion/cinematics/chapter-5-opening.png')
+    }else if(q.id==='q30'){
+      this.say('c5-ilan',[this.save.flags['c5-marshal-cleared']?'The north road is open. Do not expect the citadel to thank a road.':'Wagons first. Always wagons first.',...q.finish],[],q.title,'/art/expansion/cinematics/chapter-5-opening.png')
+    }else if(q.id==='q31'){
+      this.say('c5-sela',[this.save.flags['c5-verdict']?'You read the column. Good. Now decide what the column is going to do.':'You read the column. Good. Now read the margin.',...q.finish],[],q.title,'/art/expansion/cinematics/chapter-5-opening.png')
+    }else if(q.id==='q32'){
+      this.say('c5-sela',[...q.finish],[],q.title,'/art/expansion/cinematics/chapter-5-opening.png')
+    }else if(q.id==='q33'){
+      this.say('c5-edrin',[...q.finish],[],'The Crown Marshal · A vault that still thinks it is a wall','/art/expansion/cinematics/chapter-5-ending.png')
+    }else if(q.id==='q34'){
+      this.chapterSignal=5
+      const open=this.save.flags['c5-verdict']==='public'
+      this.say('c5-edrin',[open?'The tribunal will read the whole ledger. Every family named in it will hear what the wall cost them. The people who profited will hear it too. We will need guards at the doors.':'The witness council will hear it first. Names stay with the people who gave them. The Crown will call that a secret; we will keep the reading roll open so it cannot stay one.',...q.finish,{speaker:'chronicle',text:'Chapter V is complete. Chapters VI–VII and the full-campaign endings remain unimplemented. The verdict, the recall and the handover remain in this save for the continuation.'}],[],'Chapter V complete · The War of the Two Oaths','/art/expansion/cinematics/chapter-5-ending.png')
     }else this.say(q.end,q.finish,[],q.title)
   }
   private correctSideRecord(id:string){
@@ -805,6 +824,23 @@ export class Game {
       {label:northern?'Treat the missing return stamp as desertion':'Concentrate the hot beam on the erasure',run:()=>this.say('hero',[northern?'An absent stamp cannot prove when somebody deserted. I will not turn a missing answer into a conviction. The issue date and the allowance are the facts we have.':'The edge begins to curl. You close the beam before it touches the writing. Use the side shutter; a sharper light is not always a better answer.'],[],title,art)},
       {label:northern?'Leave the record unchanged for now':'Leave the chart sealed for now',run:()=>{}},
     ],title,art)
+  }
+  private chooseVerdict(){
+    const q=this.save.quests.q34
+    if(!q||q.state==='done')return
+    if(!this.save.flags['c5-marshal-cleared']||!countItem(this.save.bag,'c5-record-of-two-oaths')){this.say('hero',['The altar needs the disposition ledger. The marshal carried it; the vault will not release a record it still considers classified.']);return}
+    if(VERDICTS.includes(this.save.flags['c5-verdict'] as Verdict)){this.say('hero',['The verdict is recorded. Edrin is waiting to sign beneath it.']);return}
+    const choose=(verdict:Verdict)=>{
+      const state=this.save.quests.q34
+      if(!state||state.state==='done'||VERDICTS.includes(this.save.flags['c5-verdict'] as Verdict))return
+      this.save.flags['c5-verdict']=verdict
+      this.mark('inspect','c5-altar',1);void this.persist()
+      this.say('hero',[verdict==='public'?'You write the verdict in the open column, then copy it to the notice boards the Crown must maintain. Anyone may read who ordered the wall and who paid for it. Anyone may also see who spoke.':'You write the verdict into the witnesses’ roll and leave the public column for a summary. The families hold their own names. The Crown can call it a closed hearing; it cannot call the dead an arithmetic error.'],[],'A verdict with a complaint column','/art/expansion/cinematics/chapter-5-ending.png')
+    }
+    this.say('hero',[this.save.flags['c5-verdict']?'A verdict is already written here.':'The ledger has two empty seals and one complaint column. The altar does not decide what is just. It decides who can still answer.',{speaker:'hero',text:'A public verdict makes the siege provable to everyone. A protected verdict keeps the names with the witnesses. Neither one lets me pretend the gate cost nothing.'}],[
+      {label:'Open tribunal · the ledger read aloud',run:()=>choose('public')},
+      {label:'Witness council · the ledger held in escrow',run:()=>choose('protected')},
+    ],QUESTS.q34.title,'/art/expansion/cinematics/chapter-5-ending.png')
   }
   private chooseCovenantRecall(){
     const q=this.save.quests.q27
@@ -984,6 +1020,33 @@ export class Game {
       if(this.save.quests.q26?.state==='done')lines=[this.save.flags['testament-custody']==='commons'?'The first correction came from a patient. I left space for it on the public copy.':'The wardkeepers have sent the first correction. If the patients stop receiving those, we have a problem.']
       if(this.save.quests.q28?.state==='done'&&this.save.flags['testament-handover'])lines=[this.save.flags['testament-handover']==='stay'?'The night shift is filled. The escort will be smaller, but no one here has to wait for a miracle to bring a cup of water.':'The volunteers are packing for the convoy. Patients who choose the city beds will not be put on the departure roll. We leave together, or we leave room for someone to say no.']
     }
+    if(f.id==='c5-ilan'){
+      if(this.save.quests.q30?.state==='active')choices.push({label:'Report: Bread Before Banners',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q30)}})
+      if(this.save.quests.q29?.state==='active'){
+        const read=this.save.quests.q29.progress[1]>0
+        choices.push({label:read?'Report: The Road of the Displaced':'Ask about the convoy ledger',run:()=>{
+          if(!read){this.say('c5-ilan',['Read the ration ledger by the soup line before you report to me. I will not have a keeper quoting my figures second-hand.'], [], 'The road of the displaced');return}
+          this.mark('talk',f.id,1);this.finish(QUESTS.q29)
+        }})
+      }
+      if(this.save.quests['c5-side-supplies']?.state==='ready')choices.push({label:'Hand over the convoy bronze',run:()=>this.finish(QUESTS['c5-side-supplies'])})
+      choices.push({label:'Use the convoy forge',run:()=>this.setPanel('forge')},{label:'Browse the convoy stores',run:()=>this.setPanel('shop')})
+      if(this.save.quests['c5-side-supplies']?.state==='done')lines.push('The gate holds and the queue moves. The bread will run out before the gratitude does.')
+      if(this.save.quests.q34?.state==='done')lines=[this.save.flags['c5-verdict']==='public'?'The tribunal notice is nailed to a wagon. Nine families read it before breakfast. The Crown will have to answer in front of all of them.':'The council is meeting in the shrine. Names stay with the families who gave them. The reading roll is still open to any witness who wants to add a correction.']
+    }
+    if(f.id==='c5-sela'){
+      if(this.save.quests.q31?.state==='active'&&this.save.quests.q31.progress[1])choices.push({label:'Hear Sela’s testimony',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q31)}})
+      if(this.save.quests.q32?.state==='active'&&this.save.quests.q32.progress[1])choices.push({label:'Report: The Commander’s Record',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q32)}})
+      if(this.save.quests['c5-side-testimony']?.state==='ready')choices.push({label:'Return the witness account',run:()=>this.finish(QUESTS['c5-side-testimony'])})
+      if(this.save.quests['c5-side-testimony']?.state==='active'&&!this.save.quests['c5-side-testimony'].progress[0])choices.push({label:'Ask about Testimony of Sela',run:()=>this.say(f.id,[QUESTS['c5-side-testimony'].begin],[{label:'Accept quest',run:()=>{this.startQuest(QUESTS['c5-side-testimony'])}},{label:'Not now',run:()=>{}}],QUESTS['c5-side-testimony'].title)})
+      if(this.save.quests['c5-side-testimony']?.state==='done')lines.push('I will say the date aloud at the tribunal. Not as a grievance. As a record that the wall was a decision.')
+      if(this.save.quests.q34?.state==='done')lines=[this.save.flags['c5-verdict']==='public'?'They will read my brother’s name next to the word wall. Good. He was a person before he was a structure.':'The families keep the names. The Crown keeps its paperwork. Let it try to close a hearing that the witnesses can reopen.']
+    }
+    if(f.id==='c5-edrin'){
+      if(this.save.quests.q33?.state==='active')choices.push({label:'Hear Edrin’s account',run:()=>{if(!this.save.flags['c5-marshal-cleared']||!countItem(this.save.bag,'c5-record-of-two-oaths')){this.say('c5-edrin',['The ledger first. I will not speak for a vault I am still locked inside.']);return}this.mark('talk',f.id,1);this.finish(QUESTS.q33)}})
+      if(this.save.quests.q34?.state==='active')choices.push({label:'Deliver the verdict',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q34)}})
+      if(this.save.quests.q34?.state==='done')lines=[this.save.flags['c5-verdict']==='public'?'I signed in front of the families. The tribunal may dislike the reading. It cannot claim it did not happen.':'I signed into the witnesses’ roll. They hold my name the way they hold their own. That is more than the Crown ever offered them.']
+    }
     if(f.id==='gatekeeper')lines=[this.save.flags['bell-fate']==='names'?'My father was on that list. All this time I thought he’d deserted. I don’t know how to take my helmet off in front of you.':this.entry==='warned'?'Your captain’s letter is on every desk in the city. That doesn’t mean it’s being read.':'It’s quiet on the census today. That usually means someone is working very hard to keep it that way.']
     if(f.id==='mira'&&this.save.quests['side-letter']?.state==='done')lines=[this.save.flags['bell-fate']==='names'?'Iona said Meret’s name to a whole square of people. I heard it all the way out here.':this.save.flags['bell-fate']==='sheltered'?'Iona kept my daughter’s name between us. I’ll say it to the street when I’m ready.':'I’ve put Meret’s letter on the sill. She always knew how to bring a little light in.']
     if(f.id==='iona'&&this.save.quests.q16?.state==='done')lines=[this.save.flags['bell-fate']==='names'?'Yesterday the chapel opened without a birth roll. There was a queue this morning.':'The first family came to the archives today. They asked what the pages could remember. We found out together.']
@@ -1048,6 +1111,28 @@ export class Game {
         return
       }
       case 'inspect':{
+        if(f.id==='c5-altar'){if(this.save.quests.q33?.state==='done'){this.chooseVerdict();return}this.say('hero',['The altar is not ready. The ledger is still in the vault, under a soldier who believes the wall is worth more than the people behind it.']);return}
+        if(f.id==='c5-convoy-ledger'){
+          this.save.flags['echo:c5-convoy-ledger']=true;this.mark('inspect',f.id,1)
+          this.say('hero',['Two hundred delivered. Nine missing. One gate. The ledger is written in two hands: a clerk’s and a cook’s. The cook’s figures are the only ones that add up.',{speaker:'c5-ilan',text:'They stopped sending the third column. I keep sending it anyway. A missing person does not become a missing number just because the paper would prefer it.'}],[],'A roll with three columns','/art/expansion/cinematics/chapter-5-opening.png');void this.persist();return
+        }
+        if(f.id==='c5-record'){
+          if(!this.save.quests.q31?.progress[0]){this.say('hero',['Read the gate’s notice board before the record. Find out which side wrote the version of this siege that it wants you to believe.']);return}
+          this.save.flags['echo:c5-record']=true;this.mark('inspect',f.id,1)
+          this.say('c5-sela',['Crown paper. Covenant ink. And a third hand in the margins, keeping the count of people who ate. The margin is the only honest column on the page.',{speaker:'hero',text:'Your brother is entered here as a wall. Wall, not casualty. Someone wrote him into the structure of the city to make the arithmetic close.'}],[],'The recovered record','/art/expansion/cinematics/chapter-5-ending.png');void this.persist();return
+        }
+        if(f.id==='c5-seal'){
+          if(!this.save.quests.q32?.progress[0]){this.say('hero',['The yard seal is held by the sappers’ cut lines. Break them before you ask it to open.']);return}
+          if(this.save.quests.q32?.progress[1]){this.say('hero',['The seal is open. The vault stairs are behind it.']);return}
+          this.mark('inspect',f.id,1)
+          this.say('hero',['Two oaths, one water. The yard seal answers a witness, not a rank. The stone parts along the old conduit line and leaves the cistern untouched.'],[],'The rune-sealed yard','/art/expansion/cinematics/chapter-5-ending.png');void this.persist();return
+        }
+        if(f.id==='c5-side-record'){
+          const side=this.save.quests['c5-side-testimony']
+          if(!side){this.say('c5-sela',['Not yet. First hear what I have to say about the record. A witness account is not a favour; it is a statement.'], [], 'Testimony of Sela');return}
+          if(side.state==='done'){this.say('c5-sela',['You have the account. Read it to whoever needs it, not to whoever paid for it.']);return}
+          this.mark('inspect',f.id,1);this.say('c5-sela',[QUESTS['c5-side-testimony'].finish[0]],[],QUESTS['c5-side-testimony'].title,'/art/expansion/cinematics/chapter-5-ending.png');this.finish(QUESTS['c5-side-testimony']);return
+        }
         if(f.id==='c3-pay-counter'||f.id==='c4-raking-bench'){this.correctSideRecord(f.id);return}
         if(f.id==='countermand-press'){this.chooseCovenantRecall();return}
         if(f.id==='ward-exits'){

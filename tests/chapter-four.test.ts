@@ -121,7 +121,7 @@ describe('Chapter IV: The Channel’s Testament',()=>{
     expect(restored.dialog?.choices.some(c=>/Decide|Report/.test(c.label))).toBe(false)
     expect(countItem(restored.save.bag,reward)).toBe(1);expect(restored.save.gold).toBe(before)
     const record=JSON.stringify(narrativeRecord(restored.save))
-    expect(record).toContain('Chapters V–VII');expect(record).toContain(custody==='commons'?'instructions are public':'protocol in escrow')
+    expect(record).toContain('Chapters VI–VII');expect(record).toContain(custody==='commons'?'instructions are public':'protocol in escrow')
     expect(record).toContain(safe?'usable ward':'required relocation');expect(record).toContain(accountable?'People who can correct':'without independent countersignatures')
   })
   test('a version-one northern ending acquires q22 once and preserves active side tracking',()=>{

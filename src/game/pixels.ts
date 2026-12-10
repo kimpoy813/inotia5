@@ -1,5 +1,6 @@
 import { supportFeature } from './supportFeatures'
 import { SUPPORT_CELLS, supportCreature } from './supportArt'
+import { SIEGE_CELLS, siegeCreature } from './siegeArt'
 import { ENEMIES, type EnemyId } from '../data/enemies'
 import { random, TILE, type Decor, type Ground, type MapDef } from '../data/maps'
 import { SPRITE_FRAMES, atlasCell, box, canvas, line, oval, poly, shade, type Ink } from './pixelInk'
@@ -14,6 +15,9 @@ function rubble(c:Ink,x:number,y:number,r:()=>number,color:string) {
 const PALETTES: Record<MapDef['id'],{grass:string; moss:string; path:string; stone:string; night:string; wood:string}>={
   pilgrim:{grass:'#536e56',moss:'#4f695b',path:'#8c8973',stone:'#87978f',night:'#273c48',wood:'#82725c'},
   sanctuary:{grass:'#57766b',moss:'#4d6968',path:'#849991',stone:'#849991',night:'#223744',wood:'#7b8271'},
+  'refugee-road':{grass:'#4b5d3e',moss:'#51684a',path:'#7b6d57',stone:'#6f6c60',night:'#2b3a2c',wood:'#4a3c2c'},
+  'siege-citadel':{grass:'#4a4b41',moss:'#4f5747',path:'#6c6457',stone:'#67665f',night:'#2a2f33',wood:'#4b3f33'},
+  'crown-prison':{grass:'#3c4045',moss:'#41474c',path:'#545a62',stone:'#5a5b61',night:'#232a33',wood:'#423a30'},
   annex:{grass:'#42585c',moss:'#445d61',path:'#637881',stone:'#73878d',night:'#182a39',wood:'#6e756b'},
   covenant:{grass:'#53666f',moss:'#465663',path:'#778086',stone:'#65747e',night:'#1b2939',wood:'#666878'},
   training:{grass:'#4a535b',moss:'#485254',path:'#545961',stone:'#5e6573',night:'#172333',wood:'#68616a'},
@@ -350,8 +354,8 @@ export function propTexture(kind:Decor,v:number,region:MapDef['id']) {
   return a
 }
 export function enemyAtlas(id:EnemyId,phase=1){
-  const w=SUPPORT_CELLS[id]?.[0]??(id==='inquisitor'?108:id==='sunward'?80:id==='votive'?80:id==='executioner'?92:id==='ashbound'?64:id==='covenantScout'?72:id==='hollow'?100:id==='warden'?86:id==='archiveHusk'?67:id==='siltmaw'||id==='bellwing'?62:id==='guardian'?54:48)
-  const h=SUPPORT_CELLS[id]?.[1]??(id==='inquisitor'?104:id==='sunward'?72:id==='votive'?66:id==='executioner'?88:id==='ashbound'?66:id==='covenantScout'?58:id==='hollow'?94:id==='warden'?88:id==='archiveHusk'?67:id==='guardian'?57:id==='skeleton'?53:id==='bailiff'?50:43),{a,c}=canvas(w*SPRITE_FRAMES,h*2)
+  const w=SIEGE_CELLS[id]?.[0]??SUPPORT_CELLS[id]?.[0]??(id==='inquisitor'?108:id==='sunward'?80:id==='votive'?80:id==='executioner'?92:id==='ashbound'?64:id==='covenantScout'?72:id==='hollow'?100:id==='warden'?86:id==='archiveHusk'?67:id==='siltmaw'||id==='bellwing'?62:id==='guardian'?54:48)
+  const h=SIEGE_CELLS[id]?.[1]??SUPPORT_CELLS[id]?.[1]??(id==='inquisitor'?104:id==='sunward'?72:id==='votive'?66:id==='executioner'?88:id==='ashbound'?66:id==='covenantScout'?58:id==='hollow'?94:id==='warden'?88:id==='archiveHusk'?67:id==='guardian'?57:id==='skeleton'?53:id==='bailiff'?50:43),{a,c}=canvas(w*SPRITE_FRAMES,h*2)
   for(let row=0;row<2;row++)for(let f=0;f<SPRITE_FRAMES;f++){
     atlasCell(c,w,h,f,row,()=>{if(row)c.scale(-1,1);drawEnemy(c,id,f,phase)})
   }
@@ -362,6 +366,7 @@ function drawEnemy(c:Ink,id:EnemyId,f:number,phase:number){
   c.save();c.translate(0,f===7?1:0)
   if(supportCreature(c,id,f)){c.restore();return}
   if(testamentCreature(c,id,f,phase)){c.restore();return}
+  if(siegeCreature(c,id,f,phase)){c.restore();return}
   if(covenantCreature(c,id,f)){c.restore();return}
   switch(d.kind) {
     case 'slime':{

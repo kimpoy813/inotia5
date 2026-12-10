@@ -1,10 +1,10 @@
 # Eclipse of the Veil
 
-**Four playable chapters of an offline, single-player action RPG.** You are an adult courier looking for the sibling whose identity was exchanged for your life. Your old order taught you to deliver a commission without reading it. This time, you decide who is allowed to give the order.
+**Five playable chapters of an offline, single-player action RPG.** You are an adult courier looking for the sibling whose identity was exchanged for your life. Your old order taught you to deliver a commission without reading it. This time, you decide who is allowed to give the order.
 
 The default story is an **explicitly unofficial, imagined continuation inspired by Inotia 4**. The seven-year interval, new dialogue, plot and proposed resolutions are fan inventions—not official canon. This project is not affiliated with or endorsed by Com2uS and uses no extracted franchise art, music, scripts or code. An original-world narrative build is available below.
 
-**Development checkpoint: 1.5.1.** Chapters I–IV are playable. **Chapters V–VII, the three full-campaign endings, credits/free roam after the final ending, and the final production-art/audio library remain unfinished.** This is not a completed seven-chapter release or a commercial-quality acceptance claim.
+**Development checkpoint: 1.6.0.** Chapters I–V are playable. **Chapters VI–VII, the three full-campaign endings, credits/free roam after the final ending, and the final production-art/audio library remain unfinished.** This is not a completed seven-chapter release or a commercial-quality acceptance claim.
 
 ![Actual production title screen](docs/review/checkpoint-1.5.1/title-1280.webp)
 
@@ -25,12 +25,15 @@ No account, backend, mandatory environment variable or external asset CDN is req
 - **II — The Bell Below:** continue through Ashen Pass, or choose Chronicle → Start in Chapter II. The separate quick start provides a level-six hero, four learned skills, Tarek, Lyra and the shard, without inventing the earlier moral choice. Investigate Vesperhold's census and Drowned Archive, then release Caldus from his watch.
 - **III — The Ashen Covenant:** finish Iona's Chapter II decision, then take the northern road beyond Vesperhold's wardhall. Investigate Veyra's commission, compare Oren's memory with physical evidence, confront Hadrik and decide how testimony is carried. Then stop the duplicate press from issuing his outstanding orders and hear Veyra’s undertaking.
 - **IV — The Channel's Testament:** after the northern conclusion, take the eastern pilgrim road to Aurel Reach. Meet Naima, read the corrected research, hear Lyra's refusal, calibrate a patient-controlled release and face Serev in the Mercy Annex. Protocol custody, working wards and living countersignatures are separate consequences. Test the ordinary ward exits and arrange a staffed hospice or a voluntary convoy; a later repair does not erase earlier interrupted care.
+- **V — The War of the Two Oaths:** after the shift book is settled, take the annex's southern service road to the road of the displaced. Read the convoy ledger with Ilan, break the siege on the food road, then enter Greyhaven: read the recovered record, hear Sela's testimony, cut the Covenant sappers' water seals and release the rune-sealed yard. Descend into the Crown detention vault, defeat the Marshal, recover the disposition ledger, and decide whether the war's evidence becomes an **open tribunal** or a **witness council**. Neither verdict resurrects the people the wall counted as structure.
+
+IV and V continue an existing journey; neither has a separate quick start. Chapter V's entrance is gated on the completed shift book (q28) and its courtyard door answers the yard seal (q32), never the mission that can only be finished inside the vault.
 
 III and IV continue an existing journey; neither has a separate quick start. An occupied slot requires confirmation. No save is replaced until entering the world, and backing out of the prologue/recap retains the hero draft.
 
 **Older saves:** finished chapters restore `q11` after `q10`, `q17` after `q16`, and `q22` after `q21`, without resetting the slot or inventing optional decisions. The new `q27` (III) and `q28` (IV) missions are restored unfinished; an existing IV or side-quest tracker is preserved. Save version 1, v0 import, three slots, IndexedDB and the localStorage mirror are preserved. Browser saves are origin-specific: use Pause → Export Save and Load Game → Import Save when changing hostnames.
 
-After the production title says **Offline ready**, the four implemented chapters, installed art, fonts and story can start/resume without a connection. Service workers require HTTPS or localhost. After an update, close old tabs before reopening. Supported browsers may offer Install/Add to Home Screen.
+After the production title says **Offline ready**, the five implemented chapters, installed art, fonts and story can start/resume without a connection. Service workers require HTTPS or localhost. After an update, close old tabs before reopening. Supported browsers may offer Install/Add to Home Screen.
 
 Shrines restore the party and set checkpoints. Spend points in Character and Skillbook. Audio begins muted; enable the original synthesized score/effects in Settings. A separate finished recorded-audio library is still outstanding.
 
@@ -72,21 +75,23 @@ Movement already runs continuously in the simulation; stale OS key-repeat after 
 
 | Area | Playable now | Full request |
 | --- | --- | --- |
-| Campaign | I–IV; **28 main + 10 side quests** | Seven chapters; 46 main + 16 side quests |
-| Regions | **14 connected maps** | 23 finished regions |
-| Encounters | **22 enemy types; four three-phase bosses** | 41 enemy types; seven bosses |
-| Items | **48**, including twelve additive III–IV items | 86 |
+| Campaign | I–V; **34 main + 12 side quests** | Seven chapters; 46 main + 16 side quests |
+| Regions | **17 connected maps** | 23 finished regions |
+| Encounters | **31 enemy types; five three-phase bosses** | 41 enemy types; seven bosses |
+| Items | **68**, including twelve additive III–IV items and ten Chapter V items | 86 |
 | Classes / party | Six classes, 36 skills, Tarek/Lyra/Veyra with two active companions | Preserved; later narrative resolutions unfinished |
 | Economy | Original shops, six recipes plus four regional patterns, ten equipment slots, enhancement to +3 | Six further recipes and full late-game balance still needed |
-| Art | 619 refined-library PNGs; eighteen integrated touch textures; retained stronger illustrations/scenery | 1,262 production requirements; **none fully human-approved** |
+| Art | 637 refined-library PNGs; twenty-one integrated touch textures; retained stronger illustrations/scenery | 1,262 production requirements; **none fully human-approved** |
 | Audio | Original Web Audio music/effects, mobile unlock/settings | Full original/licensed recorded music, ambience and SFX library unfinished |
 | Endings | Local chapter conclusions and persistent consequences | Dawn of Names, The Last Watch, The Silent Crown, credits and completed-save free roam unfinished |
 
 The level cap remains 100, but implemented content covers early progression, not level-100 endgame. Local chapter conclusions are not the final campaign endings.
 
-The two follow-up missions are not final campaign endings. They add a recall docket and a shift book, neither of which can be sold or consumed; full-bag rewards remain on the ground across travel/reload. The new decisions are recorded for the later siege, not used to claim that Chapter V already exists.
+The two III–IV follow-up missions are not final campaign endings. They add a recall docket and a shift book, neither of which can be sold or consumed; full-bag rewards remain on the ground across travel/reload. Both records are consumed by Chapter V: the recall and the handover are read at the citadel, never recomputed there.
 
-Two optional III–IV testimony quests, **Six Nights Without Supper** and **The Number They Wrote as Zero**, are now playable: ten regional items, four workshop patterns, four native enemy atlases and two authored workshop features. Their corrections require deliberate ordered inspection and preserve the main chapter decisions. Six further recipes, later-chapter enemy variety, V–VII and the endings remain outstanding.
+**Chapter V — The War of the Two Oaths** is playable end to end: three new regions (the road of the displaced, the siege of Greyhaven and the Crown detention vault), six main missions from the road wardens to the verdict at the altar of two oaths, two side quests, five native enemies with a three-phase Crown Marshal, ten items, two recipes and stored `public | protected` verdict. Its entrance is a real reciprocal exit from the annex, and its yard seal, vault door and marshal arena are gated by explicit quest records rather than a numeric range.
+
+Two optional III–IV testimony quests, **Six Nights Without Supper** and **The Number They Wrote as Zero**, remain playable: ten regional items, four workshop patterns, four native enemy atlases and two authored workshop features. Their corrections require deliberate ordered inspection and preserve the main chapter decisions. Six further recipes, later-chapter enemy variety, VI–VII and the endings remain outstanding.
 
 ![The Mercy Annex running in Phaser](docs/review/checkpoint-1.5.0/annex.webp)
 
@@ -109,7 +114,7 @@ This changes displayed continuity to **Kael Veyr, Aelia Venn, Veyrholm, the Ashe
 - **React 19:** creation, openings, HUD, dialogue, menus and accessible controls. `ClassicControls.tsx`, `pointerClick.ts` and `shortcuts.ts` implement the new touch input boundary.
 - `assetRegistry.ts`, `assetImages.ts` and `SceneAssets.ts` load needed appearances lazily with NEAREST sampling and a bounded 40-image UI cache. Missing optional art falls back without a request loop; hundreds of appearances are not preloaded into GPU memory.
 - The four original mechanics snapshots are retained unchanged. Tests isolate the old item/quest/map subset; the documented old-map extension is Vesperhold's northern exit. New III–IV maps/content are additive.
-- Save/storage/database names, export filenames and existing quest/item/map identities remain intact. **Do not wholesale-import the proposed campaign JSON:** its III–IV quest numbering conflicts with existing saves. [The implemented compatibility policy](docs/CAMPAIGN_COMPATIBILITY.md) preserves every old quest and adds two distinct follow-up missions. Each chapter now has six main quests without treating an alias as extra completed content; V–VII remain unimplemented.
+- Save/storage/database names, export filenames and existing quest/item/map identities remain intact. **Do not wholesale-import the proposed campaign JSON:** its III–IV quest numbering conflicts with existing saves. [The implemented compatibility policy](docs/CAMPAIGN_COMPATIBILITY.md) preserves every old quest and adds two distinct follow-up missions. Each chapter now has six main quests without treating an alias as extra completed content; VI–VII remain unimplemented.
 
 ## Production-art pipeline
 
@@ -157,7 +162,7 @@ npm run test:e2e
 
 The browser suite serves the production build on port 4317. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for an existing browser, and `VEILBOUND_SOFTWARE_CANVAS=1` if WebGL acceleration is unavailable. In the restricted workspace, the standard Chromium download repeatedly failed; npm-distributed Chromium 158 and local NSS/NSPR libraries were used without adding a game dependency.
 
-The checkpoint contains **108 unit/contract tests**, **15 Python production-gate tests**, and **66 browser scenarios**, including thirteen dedicated classic-touch cases and four new phone/aftermath scenarios. It also structurally validates 928 library PNGs. Exact executed results, build fingerprints and evidence are in [the review](docs/REDESIGN_REVIEW.md) and [capture index](docs/review/evidence.json).
+The checkpoint contains **241 unit/contract tests** (including a scripted Chapter V playthrough from the annex road to the stored verdict), **15 Python production-gate tests**, and **73 browser scenarios**, including fifteen dedicated classic-touch cases, the phone/aftermath scenarios, and Chapter V world captures for all three new regions. It also structurally validates the refined PNG library against its manifest. Exact executed results, build fingerprints and evidence are in [the review](docs/REDESIGN_REVIEW.md) and [capture index](docs/review/evidence.json).
 
 Touch checks cover 844×390, 667×375, 390×844, 320×568 and 1024×600; desktop includes 1280×720 and 1920×1080. CDP multipointer input and emulated safe areas are **not physical Android/iOS tests**. No FPS, thermal/battery or long-session WebGL performance claim is made. Screenshots are actual gameplay evidence, not human aesthetic approval or proof of a continuous human campaign playthrough.
 

@@ -24,8 +24,10 @@ test('all 34 pre-reconciliation quests retain their objective, reward and gate c
   }
 })
 test('all fourteen old maps preserve their geometry and existing records under documented additions',()=>{
-  const extra=new Set<string>([...SUPPORT_FEATURES,'dispatch-carbon','countermand-press','ward-rota','ward-exits'])
-  expect(Object.values(MAPS).flatMap(m=>m.features).filter(f=>extra.has(f.id))).toHaveLength(4+SUPPORT_FEATURES.length)
+  // Chapter V's documented additive exit lives on the annex, like Vesperhold's
+  // northern gate was for an earlier chapter. No shipped tile or prop changes.
+  const extra=new Set<string>([...SUPPORT_FEATURES,'dispatch-carbon','countermand-press','ward-rota','ward-exits','to-refugee-road'])
+  expect(Object.values(MAPS).flatMap(m=>m.features).filter(f=>extra.has(f.id))).toHaveLength(5+SUPPORT_FEATURES.length)
   for(const [id,digest] of Object.entries(baseline.maps)){
     const map=MAPS[id as RegionId]
     expect(hash({...map,features:map.features.filter(f=>!extra.has(f.id)),spawns:map.spawns.filter(s=>!(SUPPORT_SPAWNS as readonly string[]).includes(s.key))}),id).toBe(digest)

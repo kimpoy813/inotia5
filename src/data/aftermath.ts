@@ -8,6 +8,7 @@ export const CHAPTER_MAIN_IDS = {
   2:['q11','q12','q13','q14','q15','q16'],
   3:['q17','q18','q19','q20','q21','q27'],
   4:['q22','q23','q24','q25','q26','q28'],
+  5:['q29','q30','q31','q32','q33','q34'],
 } as const
 export type PlayableChapterId=keyof typeof CHAPTER_MAIN_IDS
 export const chapterComplete=(s:Save,chapter:PlayableChapterId)=>CHAPTER_MAIN_IDS[chapter].every(id=>s.quests[id]?.state==='done')

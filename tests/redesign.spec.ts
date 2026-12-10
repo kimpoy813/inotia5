@@ -46,8 +46,12 @@ test('missing active art uses procedural fallbacks without a broken world or req
     await page.goto('/');await page.getByRole('button',{name:'New Game',exact:true}).click()
     await expect(page.locator('.sprite-stage canvas')).toHaveAttribute('data-art-state','fallback')
     await enter(page);await page.waitForTimeout(600)
-    await page.keyboard.down('w');await page.waitForTimeout(600);await page.keyboard.up('w')
-    await expect(page.locator('.quest-widget')).toContainText('Dispel the Fractured Spark')
+    // The first objective counts real steps, so the walk is held until the world
+    // actually reports progress rather than for a fixed wall-clock slice.
+    const widget=page.locator('.quest-widget')
+    await page.keyboard.down('w')
+    await expect.poll(()=>widget.innerText(),{timeout:20000}).toContain('Dispel the Fractured Spark')
+    await page.keyboard.up('w')
     expect(errors).toEqual([])
     expect(Math.max(...counts.values())).toBeLessThanOrEqual(2) // one UI cache and one scene loader
     await page.keyboard.press('k');await expect(page.locator('.skill-glyph canvas')).toHaveCount(6)
@@ -57,8 +61,14 @@ test('missing active art uses procedural fallbacks without a broken world or req
 test('Chronicle separates playable content from plans and the Threads journal is spoiler gated',async({page})=>{
   await page.goto('/');await page.getByRole('button',{name:'Open Chronicle'}).click()
   await expect(page.locator('.chronicle-edition')).toContainText(process.env.VITE_STORY_EDITION==='original'?'original dark-fantasy chronicle':'not official canon')
-  await expect(page.getByRole('region',{name:'Planned chapters'})).toContainText('not playable')
-  await expect(page.locator('.chapter-roadmap li')).toHaveCount(3)
+  const roadmap=page.getByRole('region',{name:'Planned chapters'})
+  await expect(roadmap).toContainText('not playable')
+  // Chapter V shipped, so only VI–VII remain on the roadmap. V is described as
+  // playable, never advertised as a plan and never as part of an ending.
+  await expect(roadmap).toContainText('Chapter V is playable')
+  await expect(roadmap).not.toContainText('Chapter V is planned')
+  await expect(page.locator('.chapter-roadmap li')).toHaveCount(2)
+  await expect(page.locator('.chapter-roadmap li').first()).toContainText('VI')
   await expect(page.getByRole('button',{name:/Start.*Chapter III/})).toHaveCount(0)
   await page.getByRole('button',{name:'Close',exact:true}).click()
   await page.getByRole('button',{name:'New Game',exact:true}).click();await enter(page)

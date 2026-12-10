@@ -9,7 +9,7 @@ function Texture({map,gate}:{map:MapDef;gate:boolean}){
   useEffect(()=>{const c=ref.current?.getContext('2d');if(!c)return
     for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
       c.fillStyle=colors[map.tiles[y*map.w+x]];c.fillRect(x,y,1,1)
-      if(map.blocked[y*map.w+x]||(map.id==='archive'||map.id==='witness'||map.id==='annex')&&!gate&&map.tiles[y*map.w+x]==='grate'){c.fillStyle='#1119227c';c.fillRect(x,y,1,1)}
+      if(map.blocked[y*map.w+x]||(map.id==='archive'||map.id==='witness'||map.id==='annex'||map.id==='siege-citadel'||map.id==='crown-prison')&&!gate&&map.tiles[y*map.w+x]==='grate'){c.fillStyle='#1119227c';c.fillRect(x,y,1,1)}
     }
   },[map,gate])
   return <canvas ref={ref} width={map.w} height={map.h} aria-hidden="true"/>

@@ -1,6 +1,6 @@
 # Starting Chapter V without corrupting III–IV
 
-**Design contract for the next implementation increment · 2026-12-09.** Chapter V is not playable in the current build. `q29` is deliberately undefined, unstarted and unshown. This note records the entry rules the data and tests must satisfy, so the chapter cannot be faked with a numeric shortcut.
+**Design contract written before the V increment · satisfied in 1.6.0 · 2026-12-09.** This note records the entry rules Chapter V had to satisfy, so the chapter could not be faked with a numeric shortcut. **Status: the rules below are implemented** in `src/data/chapterFive.ts`, `src/data/maps.ts`, `src/game/model.ts` and `src/game/save.ts`, and every obligation in the checklist is asserted by `tests/chapter-five.test.ts`. The document is retained as the contract V was measured against, not as a description of the current build.
 
 ## Why a numeric rule is invalid
 
@@ -51,6 +51,17 @@ Repairing a pump after the handover may change the present situation but must **
 5. The new maps' features are open, reachable and correctly gated; the entrance and return exits are reciprocal.
 6. Both story editions build and run the full browser suite, and the production-art gate remains honestly blocked until real art is approved.
 
+## How the contract was met
+
+| Contract point | Implementation |
+| --- | --- |
+| Reciprocal exit, not a renamed region | the annex's `to-refugee-road` service road (gated on `q28`) and the road's `to-annex` return; no `synod-lab` region exists |
+| Physical `q30` and `q32` gates with walkable arrivals | `to-siege` (road, `needs: q30`) and `to-prison` (citadel, `needs: q32`), each arriving on open tiles; the vault door never depends on `q33`, which can only be finished inside |
+| No premature V–VII ending advertised | Chronicle lists only VI–VII as planned; V's conclusion records a verdict and says the endings remain unimplemented |
+| Reachability | every V map passes the existing reachability/goal validation; the marshal arena, altar, vault and shrine are all reachable without an open boss gate |
+| Older journeys | `chapterFiveReady` requires I–IV, the recall record and testament custody; a finished-IV save without `q27`/`q28` keeps both outstanding and starts nothing |
+| Stored consequences | `c5-verdict ∈ {public, protected}` is parsed, whitelisted on restore, never replayed and never recomputed from quest order |
+
 ## Deliberately out of scope here
 
-No V map, quest, enemy, item, audio or ending is added by this document. No test may treat this contract as evidence that V exists.
+No V map, quest, enemy, item, audio or ending was added *by this document*. It is a contract, and the chapter it specifies is now implemented and tested separately in `tests/chapter-five.test.ts`.

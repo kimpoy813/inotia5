@@ -22,7 +22,7 @@ const fliers=new Set(['wisp','bat','bellwing','omen','votive'])
 const color=(s:string)=>parseInt(s.slice(1),16)
 const markGold=0xf4cf83
 const uv=(i:number)=>i%1
-const particleColors={village:0xe9cd89,road:0xdbc28f,forest:0xa0cdb6,spire:0xc0a8d8,pass:0xc5dfed,capital:0x91bac8,archive:0x91c1b9,bellvault:0xc0a8cd,covenant:0xc5d5df,training:0xc6b9a1,witness:0xb0cbdf,pilgrim:0xe1c99d,sanctuary:0xc2dfce,annex:0xb1ccd3}
+const particleColors={village:0xe9cd89,road:0xdbc28f,forest:0xa0cdb6,spire:0xc0a8d8,pass:0xc5dfed,capital:0x91bac8,archive:0x91c1b9,bellvault:0xc0a8cd,covenant:0xc5d5df,training:0xc6b9a1,witness:0xb0cbdf,pilgrim:0xe1c99d,sanctuary:0xc2dfce,annex:0xb1ccd3,'refugee-road':0xc9b98f,'siege-citadel':0xd0a984,'crown-prison':0x9fb2c4}
 type DrawEvent= Visual & { born:number; duration:number; sprite?:Phaser.GameObjects.Sprite }
 export class WorldScene extends Phaser.Scene {
   private epochSeen=-1

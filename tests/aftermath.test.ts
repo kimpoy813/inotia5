@@ -28,10 +28,12 @@ describe('additive six-mission chapter reconciliation',()=>{
     expect(QUESTS.q23.title).toBe('Letters to Nobody');expect(QUESTS.q26.title).toBe('The Hand That Closes the Book')
     expect(CHAPTER_MAIN_IDS[3]).toEqual(['q17','q18','q19','q20','q21','q27'])
     expect(CHAPTER_MAIN_IDS[4]).toEqual(['q22','q23','q24','q25','q26','q28'])
+    expect(CHAPTER_MAIN_IDS[5]).toEqual(['q29','q30','q31','q32','q33','q34'])
     for(const [chapter,ids] of Object.entries(CHAPTER_MAIN_IDS))for(const id of ids)expect(QUESTS[id].chapter??1).toBe(Number(chapter))
     expect(new Set(QUEST_LIST.map(q=>q.id)).size).toBe(QUEST_LIST.length)
-    expect(QUEST_LIST.filter(q=>q.category==='Main')).toHaveLength(28)
-    expect(QUESTS.q29).toBeUndefined();expect(Object.keys(MAPS)).toHaveLength(14)
+    expect(QUEST_LIST.filter(q=>q.category==='Main')).toHaveLength(34)
+    expect(QUESTS.q29?.chapter).toBe(5);expect(Object.keys(MAPS)).toHaveLength(17)
+    expect(QUESTS.q10).toBeDefined();expect(QUESTS.q22.chapter).toBe(4)
   })
   test('old III and IV saves gain only unfinished availability, preserve side tracking and round-trip idempotently',()=>{
     const old=testamentEntry();delete old.quests.q22;old.tracked='side-hearth';old.quests['side-hearth']={state:'active',progress:[0]}

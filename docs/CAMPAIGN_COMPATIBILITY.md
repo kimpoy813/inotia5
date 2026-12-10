@@ -1,6 +1,6 @@
 # Campaign identities and the six-mission reconciliation
 
-**Implemented in 1.5.1 · 2026-12-09.** This is an adaptation of the proposed campaign kit, not a silent replacement of the working game or a claim that V–VII are implemented.
+**Implemented in 1.5.1, extended in 1.6.0 · 2026-12-09.** This is an adaptation of the proposed campaign kit, not a silent replacement of the working game or a claim that Chapters VI–VII are implemented.
 
 ## The conflict
 
@@ -23,7 +23,7 @@ The 26 original main quests and eight original side quests retain their objectiv
 
 The original `q21`→`q22` restoration and pilgrim-road gate remain intact. A new playthrough recommends the recall after `q21`, but an old in-progress IV save is not forced backward or stripped of sanctuary access. Newly loaded completed-IV saves acquire the unfinished missions. An existing active side/main tracker is preserved.
 
-`q29` remains reserved for the actual Chapter V entry. It is **not** defined, started or displayed as playable in 1.5.1. When V is implemented, its entry restoration and reciprocal road must explicitly consume these milestones; no blanket numeric comparison such as `questNumber >= 27` is valid chapter logic.
+`q29` is the actual Chapter V entry, implemented in 1.6.0. Its restoration and reciprocal road consume the recorded milestones above: the chapter becomes available only with chapters I–IV complete, `recallRecorded` (`q27` plus a stored `covenant-recall`) and `testament-custody ∈ {commons, escrow}`, and the annex service road is gated on the finished handover `q28`. No blanket numeric comparison such as `questNumber >= 27` is valid chapter logic; the older 1.5.0 saves that finished IV without `q27`/`q28` still receive the unfinished missions, not invented decisions.
 
 ## q27 — The Order That Outlived Its Author
 
@@ -47,7 +47,7 @@ The mandatory Countermand Docket is an unsellable, undroppable quest item, with 
 
 The result is `testament-handover = stay | convoy`. `handover-ward-ready` records the contemporaneous care state without rewriting the earlier `testament-safe` snapshot. Repairing the pump later can make a safe handover possible, but **does not erase earlier interrupted care/relocation**. Protocol custody remains the actual earlier `commons | escrow` decision; an absent imported value is described as unknown, not defaulted.
 
-The Unclosed Shift Book has its own authored icon and the same persistent/full-bag protections as the docket. V–VII and completed-save final free roam are still unimplemented; these records are not campaign-ending relics or final verdicts.
+The Unclosed Shift Book has its own authored icon and the same persistent/full-bag protections as the docket. VI–VII and completed-save final free roam are still unimplemented; these records are not campaign-ending relics or final verdicts.
 
 ## Map adaptation and access
 
@@ -62,7 +62,7 @@ The Unclosed Shift Book has its own authored icon and the same persistent/full-b
 
 This is a **design mapping**, not a save-parser rename table. The stronger working maps are retained. Four inspect points were added: `dispatch-carbon`, `countermand-press`, `ward-rota`, `ward-exits`. No old tiles, solids, props, enemy spawns, feature coordinates or exits were changed for this increment. The repeated kit grayboxes were not substituted for finished maps.
 
-The proposed V return link to `synod-lab` must become an intentional reciprocal connection to the actual runtime network. Likewise, future `q29/q35/q41` starts and `q30/q36/q42` second-map / `q32/q38/q44` boss-map gates need explicit runtime entries. These are outstanding integration contracts, not currently open routes. The concrete entry rules and test obligations for the first Chapter V increment are specified separately in [CHAPTER_V_INTEGRATION.md](CHAPTER_V_INTEGRATION.md); that document is a design contract, not a claim that V is playable.
+The proposed `synod-lab` return link was **not** built as written; V instead connects reciprocally to the shipped `annex` through `to-refugee-road`. `q29`, its second map (`q30`) and its boss map (`q32`) now have explicit runtime entries and tests. Future `q35/q41` starts and `q36/q42` second-map / `q38/q44` boss-map gates still need the same treatment. The entry rules that V now satisfies are recorded in [CHAPTER_V_INTEGRATION.md](CHAPTER_V_INTEGRATION.md).
 
 ## Verification and non-regression boundaries
 

@@ -30,7 +30,7 @@ async function load(page: Page, save: Save) {
 const positions: Record<RegionId, { x:number; y:number }> = {
   village: VILLAGE_START, road: coord(12,22), forest: coord(15,24), spire: coord(43,24),
   pass: coord(29,10), capital: coord(29,25), archive: coord(29,18), bellvault: coord(26,24),
-  covenant:coord(26,25),training:coord(49,14),witness:coord(26,23),pilgrim:coord(26,21),sanctuary:coord(29,21),annex:coord(29,32),
+  covenant:coord(26,25),training:coord(49,14),witness:coord(26,23),pilgrim:coord(26,21),sanctuary:coord(29,21),annex:coord(29,32),'refugee-road':coord(26,24),'siege-citadel':coord(27,31),'crown-prison':coord(27,30),
 }
 for (const region of Object.keys(positions) as RegionId[]) {
   test(`visual review: ${region} world, panels and intact canvas`, async ({page}) => {

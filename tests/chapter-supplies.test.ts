@@ -66,11 +66,11 @@ afterAll(()=>{
 
 describe('optional III–IV testimony and regional supplies',()=>{
   test('all additions are explicit, with no new main identity or replacement geometry',()=>{
-    expect(QUEST_LIST.filter(q=>q.category==='Main')).toHaveLength(28)
-    expect(QUEST_LIST.filter(q=>q.category==='Side')).toHaveLength(10)
-    expect(Object.keys(ITEMS)).toHaveLength(58);expect(RECIPES).toHaveLength(10)
-    expect(Object.keys(ENEMIES)).toHaveLength(26);expect(Object.keys(MAPS)).toHaveLength(14)
-    expect(QUESTS.q29).toBeUndefined()
+    expect(QUEST_LIST.filter(q=>q.category==='Main')).toHaveLength(34)
+    expect(QUEST_LIST.filter(q=>q.category==='Side')).toHaveLength(12)
+    expect(Object.keys(ITEMS)).toHaveLength(68);expect(RECIPES).toHaveLength(12)
+    expect(Object.keys(ENEMIES)).toHaveLength(31);expect(Object.keys(MAPS)).toHaveLength(17)
+    expect(QUESTS.q29?.chapter).toBe(5);expect(SUPPORT_QUESTS.every(q=>q.chapter===3||q.chapter===4)).toBe(true)
     for(const ids of [SUPPLY_ITEMS,SUPPORT_RECIPES,SUPPORT_ENEMIES,SUPPORT_FEATURES,SUPPORT_SPAWNS])expect(new Set(ids).size).toBe(ids.length)
     const features=Object.values(MAPS).flatMap(m=>m.features),spawns=Object.values(MAPS).flatMap(m=>m.spawns)
     expect(features.filter(f=>(SUPPORT_FEATURES as readonly string[]).includes(f.id))).toHaveLength(16)

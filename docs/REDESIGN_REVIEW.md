@@ -1,14 +1,16 @@
 # Eclipse of the Veil — implementation review
 
-**Development checkpoint 1.5.1 · 2026-12-09**
+**Development checkpoint 1.6.0 · 2026-12-09**
 
 Branch: `arena/c515d3e1-inotia5` · base: `c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77`
 
 ## Delivery boundary
 
-**Chapters I–IV are playable; the seven-chapter request is not complete.** Current content is **28 main quests, 10 side quests, 14 maps, 26 enemy types, 58 items, four regional recipes, six classes and 36 skills**. Four chapter bosses have three phases. Tarek, Lyra and Veyra remain recruitable, with two active companions.
+**Chapters I–V are playable; the seven-chapter request is not complete.** Current content is **34 main quests, 12 side quests, 17 maps, 31 enemy types, 68 items, twelve recipes, six classes and 36 skills**. Five chapter bosses have three phases. Tarek, Lyra and Veyra remain recruitable, with two active companions.
 
-This increment resolves the **main-quest identity conflict** between the existing III–IV saves and the later six-mission chapter specification. It does not finish the remaining recipe scope, Chapters V–VII, the three campaign endings, final credits/completed-save free roam, production art or the full recorded-audio library. Test and asset counts are not evidence that those features exist.
+Chapter V **The War of the Two Oaths** is implemented end to end in this increment: three reciprocal regions (`refugee-road`, `siege-citadel`, `crown-prison`), six main missions `q29`–`q34`, two side quests, five native enemies with a three-phase Crown Marshal, ten items, two regional recipes, three terrain sheets and a stored `public | protected` verdict. The chapter's entrance is the annex's southern service road, gated on the completed shift book (`q28`); the vault door answers the yard seal (`q32`), never `q33`, because the marshal who can only be beaten inside the vault must not also be its lock.
+
+This increment does not finish Chapters VI–VII, the three campaign endings, final credits/completed-save free roam, production art or the full recorded-audio library. Test and asset counts are not evidence that those features exist.
 
 The default story is explicitly **unofficial fan continuity**, not canon or endorsement. An independent-world edition shares mechanics/save IDs and uses original names. No extracted franchise graphics, interface textures, dialogue or audio were added. See [provenance](../public/licenses/art-provenance.md) and [CC0 source credits](../public/licenses/open-pixel-art.md).
 
@@ -66,7 +68,7 @@ Ten authored items, four regional workshop patterns, four native enemy atlases (
 
 ![Pay counter choices at 844×390](review/checkpoint-1.5.1/supplies-choices-844.webp)
 
-**Known unfinished scope:** six of the ten additional recipes have no definitions yet, the new enemies are ordinary regional encounters rather than additional bosses, and Chapters V–VII, the three endings and the final production-art/audio library remain outstanding.
+**Known unfinished scope:** six of the sixteen requested recipes have no definitions yet, the III–IV supply enemies are ordinary regional encounters rather than additional bosses, and Chapters VI–VII, the three endings and the final production-art/audio library remain outstanding. Chapter V's five enemies include one three-phase boss; no V asset is human-approved.
 
 ## Executed verification
 
@@ -75,21 +77,21 @@ Both full browser suites below ran after the route fix. **The default build was 
 | Check | Actual result |
 | --- | --- |
 | Clean install | `npm ci --no-audit --no-fund`: passed, 58 packages (1.5.1 checkpoint) |
-| Unit/contract suite | **227/227 passed**, eleven files, four unchanged baseline snapshots and three additional frozen-contract tests |
+| Unit/contract suite | **241/241 passed**, twelve files, four unchanged baseline snapshots, frozen-contract tests and a scripted Chapter V playthrough (annex road → both side quests → marshal → stored verdict → reload), plus a deadlock guard on the vault door |
 | Production-gate unit tests | **15/15 passed**, using isolated synthetic fixtures, not genuine approval records |
-| Image validation | **944 PNGs** structurally valid: 619 runtime-library + 325 candidate-expansion |
+| Image validation | **962 PNGs** structurally valid: 637 runtime-library + 325 candidate-expansion |
 | Proposed content validation | 15 graybox maps, 40 quests, 25 enemies and 50 items passed static validation; **not runtime integration** |
-| Default build | Strict TypeScript + Vite passed; **1,037 precache entries**, `veilbound-572cf33eacedfc` |
-| Default full browser suite | **70/70 passed**, zero failures/skips/flaky retries, about 9.0 minutes |
-| Original-world build | Passed; **1,037 precache entries**, `veilbound-7cab8f550ab955` |
-| Original-world full browser suite | **70/70 passed**, zero failures/skips/flaky retries, about 9.1 minutes |
+| Default build | Strict TypeScript + Vite passed; **1,055 precache entries**, `veilbound-b5f715438382ab` |
+| Default full browser suite | **73/73 passed**, zero failures/skips/flaky retries, about 11.1 minutes |
+| Original-world build | Passed; **1,055 precache entries**, `veilbound-c2e3b54e5a7349` |
+| Original-world full browser suite | **73/73 passed**, zero failures/skips/flaky retries, about 10.8 minutes |
 | Ordinary production audit | Passed; mapped inventory/evidence structurally consistent |
 | Fresh production release gate | **Blocked, exit 1**: 1,262 requirements remain incomplete |
 | Preview HTTP smoke | Current HTML/SPA route, manifest, worker, lazy scene chunk and both new PNGs return 200 with expected content types; preview host accepted |
 | Disconnected preview smoke | Offline ready → offline New Game → save → refresh → Continue passed, no page errors |
 | Evidence integrity | All **236** gameplay/inspection records match their saved SHA-256 hashes |
 
-The 70 browser scenarios comprise four optional-content cases, four aftermath cases, ten original gameplay regressions, nine Chapter IV cases, seven Chapter III cases, thirteen dedicated mobile cases, five redesign cases and eighteen world/layout cases. Exact per-edition stats are in [verification-1.5.1.json](review/verification-1.5.1.json).
+The 73 browser scenarios comprise four optional-content cases, four aftermath cases, ten original gameplay regressions, nine Chapter IV cases, seven Chapter III cases, fifteen dedicated mobile cases, five redesign cases and twenty-one world/layout cases, including new captures for all three Chapter V regions. Exact per-edition stats are in [verification-1.5.1.json](review/verification-1.5.1.json); the 1.6.0 numbers above were executed on this branch and are not yet re-exported into that file.
 
 The first full original-world run was **65/66**, not a pass. Its existing desktop travel test stopped at tile `53.6879,20.7571`, just outside the 30px interaction range of the road exit. The test now approaches the exit centre after crossing the bridge. No game radius, collision or assertion was weakened. The scenario passed three consecutive focused reruns, then passed in both complete suites. The earlier recall test route also had to use the actual courtyard arch instead of walking into its south wall.
 
@@ -111,13 +113,13 @@ The [historical 1.5.0 review](REDESIGN_REVIEW_1.5.0.md) preserves the detailed m
 
 | Library | Status |
 | --- | --- |
-| Runtime-library manifest | **619 PNGs:** 304 human appearances, 24 enemy/phase atlases, 14 terrain sheets, 90 props, 74 features, 58 item icons, 36 skill icons, 14 cosmetic effect strips and one old optional UI atlas |
+| Runtime-library manifest | **637 PNGs:** 304 human appearances, 29 enemy/phase atlases, 17 terrain sheets, 90 props, 74 features, 68 item icons, 36 skill icons, 14 cosmetic effect strips and one old optional UI atlas |
 | Expansion pack | **325 unapproved candidates**, imported without overwriting stronger runtime art or enabling blanket regeneration |
 | Legacy references | Two static 60×54 south-idle images; **not** completed Kiyan/Eara action rigs or portraits |
-| Touch textures | Eighteen authored programmatic textures, integrated/runtime-verified, human approval pending |
+| Touch textures | Twenty-one authored programmatic textures, integrated/runtime-verified, human approval pending |
 | Governing work order | **1,262 requirements; 827 present; 18 runtime-verified; 0 human-approved; 0 complete** |
 
-Only the two new 24px item icons were authored in this increment; the earlier 601 runtime PNGs were not regenerated. Native/3× agent inspection is not human approval. The production audit still identifies **56 motion-blocked candidates**. Existing files, test counts and generated cells cannot stand in for reviewed art, purposeful motion or approved runtime use. See [pipeline/schema/gates](PRODUCTION_PIPELINE.md).
+Twenty-one new PNGs were authored or re-refined in this increment: five Chapter V enemy atlases, ten 24px item icons, three terrain sheets and three re-refined existing sheets; the earlier 919 runtime and candidate PNGs were not blanket-regenerated. Native/3× agent inspection is not human approval. The production audit still identifies **56 motion-blocked candidates**. Existing files, test counts and generated cells cannot stand in for reviewed art, purposeful motion or approved runtime use. See [pipeline/schema/gates](PRODUCTION_PIPELINE.md).
 
 The cumulative [evidence index](review/evidence.json) contains **228 actual gameplay captures** and **two separate native-art inspection sheets**. Of these, **26 default and two original-world gameplay captures are new for 1.5.1**; the earlier 200 gameplay captures retain their own edition/build records. All screenshots come from the production application, converted to WebP without generated mockups or compositing. Dimensions, edition/build, sources and SHA-256 are recorded.
 
@@ -131,7 +133,7 @@ The local preview serves the default production build on port 5173. Static Verce
 
 ## Remaining release work
 
-1. **Campaign:** complete the additional III–IV side/enemy/item/recipe scope; implement V, VI and VII sequentially with distinct regions, real quests, boss mechanics, companion resolutions and the autonomous sibling encounter. The main-quest/save reconciliation is implemented, not a reason to skip those remaining features.
+1. **Campaign:** complete the additional III–IV side/enemy/item/recipe scope; implement VI and VII sequentially with distinct regions, real quests, boss mechanics, companion resolutions and the autonomous sibling encounter. V is implemented and must be extended honestly rather than re-advertised as complete: its verdict is stored, but it is not a campaign ending.
 2. **Endings:** earn Dawn of Names / The Last Watch / The Silent Crown through earlier evidence, conduct and consent; persist verdicts; implement credits and completed-save free roam. None is currently playable.
 3. **Production art:** full legacy-character rigs/portraits, equipment overlays, direction/action clips, distinct enemies/boss phases, terrain transitions, 36 bespoke effects and story-specific plates remain incomplete. All applicable requirements still need human acceptance. Preserve stronger existing art.
 4. **Audio:** the original Web Audio score/effects work, but the full recorded/licensed music, ambience and SFX package and listening acceptance remain outstanding.
