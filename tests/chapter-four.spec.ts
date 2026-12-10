@@ -160,11 +160,12 @@ for(const [custody,label,account,method,backed,reward] of [
 test('the sanctuary research uses the selected story edition and never confirms a missing person’s fate',async({page},info)=>{
   const original=process.env.VITE_STORY_EDITION==='original'
   await page.goto('/');await page.getByRole('button',{name:'Open Chronicle',exact:true}).click()
-  // Five chapters are playable now; only VI–VII remain on the roadmap, and V is
-  // never offered as a starting point because it is played, not skipped to.
-  await expect(page.locator('.chapter-detail-card')).toHaveCount(5)
-  await expect(page.locator('.chapter-roadmap li')).toHaveCount(2)
+  // Six chapters are playable now; only VII remains on the roadmap, and V and VI are
+  // never offered as starting points because they are played, not skipped to.
+  await expect(page.locator('.chapter-detail-card')).toHaveCount(6)
+  await expect(page.locator('.chapter-roadmap li')).toHaveCount(1)
   await expect(page.getByRole('button',{name:/Start.*Chapter V/})).toHaveCount(0)
+  await expect(page.getByRole('button',{name:/Start.*Chapter VI/})).toHaveCount(0)
   await expect(page.getByRole('button',{name:/Start.*Chapter IV/})).toHaveCount(0)
   await page.getByRole('button',{name:'Close',exact:true}).click()
   await load(page,stage(22,'sanctuary',10,15));await page.getByRole('button',{name:'Examine First Research Letter',exact:true}).click()

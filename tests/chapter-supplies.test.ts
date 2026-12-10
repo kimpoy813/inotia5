@@ -66,10 +66,11 @@ afterAll(()=>{
 
 describe('optional III–IV testimony and regional supplies',()=>{
   test('all additions are explicit, with no new main identity or replacement geometry',()=>{
-    expect(QUEST_LIST.filter(q=>q.category==='Main')).toHaveLength(34)
+    // V added six main and two side missions; VI adds six more main missions.
+    expect(QUEST_LIST.filter(q=>q.category==='Main')).toHaveLength(40)
     expect(QUEST_LIST.filter(q=>q.category==='Side')).toHaveLength(12)
-    expect(Object.keys(ITEMS)).toHaveLength(68);expect(RECIPES).toHaveLength(12)
-    expect(Object.keys(ENEMIES)).toHaveLength(31);expect(Object.keys(MAPS)).toHaveLength(17)
+    expect(Object.keys(ITEMS)).toHaveLength(75);expect(RECIPES).toHaveLength(14)
+    expect(Object.keys(ENEMIES)).toHaveLength(35);expect(Object.keys(MAPS)).toHaveLength(20)
     expect(QUESTS.q29?.chapter).toBe(5);expect(SUPPORT_QUESTS.every(q=>q.chapter===3||q.chapter===4)).toBe(true)
     for(const ids of [SUPPLY_ITEMS,SUPPORT_RECIPES,SUPPORT_ENEMIES,SUPPORT_FEATURES,SUPPORT_SPAWNS])expect(new Set(ids).size).toBe(ids.length)
     const features=Object.values(MAPS).flatMap(m=>m.features),spawns=Object.values(MAPS).flatMap(m=>m.spawns)

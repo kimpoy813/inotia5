@@ -8,11 +8,12 @@ import { ITEMS, SHOP, RECIPES } from '../src/data/items'
 
 const legacyRegions=['village','road','forest','spire','pass','capital','archive','bellvault'] as const
 const CHAPTER_FIVE_ITEMS=['c5-siege-bronze','c5-record-of-two-oaths','c5-blade','c5-coat','c5-guard','c5-cowl','c5-boots','c5-gloves','c5-ring','c5-charm'] as const
-const expansionItems=new Set([...SUPPLY_ITEMS,...CHAPTER_FIVE_ITEMS,'covenant-key','oathsteel','hearthpin','free-witness','sealed-writ','channel-docket','release-edge','handlamp','open-hand','wardglass','recall-docket','handover-book'])
+const CHAPTER_SIX_ITEMS=['c6-memory-glass','c6-memory-lens','c6-helm','c6-mantle','c6-oathglass','c6-veil-boots','c6-veil-gloves'] as const
+const expansionItems=new Set([...SUPPLY_ITEMS,...CHAPTER_FIVE_ITEMS,...CHAPTER_SIX_ITEMS,'covenant-key','oathsteel','hearthpin','free-witness','sealed-writ','channel-docket','release-edge','handlamp','open-hand','wardglass','recall-docket','handover-book'])
 
 describe('pre-redesign mechanics contract (do not update to accommodate art)',()=>{
   test('all quest identities, objectives, rewards and gates are unchanged',()=>{
-    expect(QUEST_LIST.filter(q=>q.chapter!==3&&q.chapter!==4&&q.chapter!==5).map(({title: _title, detail: _detail, begin: _begin, finish: _finish, objectives, ...quest})=>({
+    expect(QUEST_LIST.filter(q=>q.chapter!==3&&q.chapter!==4&&q.chapter!==5&&q.chapter!==6).map(({title: _title, detail: _detail, begin: _begin, finish: _finish, objectives, ...quest})=>({
       ...quest, objectives:objectives.map(({label: _label,...objective})=>objective),
     }))).toMatchSnapshot()
   })
@@ -27,6 +28,6 @@ describe('pre-redesign mechanics contract (do not update to accommodate art)',()
     expect(hash).toMatchSnapshot()
   })
   test('item statistics and economy are unchanged',()=>{
-    expect({items:Object.values(ITEMS).filter(i=>!expansionItems.has(i.id)).map(({detail:_detail,...item})=>item),SHOP,RECIPES:RECIPES.filter(r=>!(SUPPORT_RECIPES as readonly string[]).includes(r.id)&&!/^c5-/.test(r.id))}).toMatchSnapshot()
+    expect({items:Object.values(ITEMS).filter(i=>!expansionItems.has(i.id)).map(({detail:_detail,...item})=>item),SHOP,RECIPES:RECIPES.filter(r=>!(SUPPORT_RECIPES as readonly string[]).includes(r.id)&&!/^c5-/.test(r.id)&&!/^c6-/.test(r.id))}).toMatchSnapshot()
   })
 })

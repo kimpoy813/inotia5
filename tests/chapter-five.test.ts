@@ -78,8 +78,9 @@ describe('Chapter V: the war of the two oaths',()=>{
     expect(CHAPTER_MAIN_IDS[5]).toEqual(['q29','q30','q31','q32','q33','q34'])
     expect(CHAPTER_FIVE.filter(q=>q.category==='Main').map(q=>q.id)).toEqual(CHAPTER_MAIN_IDS[5].slice() as string[])
     for(const q of CHAPTER_FIVE){expect(QUESTS[q.id]).toBe(q);expect(q.chapter).toBe(5);for(const ob of q.objectives)expect(MAPS[ob.map],`${q.id}/${ob.label}`).toBeDefined()}
-    expect(CHAPTERS.map(c=>c.id)).toEqual([1,2,3,4,5]);expect(CHAPTERS[4].last).toBe('q34')
-    expect(CHAPTER_PLAN.map(c=>c.id)).toEqual([6,7])
+    expect(CHAPTERS.map(c=>c.id)).toEqual([1,2,3,4,5,6]);expect(CHAPTERS[4].last).toBe('q34')
+    expect(CHAPTERS[5].last).toBe('q40')
+    expect(CHAPTER_PLAN.map(c=>c.id)).toEqual([7])
     for(const id of C5_MAPS as readonly string[])expect(regionChapter(id as never)).toBe(CHAPTERS[4])
     expect(CHAPTERS[4].art).toBe('/art/expansion/cinematics/chapter-5-opening.png')
   })

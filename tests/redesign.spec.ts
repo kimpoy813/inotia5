@@ -63,12 +63,13 @@ test('Chronicle separates playable content from plans and the Threads journal is
   await expect(page.locator('.chronicle-edition')).toContainText(process.env.VITE_STORY_EDITION==='original'?'original dark-fantasy chronicle':'not official canon')
   const roadmap=page.getByRole('region',{name:'Planned chapters'})
   await expect(roadmap).toContainText('not playable')
-  // Chapter V shipped, so only VI–VII remain on the roadmap. V is described as
-  // playable, never advertised as a plan and never as part of an ending.
+  // Chapters V and VI have shipped, so only VII remains on the roadmap. Both are
+  // described as playable, never advertised as plans and never as endings.
   await expect(roadmap).toContainText('Chapter V is playable')
-  await expect(roadmap).not.toContainText('Chapter V is planned')
-  await expect(page.locator('.chapter-roadmap li')).toHaveCount(2)
-  await expect(page.locator('.chapter-roadmap li').first()).toContainText('VI')
+  await expect(roadmap).toContainText('Chapter VI is playable')
+  await expect(roadmap).not.toContainText('Chapter VI is planned')
+  await expect(page.locator('.chapter-roadmap li')).toHaveCount(1)
+  await expect(page.locator('.chapter-roadmap li').first()).toContainText('VII')
   await expect(page.getByRole('button',{name:/Start.*Chapter III/})).toHaveCount(0)
   await page.getByRole('button',{name:'Close',exact:true}).click()
   await page.getByRole('button',{name:'New Game',exact:true}).click();await enter(page)

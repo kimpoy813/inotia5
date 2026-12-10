@@ -419,18 +419,104 @@ const prison=(()=>{
   feature('c5-prison-bronze','Vault Bronze','chest',12,24,{item:'c5-siege-bronze',qty:2})
   feature('prison-shrine','The Condemned’s Lamp','shrine',38,32)
   exit('to-citadel','The Siege of Greyhaven',27,31,'siege-citadel',49,22)
+  // Chapter VI's road leaves the vault once the verdict is a written record.
+  exit('to-memory','The Memory Road',42,15,'memory-road',5,20,'q34')
   spawn('c5-war-golem',[[13,15],[34,15]])
   spawn('c5-crown-lancer',[[23,13]])
   // The marshal holds the vault itself: he is the yard's last door, not a road guard.
   spawn('c5-crown-marshal',[[27,8]])
   return finish()
 })()
+
+// Chapter VI. The Veil's copies are drawn on the same 16px grid as every other map;
+// the geometry is authored here rather than imported from the unbuilt campaign kit.
+const memoryRoad=(()=>{
+  const {rect,ellipse,road,prop,feature,exit,spawn,flora,finish}=build('memory-road','The Memory Road','A road the Veil keeps for people who cannot object',52,38,5623,'moss')
+  ellipse(8,8,7,5,'water');ellipse(43,9,8,6,'grass');ellipse(7,30,6,5,'grass')
+  road([[3,20],[11,20],[19,19],[28,20],[37,19],[46,20],[50,20]],2.3)
+  road([[19,19],[21,26],[24,31]],1.4);road([[37,19],[40,25],[44,29]],1.4)
+  rect(22,12,12,6,'slate');rect(24,13,8,3,'marble')
+  ;[[13,11,0],[30,8,1],[41,12,2]].forEach(([x,y,v])=>prop('column',x,y,v,true))
+  prop('oathhall',31,8,1,true);prop('brazier',22,19,0);prop('brazier',33,19,1)
+  prop('crystal',16,24,1,true);prop('crystal',36,24,2,true);prop('shelf',44,14,1,true)
+  for(const [x,y] of [[6,21],[14,20],[22,21],[30,21],[38,20],[46,21],[12,15]])prop('lamp',x,y,0)
+  feature('c6-halden','Halden · The Archivist','npc',26,17)
+  feature('memory-shrine','The Still Morning','shrine',24,23)
+  feature('c6-loom','The Memory Loom','inspect',29,22,{icon:'scroll',needs:'q35'})
+  feature('c6-cache-a','Glass in the Moss','chest',10,28,{item:'c6-memory-glass',qty:2})
+  feature('c6-supply-a','A Dropped Satchel','chest',42,26,{item:'c6-memory-glass',qty:2})
+  feature('c6-herb','Cold-Herb Stand','chest',40,30,{item:'herb',qty:3})
+  exit('to-prison','The Crown Detention Vault',2,20,'crown-prison',43,19)
+  exit('to-history','The False History',49,20,'false-history',27,33,'q35')
+  spawn('c6-memory-wraith',[[9,13],[24,9],[38,14],[45,27],[14,25]])
+  spawn('c6-memory-echo',[[33,28],[20,32]])
+  flora(120,(x,y)=>y<12||y>29||x<6||x>47,.7)
+  return finish()
+})()
+const falseHistory=(()=>{
+  const {rect,ellipse,road,prop,feature,exit,spawn,flora,finish}=build('false-history','The False History','A Greyhaven where the gate never opened and nobody had to choose',54,40,5779,'cobbles')
+  rect(0,0,54,4,'wall');rect(0,0,4,40,'wall');rect(50,0,4,40,'wall');rect(0,36,54,4,'wall')
+  rect(5,5,44,30,'cobbles');rect(20,10,14,20,'marble');rect(24,26,6,9,'slate')
+  road([[6,20],[27,20],[46,20]],2.2)
+  ellipse(11,30,4,3,'water');ellipse(44,30,4,3,'water')
+  for(const [x,y,v] of [[9,8,0],[44,8,1],[9,32,2],[44,32,0],[16,15,1],[37,15,2]])prop('column',x,y,v,true)
+  prop('wrappedbell',25,7,1,true);prop('wrappedbell',28,7,2,true)
+  prop('oathhall',12,11,0,true);prop('oathhall',41,11,1,true)
+  prop('brazier',21,12,0);prop('brazier',33,12,1);prop('brazier',21,24,2);prop('brazier',33,24,0)
+  prop('banner',24,9,0);prop('banner',29,9,1);prop('crate',45,22);prop('crate',46,22,1)
+  for(const [x,y] of [[6,20],[18,7],[27,6],[36,7],[47,20],[18,29],[36,29]])prop('lamp',x,y,1)
+  feature('c6-orla','Orla · Keeper of the Door','npc',18,22)
+  feature('c6-mirae','Mirae · Former Servant','npc',36,24)
+  feature('c6-bren','Bren · The Debt Keeper','npc',27,14)
+  feature('c6-yesra','Yesra · The Sleepless Guest','npc',27,30)
+  feature('history-shrine','A Morning That Never Happened','shrine',10,24)
+  feature('c6-false-roll','The False Household Roll','inspect',32,20,{icon:'echo',needs:'q36'})
+  feature('c6-memory-writ','A Writ for the Unasked','inspect',16,26,{icon:'echo',needs:'q36'})
+  feature('c6-household','The Copy’s Own Household','inspect',34,24,{icon:'echo',needs:'q36'})
+  feature('history-press','The Copying Press','inspect',32,30,{icon:'rune',needs:'q38'})
+  feature('c6-host','The Borrowed Host','inspect',26,27,{icon:'echo',needs:'q39'})
+  feature('c6-lens','The Reading Drawer','chest',31,17,{item:'c6-memory-lens',qty:1})
+  feature('c6-cache-b','A Bottled Morning','chest',14,33,{item:'c6-memory-glass',qty:2})
+  feature('c6-ore','Torn Scaffold','chest',41,33,{item:'ore',qty:2})
+  exit('to-road','The Memory Road',27,35,'memory-road',49,22)
+  // The reliquary opens once the borrowed host is released (q39), i.e. while q40 is live.
+  exit('to-reliquary','The Memory Reliquary',23,4,'memory-reliquary',23,29,'q39')
+  spawn('c6-history-mimic',[[12,16],[42,16],[38,27]])
+  spawn('c6-memory-wraith',[[28,12],[19,27],[45,25]])
+  spawn('c6-memory-echo',[[33,20],[16,12],[40,29]])
+  flora(18,(x,y)=>x<6||x>47||y>33,.2)
+  return finish()
+})()
+const reliquary=(()=>{
+  const {rect,prop,feature,exit,spawn,finish}=build('memory-reliquary','The Memory Reliquary','Every shelf is a person the Veil decided to keep',46,34,5933,'wall')
+  rect(3,3,40,28,'slate');rect(16,3,14,26,'marble');rect(20,22,6,7,'cobbles');rect(21,10,4,10,'grate')
+  for(let i=0;i<4;i++){rect(5,6+i*6,10,4,'grate');rect(31,6+i*6,10,4,'grate')}
+  for(const [x,y,v] of [[7,4,0],[38,4,1],[7,29,2],[38,29,0],[15,7,1],[30,7,2],[15,25,0],[30,25,1]])prop('column',x,y,v,true)
+  prop('shelf',10,10,1,true);prop('shelf',35,10,2,true);prop('shelf',10,20,0,true);prop('shelf',35,20,1,true)
+  prop('brazier',17,12,0);prop('brazier',28,12,1);prop('brazier',17,22,2);prop('brazier',28,22,0)
+  prop('organ',22,5,0,true);prop('banner',20,4,0);prop('banner',25,4,1)
+  for(const [x,y] of [[18,16],[27,16],[10,27],[34,27]])prop('lamp',x,y,2)
+  feature('c6-vesper','Vesper · Reliquary Keeper','npc',14,28)
+  feature('c6-remembrance','The Reading Roll','inspect',22,8,{icon:'altar',needs:'q40'})
+  feature('reliquary-shrine','The Quiet Return','shrine',36,30)
+  feature('c6-cache-c','A Shelf Left Open','chest',9,16,{item:'c6-memory-glass',qty:2})
+  feature('c6-essence','Candle of Kept Hours','chest',33,16,{item:'essence',qty:2})
+  feature('c6-veil-cowl','A Helm With No Face','chest',30,27,{item:'c6-helm',qty:1})
+  exit('to-history','The False History',23,30,'false-history',27,5)
+  spawn('c6-memory-echo',[[11,8],[34,9]])
+  spawn('c6-history-mimic',[[12,22],[33,22]])
+  // The Sovereign stands where the reliquary keeps its oldest presumption.
+  spawn('c6-veil-sovereign',[[23,6]])
+  return finish()
+})()
+
 export const MAPS: Record<RegionId,MapDef> = { village,road,forest,spire,pass,capital,archive,bellvault,covenant,training,witness,pilgrim,sanctuary,annex,
-  'refugee-road':refuge,'siege-citadel':siege,'crown-prison':prison }
+  'refugee-road':refuge,'siege-citadel':siege,'crown-prison':prison,
+  'memory-road':memoryRoad,'false-history':falseHistory,'memory-reliquary':reliquary }
 export function tileBlocked(map:MapDef,x:number,y:number,gate=false) {
   if(x<1||y<1||x>=map.w-1||y>=map.h-1)return true
   if(map.id==='spire'&&!gate&&(x===37||x===38)&&y>=20&&y<=24)return true
   const i=y*map.w+x, t=map.tiles[i]
-  if((map.id==='archive'||map.id==='witness'||map.id==='annex'||map.id==='siege-citadel'||map.id==='crown-prison')&&t==='grate'&&!gate)return true
+  if((map.id==='archive'||map.id==='witness'||map.id==='annex'||map.id==='siege-citadel'||map.id==='crown-prison'||map.id==='memory-reliquary')&&t==='grate'&&!gate)return true
   return map.blocked[i]||t==='wall'||t==='water'||t==='abyss'
 }

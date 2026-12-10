@@ -5384,6 +5384,75 @@
         "grate"
       ],
       "columns": 5
+    },
+    "memory-road": {
+      "url": "/art/redesign/terrain/memory-road.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "false-history": {
+      "url": "/art/redesign/terrain/false-history.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
+    },
+    "memory-reliquary": {
+      "url": "/art/redesign/terrain/memory-reliquary.png",
+      "cell": [
+        16,
+        16
+      ],
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ],
+      "columns": 5
     }
   },
   "props": {
@@ -7010,6 +7079,55 @@
     },
     "c5-charm": {
       "url": "/art/redesign/items/c5-charm.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-memory-glass": {
+      "url": "/art/redesign/items/c6-memory-glass.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-memory-lens": {
+      "url": "/art/redesign/items/c6-memory-lens.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-helm": {
+      "url": "/art/redesign/items/c6-helm.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-mantle": {
+      "url": "/art/redesign/items/c6-mantle.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-oathglass": {
+      "url": "/art/redesign/items/c6-oathglass.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-veil-boots": {
+      "url": "/art/redesign/items/c6-veil-boots.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-veil-gloves": {
+      "url": "/art/redesign/items/c6-veil-gloves.png",
       "size": [
         24,
         24

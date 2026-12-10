@@ -3,6 +3,7 @@ import type { RegionId, Save } from '../game/types'
 import { lore } from './continuity'
 import { TESTAMENT_ART } from './chapterFour'
 import { CHAPTER_FIVE_ART } from './chapterFive'
+import { CHAPTER_SIX_ART } from './chapterSix'
 
 /** Playable chapters. III and IV continue the existing journey; only I and II offer separate starts. */
 export const CHAPTERS = [
@@ -11,12 +12,12 @@ export const CHAPTERS = [
   { id:3, numeral:'III', name:'The Ashen Covenant', place:'The Northern Outpost & the Unwritten Shrine', art:'/art/chapters/covenant.webp', detail:'Read the commission Veyra concealed. Test a witness’s memory against the world, then face the order that still claims your life.', last:'q27' },
   { id:4, numeral:'IV', name:'The Channel’s Testament', place:'Aurel Reach & the Glass Sanctuary', art:TESTAMENT_ART, detail:lore('Follow {channel}’s corrected research. Lyra refuses the empty seat; decide how to free the wards without giving another institution their keys.'), last:'q28' },
   { id:5, numeral:'V', name:'The War of the Two Oaths', place:'The Refugee Road & the Siege of Greyhaven', art:CHAPTER_FIVE_ART, detail:'A starving city is held by Crown bronze and Covenant sappers. Write a verdict that the people it names can still correct.', last:'q34' },
+  { id:6, numeral:'VI', name:'Beyond the Memory', place:'The Memory Road & the False History', art:CHAPTER_SIX_ART, detail:'The Veil keeps copies of people who cannot be asked. Decide what a memory owes the person it was taken from before you meet the intelligence that keeps the archive.', last:'q40' },
 ] as const
 export const CHAPTER_PLAN = [
-  { id:6, numeral:'VI', name:'Beyond the Memory', premise:'Enter the Veil’s false histories. Learn which memories belong to people who can still choose.', status:'planned' },
   { id:7, numeral:'VII', name:'Eclipse of the Veil', premise:'Face the intelligence behind the barrier. Decide what freedom must cost—and who may consent to pay.', status:'planned' },
 ] as const
-export const regionChapter=(id:RegionId)=> ['refugee-road','siege-citadel','crown-prison'].includes(id)?CHAPTERS[4]:['pilgrim','sanctuary','annex'].includes(id)?CHAPTERS[3]:['covenant','training','witness'].includes(id)?CHAPTERS[2]:['pass','capital','archive','bellvault'].includes(id)?CHAPTERS[1]:CHAPTERS[0]
+export const regionChapter=(id:RegionId)=> ['memory-road','false-history','memory-reliquary'].includes(id)?CHAPTERS[5]:['refugee-road','siege-citadel','crown-prison'].includes(id)?CHAPTERS[4]:['pilgrim','sanctuary','annex'].includes(id)?CHAPTERS[3]:['covenant','training','witness'].includes(id)?CHAPTERS[2]:['pass','capital','archive','bellvault'].includes(id)?CHAPTERS[1]:CHAPTERS[0]
 export type Echo = { id:string; title:string; region:RegionId; art:string; excerpt:string; text:string; afterQuest?:string }
 export const ECHOES: Echo[] = [
   {id:'c3-winter-ledger',title:'The Six Nights Still Owed',region:'training',art:'/art/chapters/covenant.webp',excerpt:'West classroom · Ration issue ledger',text:'Issued at dusk on the first day; return due on the seventh. The counter stopped the six apprentices’ family pay on the first day. Every signature below the error is tidy. Yours appears on the delivery receipt for the replacement ledger. You carried it. You did not count the nights.'},

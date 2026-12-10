@@ -1,6 +1,6 @@
 # Campaign identities and the six-mission reconciliation
 
-**Implemented in 1.5.1, extended in 1.6.0 · 2026-12-09.** This is an adaptation of the proposed campaign kit, not a silent replacement of the working game or a claim that Chapters VI–VII are implemented.
+**Implemented in 1.5.1, extended in 1.6.0 and 1.7.0 · 2026-12-09.** This is an adaptation of the proposed campaign kit, not a silent replacement of the working game or a claim that Chapter VII is implemented.
 
 ## The conflict
 
@@ -25,6 +25,8 @@ The original `q21`→`q22` restoration and pilgrim-road gate remain intact. A ne
 
 `q29` is the actual Chapter V entry, implemented in 1.6.0. Its restoration and reciprocal road consume the recorded milestones above: the chapter becomes available only with chapters I–IV complete, `recallRecorded` (`q27` plus a stored `covenant-recall`) and `testament-custody ∈ {commons, escrow}`, and the annex service road is gated on the finished handover `q28`. No blanket numeric comparison such as `questNumber >= 27` is valid chapter logic; the older 1.5.0 saves that finished IV without `q27`/`q28` still receive the unfinished missions, not invented decisions.
 
+`q35` is the actual Chapter VI entry, implemented in 1.7.0. It is created only when chapters I–V are complete and `c5-verdict ∈ {public, protected}` is stored — both readings are valid keys, and neither is preferred. The vault door that leads onto the memory road answers the *finished* verdict mission `q34`, never `q35`; gating a door on the mission that can only be finished beyond it is the deadlock V had to avoid at the vault. Saves that stopped at the IV ending receive neither `q35` nor any VI decision. The two VI decisions (`c6-memory-ethic = ask | preserve`, `c6-remembrance = names | silence`) are stored once, consumed by `q37`/`q40` and by VII, and never recomputed from quest order.
+
 ## q27 — The Order That Outlived Its Author
 
 1. Read the dispatch carbon in the training hall's upper relay office. The duplicate press is still issuing the dead executioner's commissions.
@@ -47,7 +49,7 @@ The mandatory Countermand Docket is an unsellable, undroppable quest item, with 
 
 The result is `testament-handover = stay | convoy`. `handover-ward-ready` records the contemporaneous care state without rewriting the earlier `testament-safe` snapshot. Repairing the pump later can make a safe handover possible, but **does not erase earlier interrupted care/relocation**. Protocol custody remains the actual earlier `commons | escrow` decision; an absent imported value is described as unknown, not defaulted.
 
-The Unclosed Shift Book has its own authored icon and the same persistent/full-bag protections as the docket. VI–VII and completed-save final free roam are still unimplemented; these records are not campaign-ending relics or final verdicts.
+The Unclosed Shift Book has its own authored icon and the same persistent/full-bag protections as the docket. VII and completed-save final free roam are still unimplemented; these records are not campaign-ending relics or final verdicts.
 
 ## Map adaptation and access
 
@@ -62,7 +64,7 @@ The Unclosed Shift Book has its own authored icon and the same persistent/full-b
 
 This is a **design mapping**, not a save-parser rename table. The stronger working maps are retained. Four inspect points were added: `dispatch-carbon`, `countermand-press`, `ward-rota`, `ward-exits`. No old tiles, solids, props, enemy spawns, feature coordinates or exits were changed for this increment. The repeated kit grayboxes were not substituted for finished maps.
 
-The proposed `synod-lab` return link was **not** built as written; V instead connects reciprocally to the shipped `annex` through `to-refugee-road`. `q29`, its second map (`q30`) and its boss map (`q32`) now have explicit runtime entries and tests. Future `q35/q41` starts and `q36/q42` second-map / `q38/q44` boss-map gates still need the same treatment. The entry rules that V now satisfies are recorded in [CHAPTER_V_INTEGRATION.md](CHAPTER_V_INTEGRATION.md).
+The proposed `synod-lab` return link was **not** built as written; V instead connects reciprocally to the shipped `annex` through `to-refugee-road`. `q29`, its second map (`q30`) and its boss map (`q32`) now have explicit runtime entries and tests. The `q35` start and the `q36`/`q38` map gates received the same treatment in 1.7.0, and the future `q41` start and its second/boss maps will need it again. The entry rules V satisfies are recorded in [CHAPTER_V_INTEGRATION.md](CHAPTER_V_INTEGRATION.md); VI's are in [CHAPTER_VI_INTEGRATION.md](CHAPTER_VI_INTEGRATION.md).
 
 ## Verification and non-regression boundaries
 
@@ -85,4 +87,4 @@ Each quest has an inspect stage followed by a two-step correction puzzle:
 
 Corrections only set flags (`echo:c3-pay-correction`, `echo:chart-copy`) and complete the side quest. They do not modify `covenant-trust`, `covenant-proof`, `covenant-witness`, `witness-backed`, `testament-method`, `testament-custody`, `testament-safe` or `testament-accountable`. Rewards are one-time, protected gloves/ring plus the ordinary experience and gold. Each chapter has seven quest-gated spawns, fixed regional caches with 4 + 3 material units, two ore, two essence and a head/boots cache.
 
-Four regional workshop patterns use the same forge UI as existing recipes: `c3-forge`, `c3-tailor`, `c4-forge`, `c4-tailor`. The forge shows current material counts, prerequisites and regional workshop titles. The fixed material caches in each chapter are verified to fund both its patterns without depending on enemy drops; the tenth overall recipe is not yet defined. The two new enemy encounters are ordinary regional foes, not bosses; **no new chapter, ending or V–VII content is implied.**
+Four regional workshop patterns use the same forge UI as existing recipes: `c3-forge`, `c3-tailor`, `c4-forge`, `c4-tailor`. The forge shows current material counts, prerequisites and regional workshop titles. The fixed material caches in each chapter are verified to fund both its patterns without depending on enemy drops; the regional supply recipes were later filled by the V and VI workshop pairs, so fourteen now exist. The two new enemy encounters are ordinary regional foes, not bosses; **no new chapter, ending or V–VII content is implied.**

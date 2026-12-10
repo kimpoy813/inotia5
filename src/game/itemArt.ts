@@ -1,5 +1,6 @@
 import { supplyItem } from './supportArt'
 import { siegeItem } from './siegeArt'
+import { memoryItem } from './memoryArt'
 import { ITEMS } from '../data/items'
 import { SKILLS } from '../data/classes'
 import { iconTexture } from './iconArt'
@@ -15,7 +16,7 @@ const material:Record<string,string>={
 export function itemIconTexture(id:string){
   const item=ITEMS[id],{a,c}=canvas(24,24)
   if(!item)return a
-  if(supplyItem(c,id)||siegeItem(c,id))return a
+  if(supplyItem(c,id)||siegeItem(c,id)||memoryItem(c,id))return a
   c.drawImage(iconTexture(item.icon,material[id]??'#b7a58d',false),0,0)
   if(id==='edge'||id==='bellarm'){
     const glow=id==='edge'?'#d8ecda':'#e8d4a2';line(c,glow,12,11,16,7);box(c,'#425c68',14,9,1,2);box(c,glow,10,12,2,2)

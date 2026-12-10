@@ -31,8 +31,8 @@ describe('additive six-mission chapter reconciliation',()=>{
     expect(CHAPTER_MAIN_IDS[5]).toEqual(['q29','q30','q31','q32','q33','q34'])
     for(const [chapter,ids] of Object.entries(CHAPTER_MAIN_IDS))for(const id of ids)expect(QUESTS[id].chapter??1).toBe(Number(chapter))
     expect(new Set(QUEST_LIST.map(q=>q.id)).size).toBe(QUEST_LIST.length)
-    expect(QUEST_LIST.filter(q=>q.category==='Main')).toHaveLength(34)
-    expect(QUESTS.q29?.chapter).toBe(5);expect(Object.keys(MAPS)).toHaveLength(17)
+    expect(QUEST_LIST.filter(q=>q.category==='Main')).toHaveLength(40)
+    expect(QUESTS.q29?.chapter).toBe(5);expect(QUESTS.q35?.chapter).toBe(6);expect(Object.keys(MAPS)).toHaveLength(20)
     expect(QUESTS.q10).toBeDefined();expect(QUESTS.q22.chapter).toBe(4)
   })
   test('old III and IV saves gain only unfinished availability, preserve side tracking and round-trip idempotently',()=>{
