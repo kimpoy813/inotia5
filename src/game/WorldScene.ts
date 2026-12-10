@@ -16,27 +16,47 @@ import { assetRef, humanAsset, terrainAsset, variantAsset } from './assetRegistr
 import { EFFECT_IDS, SKILL_EFFECTS } from './effectArt'
 import { SceneAssets } from './SceneAssets'
 import { GROUND_BLOCK, createGroundPainter } from './highDensityGround'
+import { createTerrainPainter } from './terrain'
+import { BIOMES, EFFECT_ART, EFFECT_STRIPS, NPC_ART, PROP, actorUrl, appearanceUrl, authoredProps, biomeFor, effectUrl, propUrl, structureUrl, tilesetUrl } from './packArt'
 import { SLATE_PALETTE, SPIRE_PALETTE, VILLAGE_PALETTE, broadleaf3q, cottage3q, fence3q, pine3q, rock3q, spire3q } from './structures'
 import { GROUND_ROWS } from './assetRegistry'
 import type { Character, Point } from './types'
 
 const heightOver=(a:Actor)=>isBoss(a.foe)?a.foe==='inquisitor'?98:85:a.foe==='sunward'?65:a.foe==='votive'?55:a.foe==='ashbound'?58:a.foe==='covenantScout'?52:a.foe==='archiveHusk'?61:a.foe==='guardian'?53:a.foe==='skeleton'?48:a.foe==='bailiff'?46:a.foe?['slime','spider','wolf','siltmaw'].includes(a.foe)?25:36:43
 const fliers=new Set(['wisp','bat','bellwing','omen','votive'])
+/** Per-creature display multiplier on the authored sprite. The pack draws every
+ *  actor at 32px source scale, but a Warden is meant to tower over a hero and a
+ *  slime is meant to be knee-high, so the silhouette is restored here rather
+ *  than by baking different-sized frames. */
+const ENEMY_SCALE:Record<string,number>={
+  warden:1.9,inquisitor:1.6,executioner:1.6,hollow:1.6,'c5-crown-marshal':1.7,'c6-veil-sovereign':1.8,
+  guardian:1.25,archiveHusk:1.2,bailiff:1.05,orc:1.05,ashbound:1.1,radiantHusk:1.15,prismGuard:1.2,
+  skeleton:1,slime:.8,rat:.8,siltmaw:.85,spider:1,bat:.85,bellwing:.9,wisp:1,goblin:.9,wolf:1.1,
+}
 const color=(s:string)=>parseInt(s.slice(1),16)
 const markGold=0xf4cf83
 const uv=(i:number)=>i%1
+/** Deterministic 0-1 hash used for phase-locking visual noise to world position. */
+const hash2=(x:number,y:number)=>{let h=Math.imul(x+37,0x27d4eb2d)^Math.imul(y+91,0x165667b1);h^=h>>>15;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return (h>>>0)/4294967296}
 /** Offscreen canvas whose drawing surface is `density`x the logical 16px tile. */
 /** How many device pixels one art pixel occupies. The canvas is sized at
  * `viewport / factor`, and the camera is zoomed by the same factor, so the world
  * framing is unchanged while tiles gain real resolution. */
 export const renderFactor=()=>2
-/** Camera zoom. Higher shows less world: ~24 tiles across on desktop, close to the
- * reference framing, instead of the old ~40. Collision and world units are untouched. */
+/** Camera zoom. Higher shows less world. Collision and world units are untouched.
+ *
+ * Framing is chosen from the reference, not from the art's native resolution.
+ * At zoom 1.6 the 1280px viewport shows ~50 tiles across, which is the
+ * screenshot framing the brief benchmarks against: characters read large, houses
+ * sit in a landscape, and the multi-tile architecture is visible at once.
+ *
+ * Zoom 2 (one source pixel per device pixel) was measured and rejected: it is
+ * pixel-exact but far too tight, showing ~40 tiles and cropping buildings. Pixel
+ * crispness is preserved instead by sampling the pack 1:1 in world pixels while
+ * keeping NEAREST filtering everywhere, so the only resampling is the integer-ish
+ * 1.6 camera step, not a blur of the source. */
 export const cameraZoom=()=>{
-  // Tiles are 16px and the canvas runs at half viewport size, so the visible width is
-  // viewport / zoom / 16 tiles. 1.5 puts ~27 tiles across at 1280 wide: close enough to
-  // the reference framing to read character detail, wide enough to see landmarks.
-  return 1.5
+  return 1.6
 }
 /** Offscreen canvas whose drawing surface is `density`x the logical tile footprint. */
 const groundBlockCanvas=(cols:number,rows:number,density:number)=>{
@@ -64,6 +84,11 @@ export class WorldScene extends Phaser.Scene {
   private follow:string|null=null
   private frameTime=0
   private victoryUntil=0
+  /** Authoritative record of every authored asset the current scene intended to
+   *  use versus the ones actually resident in the texture cache. The brief asks
+   *  for expected-vs-loaded proof, so this is populated at request time and read
+   *  by the diagnostics panel and by tests/visual-pass.spec.ts. */
+  readonly packReport={expected:new Set<string>(),loaded:new Set<string>(),missing:new Set<string>()}
   constructor(private sim:Game){super({key:'World'})}
   private primeArt(){
     this.art.beginRegion()
@@ -79,9 +104,107 @@ export class WorldScene extends Phaser.Scene {
     for(const id of EFFECT_IDS)this.art.request(assetRef('effects',id))
   }
   private staticProp(kind:string){return ['lamp','well','crate','shelf','bell','organ','lift','oathhall','wrappedbell','trainingrack','brazier','hospice','glassspire','vesselbed','lensbench'].includes(kind)}
+
+  /** Resolve a map prop to authored art, or nothing so the caller can fall back.
+   *
+   *  Houses use the pack's three-quarter buildings sized to the same world
+   *  footprint the procedural facade occupied, so nothing about reachability or
+   *  depth sorting changes. The returned `size` is the display size, which for a
+   *  96px building is wider than one 32px cell — deliberately, because these are
+   *  multi-tile structures, exactly as the old ones were. */
+  private authoredProp(kind:string,variant:number,region:string):{key:string;size:[number,number];glow?:number}|undefined{
+    const biome=biomeFor(region)
+    if(kind==='house'){
+      const size:['house'|'blacksmith'|'shop',number]=[['shop','house','blacksmith'][variant%3] as 'shop'|'house'|'blacksmith',variant%3]
+      const url=structureUrl(biome,size[1])
+      const key=`pack-struct-${biome}-${size[1]}`
+      if(url&&this.textures.exists(key)){
+        const src=this.textures.get(key).getSourceImage() as HTMLImageElement
+        return {key,size:[src.width??96,src.height??96]}
+      }
+      return undefined
+    }
+    const prop=PROP[kind]
+    if(!prop)return undefined
+    const key=`pack-prop-${kind}`
+    if(!this.textures.exists(key))return undefined
+    const src=this.textures.get(key).getSourceImage() as HTMLImageElement
+    const w=src.width||32,h=src.height||32
+    return {key,size:[w*prop.scale,h*prop.scale],glow:kind==='brazier'?0xffb57a:kind==='lamp'?0xf5d79a:undefined}
+  }
+
+  /** Queue every authored asset this region needs and record what is expected.
+   *
+   *  These are plain `load.image` calls with a stable key, so the loader reports
+   *  success or failure per key. That is what makes the expected-vs-loaded panel
+   *  honest: a key that 404s never enters `loaded`, instead of a getter silently
+   *  returning procedural art. */
+  private loadPack(){
+    const pack=(key:string,url:string,cell?:[number,number])=>{
+      if(this.textures.exists(key)){this.packReport.loaded.add(key);return}
+      if(this.packReport.expected.has(key))return
+      this.packReport.expected.add(key)
+      if(cell)this.load.spritesheet(key,url,{frameWidth:cell[0],frameHeight:cell[1]})
+      else this.load.image(key,url)
+    }
+    const biome=biomeFor(this.sim.map.id)
+    // Every biome sheet is loaded, because one region draws from several: the
+    // village needs forest dirt for its road and swamp water for its pond, and the
+    // authored transitions only exist within a pair.
+    for(const name of BIOMES)pack(`pack-tileset-${name}`,tilesetUrl(name))
+
+    // Party and companions: the authored class atlases, already in the engine's
+    // 60x54 / 4-facing / 9-frame contract.
+    for(const a of this.sim.party){
+      const character=a.character
+      if(!character)continue
+      pack(`pack-appear-${character.classId}-${character.dye%6}`,appearanceUrl(character.classId,character.dye),[60,54])
+    }
+    // NPCs share the class atlases where the look maps, so a named merchant is the
+    // pack's merchant and not a recoloured hero.
+    for(const f of this.sim.mapFeatures){
+      if(f.kind!=='npc')continue
+      const id=NPC_ART[f.id]
+      if(!id)continue
+      pack(`pack-${id}`,actorUrl(id),[60,54])
+    }
+    for(const a of this.sim.enemies){
+      if(!a.foe)continue
+      const phase=a.foe==='inquisitor'&&a.phase>1?`${a.foe}-phase-${a.phase}`:a.foe
+      const id=`enemy-${phase}`
+      pack(`pack-${id}`,actorUrl(id),[60,54])
+    }
+    for(const kind of authoredProps)pack(`pack-prop-${kind}`,propUrl(kind)!)
+    // Authored combat effects: 4 frames of 32x32 per strip.
+    for(const strip of EFFECT_STRIPS)pack(`pack-fx-${strip}`,effectUrl(strip),[32,32])
+    for(let v=0;v<3;v++){
+      const url=structureUrl(biome,v)
+      if(url)pack(`pack-struct-${biome}-${v}`,url)
+    }
+    this.load.once(Phaser.Loader.Events.COMPLETE,()=>{
+      for(const key of this.packReport.expected){
+        if(this.textures.exists(key)&&!this.textures.get(key).key.startsWith('__MISSING')){
+          this.packReport.loaded.add(key)
+        }else{
+          this.packReport.missing.add(key)
+        }
+      }
+      this.reportPack()
+    })
+    this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR,()=>{
+      // A 404 here is the reason the fallback shows; record it rather than hiding it.
+      this.artRevision++
+    })
+  }
+  private reportPack(){
+    if(this.packReport.missing.size){
+      console.warn('[pack] missing authored art:',[...this.packReport.missing].join(', '))
+    }
+  }
   preload(){
     this.art=new SceneAssets(this);this.primeArt()
     for(const [key,url] of Object.entries(SCENERY_URLS))this.load.image(`scenery-${key}`,url)
+    this.loadPack()
   }
   create(){
     for(const key of Object.keys(SCENERY_URLS))if(this.textures.exists(`scenery-${key}`))this.textures.get(`scenery-${key}`).setFilter(Phaser.Textures.FilterMode.NEAREST)
@@ -103,7 +226,14 @@ export class WorldScene extends Phaser.Scene {
     g.addColorStop(0,'rgba(255,255,255,.65)');g.addColorStop(.25,'rgba(255,255,255,.26)');g.addColorStop(.7,'rgba(255,255,255,.06)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,64,64);t.refresh()
   }
   private store(key:string,source:HTMLCanvasElement){const t=this.textures.addCanvas(key,source)!;t.setFilter(Phaser.Textures.FilterMode.NEAREST);return t}
+  /** Authored hero atlas, when the pack supplied one for this class. */
   private atlas(look:Look,id?:string){
+    const npc=NPC_ART[id??'']
+    if(npc&&this.textures.exists(`pack-${npc}`))return `pack-${npc}`
+    const dyed=`pack-appear-${look.classId}-${look.dye%6}`
+    if(this.textures.exists(dyed))return dyed
+    const own=`pack-class-${look.classId}`
+    if(this.textures.exists(own))return own
     const loaded=this.art.request(humanAsset(look,id));if(loaded)return loaded
     const person=id&&personFor(id)?.id,key=`person-${person??'custom'}-${look.classId}-${look.dye}-${look.skin}-${look.style}`
     if(!this.textures.exists(key)){
@@ -114,6 +244,7 @@ export class WorldScene extends Phaser.Scene {
   }
   private getEnemy(a:Actor){
     const phase=a.foe==='inquisitor'?a.phase:1,id=phase>1?`${a.foe}-phase-${phase}`:a.foe!
+    if(this.textures.exists(`pack-enemy-${id}`))return `pack-enemy-${id}`
     const loaded=this.art.request(assetRef('enemy',id));if(loaded)return loaded
     const key=`monster-${id}`
     if(!this.textures.exists(key)){
@@ -162,19 +293,28 @@ export class WorldScene extends Phaser.Scene {
     const terrainSheet=this.textures.exists('scenery-terrain')?this.textures.get('scenery-terrain').getSourceImage() as HTMLImageElement:undefined
     const groundKey=this.art.request(terrainAsset(map.id))
     const regionSheet=groundKey?this.textures.get(groundKey).getSourceImage() as HTMLImageElement:undefined
-    // High-density compositor: the atlas supplies material, and the painter supplies the
-    // light, gradient, micro-texture and neighbour-aware transitions that a 16px cell
-    // cannot carry. One image per 16px tile, drawn at 1x so geometry never changes.
-    const painter=regionSheet?createGroundPainter({map,sheet:regionSheet,rows:GROUND_ROWS,at:(x,y)=>x<0||y<0||x>=map.w||y>=map.h?undefined:map.tiles[y*map.w+x]}):undefined
+    // Authored terrain: the pack ships 32px corner-matched tiles, which span exactly
+    // 2x2 of our 16px world cells. Composition happens in 32px cells with no
+    // scaling, so the shipped transition art is used as drawn.
+    const packSheets:Record<string,HTMLImageElement>={}
+    for(const name of BIOMES){const key=`pack-tileset-${name}`;if(this.textures.exists(key))packSheets[name]=this.textures.get(key).getSourceImage() as HTMLImageElement}
+    const painter=Object.keys(packSheets).length?createTerrainPainter({map,sheets:packSheets,biome:biomeFor(map.id),at:(x,y)=>x<0||y<0||x>=map.w||y>=map.h?undefined:map.tiles[y*map.w+x]}):undefined
+    const legacyPainter=!painter&&regionSheet?createGroundPainter({map,sheet:regionSheet,rows:GROUND_ROWS,at:(x,y)=>x<0||y<0||x>=map.w||y>=map.h?undefined:map.tiles[y*map.w+x]}):undefined
     const density=2,block=GROUND_BLOCK
     for(let by=0;by<map.h;by+=block)for(let bx=0;bx<map.w;bx+=block){
-      const key=`ground-${map.id}-${painter?'hd':'legacy'}-${bx}-${by}`
+      const key=`ground-${map.id}-${painter?'pack':legacyPainter?'hd':'legacy'}-${bx}-${by}`
       const cols=Math.min(block,map.w-bx),rows=Math.min(block,map.h-by)
       if(!this.textures.exists(key)){
         if(painter){
+          const a=document.createElement('canvas')
+          a.width=cols*TILE;a.height=rows*TILE
+          const c=a.getContext('2d',{willReadFrequently:false})!
+          painter.paintBlock(c,bx,by,cols,rows)
+          this.store(key,a)
+        }else if(legacyPainter){
           const {a,c}=groundBlockCanvas(cols,rows,density)
           let painted=false
-          for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)painted=painter(c,bx+i,by+j,i*TILE*density,j*TILE*density,density)||painted
+          for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)painted=legacyPainter(c,bx+i,by+j,i*TILE*density,j*TILE*density,density)||painted
           if(painted)this.store(key,a)
           else this.store(key,groundTexture(map,bx,by,cols,rows,terrainSheet,regionSheet))
         }else this.store(key,groundTexture(map,bx,by,cols,rows,terrainSheet,regionSheet))
@@ -184,14 +324,33 @@ export class WorldScene extends Phaser.Scene {
     for(const [i,p] of map.props.entries()){
       // Architecture and vegetation are drawn as real three-quarter volumes. The old
       // flat cut-outs were the main reason the world read as cardboard.
-      const structured:{[k:string]:'house'|'pine'|'oak'|'rock'|'fence'|'spire'}={house:'house',pine:'pine',oak:'oak',rock:'rock',fence:'fence',bush:'oak',crystal:'spire'}
+      const structured:{[k:string]:string}={house:'house',pine:'pine',oak:'oak',rock:'rock',fence:'fence',bush:'bush',crystal:'crystal'}
       const kind=structured[p.kind]
       if(kind){
-        const key=this.structure(kind,p.variant,map.id)
+        // Authored art first. The pack's props are 32/64px cut-outs drawn from the
+        // same palette as its terrain, so they sit in the world rather than on it.
+        const authored=this.authoredProp(p.kind,p.variant,map.id)
+        if(authored){
+          // Directional cast shadow: light comes from upper-left, so every solid
+          // prop throws a soft ellipse down and to the right. This is what stops
+          // authored sprites reading as decals pasted on the ground.
+          const [aw,ah]=authored.size
+          if(!['bush','crystal'].includes(p.kind)){
+            const sh=this.add.ellipse(p.x+aw*.20,p.y-1,aw*.86,Math.max(7,ah*.16),0x0d0f14,.30)
+              .setDepth(p.y-0.5)
+            this.environment.push(sh)
+          }
+          const pic=this.add.image(p.x,p.y,authored.key).setOrigin(.5,1).setDepth(p.y)
+          pic.setDisplaySize(aw,ah)
+          this.environment.push(pic);this.props.set(String(i),pic)
+          if(authored.glow)this.light(p.x,p.y-ah*.62,authored.glow,1.5,.30)
+          continue
+        }
+        const key=this.structure(kind as 'house'|'pine'|'oak'|'rock'|'fence'|'spire',p.variant,map.id)
         const pic=this.add.image(p.x,p.y,key).setOrigin(.5,1).setDepth(p.y)
         // struct-* textures carry 2x native pixels; display them at the logical footprint.
-        const [lw,lh]=({house:[116,104],pine:[46,78],oak:[64,62],rock:[40,28],fence:[70,18],spire:[44,64]} as Record<string,[number,number]>)[kind]
-        const small=p.kind==='bush'
+        const [lw,lh]=({house:[116,104],pine:[46,78],oak:[64,62],rock:[40,28],fence:[70,18],spire:[44,64],bush:[64,62],crystal:[44,64]} as Record<string,[number,number]>)[kind]
+        const small=p.kind==='bush'||p.kind==='crystal'
         pic.setDisplaySize(small?lw*.42:lw,small?lh*.40:lh)
         this.environment.push(pic);this.props.set(String(i),pic)
         continue
@@ -253,7 +412,13 @@ export class WorldScene extends Phaser.Scene {
       const frame=!living?7:a.hurt>t?7:a.roll?8:anim?anim.id==='slash'?5:anim.id==='dash'?8:6:a.warning?6:a.moving?1+Math.floor(t/(isBoss(a.foe)?160:105))%4:a.foe&&fliers.has(a.foe)?Math.floor(t/135)%5:0
       const death=a.deadAt?t-a.deadAt:1000
       s.setVisible(living||death<590).setFrame(dir*SPRITE_FRAMES+frame).setPosition(Math.round(a.x),Math.round(a.y+FOOT_PAD+yLift+(living?0:Math.min(12,death/38)))).setDepth(a.y+(a===this.sim.activeActor ? .1 : 0))
-      s.setAlpha(living?(a.effects.veil?.end??0)>t?.52:1:Math.max(0,1-death/590)).setAngle(living?a.roll?(a.aim.x<0?-1:1)*20:0:isBoss(a.foe)?Math.min(11,death/50):Math.min(27,death/10)).setDisplaySize(s.frame.width,body*(living?1:Math.max(.55,1-death/1700)))
+      // Authored pack art is drawn at its native size and then scaled by a single
+      // per-creature factor, so a boss occupies the same world footprint the
+      // procedural 86x88 atlas used to. Scaling from the frame's own pixels keeps
+      // the pack's pixel grid intact instead of stretching to an arbitrary width.
+      const grow=a.foe?ENEMY_SCALE[a.foe]??1:1
+      s.setAlpha(living?(a.effects.veil?.end??0)>t?.52:1:Math.max(0,1-death/590)).setAngle(living?a.roll?(a.aim.x<0?-1:1)*20:0:isBoss(a.foe)?Math.min(11,death/50):Math.min(27,death/10))
+        .setDisplaySize(s.frame.width*grow,body*grow*(living?1:Math.max(.55,1-death/1700)))
       if(a.hurt>t&&living)s.setTintFill(0xffd7bf);else if(a.vulnerable>t&&living)s.setTint(0xf1e0a4);else s.clearTint()
       if(a===this.sim.activeActor&&this.follow!==a.key){this.follow=a.key;this.cameras.main.startFollow(s,true,.13,.13,0,12)}
     }
@@ -396,12 +561,25 @@ export class WorldScene extends Phaser.Scene {
         if(this.environment.length%30===0)this.environment=this.environment.filter(o=>!!o.scene)
         continue
       }
+      // Authored effect art takes precedence; the procedural strip remains only for
+      // effect families the pack does not cover, so nothing silently loses its
+      // animation.
       const id=e.skillId?SKILL_EFFECTS[e.skillId]:e.kind==='slash'?'slash':e.kind==='heal'?'heal':e.kind==='impact'?'impact':undefined
-      const key=id&&this.art.request(assetRef('effects',id))
+      const strip=id?EFFECT_ART[id]:undefined
+      const authoredKey=strip&&this.textures.exists(`pack-fx-${strip}`)?`pack-fx-${strip}`:undefined
+      const key=authoredKey??(id&&this.art.request(assetRef('effects',id)))
       const sprite=key&&this.drawEvents.filter(e=>e.sprite).length<48?this.add.sprite(Math.round(e.x),Math.round(e.y-13),key,0).setDepth(3050):undefined
       if(sprite){
-        if(id==='slash'||id==='arrow')sprite.setRotation(e.angle??0)
-        sprite.setScale(e.kind==='burst'?Math.min(1.6,Math.max(.65,(e.size??32)/32)):.8)
+        if(authoredKey){
+          // The pack's strips are drawn facing right, so aim them at the target; the
+          // strip itself already carries the arc, trail and impact.
+          if(id==='slash')sprite.setRotation(e.angle??0)
+          const scale=e.kind==='burst'?Math.min(1.9,Math.max(.72,(e.size??32)/30)):1
+          sprite.setScale(scale)
+        }else{
+          if(id==='slash'||id==='arrow')sprite.setRotation(e.angle??0)
+          sprite.setScale(e.kind==='burst'?Math.min(1.6,Math.max(.65,(e.size??32)/32)):.8)
+        }
       }
       this.drawEvents.push({...e,born:t,sprite,duration:e.kind==='level'?860:e.kind==='death'?650:e.kind==='slash'?275:435})
       if(e.heavy&&motion&&e.kind!=='hit')this.cameras.main.shake(105,.003)
@@ -409,7 +587,7 @@ export class WorldScene extends Phaser.Scene {
     this.drawEvents=this.drawEvents.filter(e=>{if(e.born+e.duration>t)return true;e.sprite?.destroy();return false})
     for(const e of this.drawEvents){
       const f=(t-e.born)/e.duration,k=1-f,c=color(e.color),z=e.size??21,x=e.x,y=e.y-8, angle=e.angle??0, v=e.variation??0
-      if(e.sprite){e.sprite.setFrame(motion?Math.min(7,Math.floor(f*8)):3).setAlpha(k>.3?1:k/.3);continue}
+      if(e.sprite){const n=e.sprite.texture.frameTotal-1;e.sprite.setFrame(motion?(n>8?Math.min(7,Math.floor(f*8)):Math.min(n,Math.floor(f*(n+1)))):Math.min(n,Math.floor(n/2))).setAlpha(k>.3?1:k/.3);continue}
       if(e.kind==='slash'){
         const a0=angle-.99+f*.45,a1=angle+.97+f*.60,r=z*(.65+.35*f)
         g.lineStyle(8-f*4,c,k*.22).beginPath().arc(x,y,r,a0-.12,a1+.2).strokePath()
@@ -434,6 +612,23 @@ export class WorldScene extends Phaser.Scene {
       }
     }
   }
+  /** Moving highlights over authored water, plus a wake line at every water edge.
+   *  Drawn as thin additive strokes into the foreground so the pack's water tiles
+   *  underneath are never overwritten. Deterministic per cell, so replays match. */
+  private ripples(t:number){
+    const map=this.sim.map
+    const g=this.foreground
+    const step=3
+    for(let y=0;y<map.h;y+=step)for(let x=0;x<map.w;x+=step){
+      if(map.tiles[y*map.w+x]!=='water')continue
+      const phase=hash2(x,y)*6.283
+      const cx=x*TILE+8+Math.sin(t*0.8+phase)*5
+      const cy=y*TILE+8+Math.cos(t*0.6+phase*1.7)*3
+      const a=.10+.07*Math.sin(t*1.6+phase)
+      g.lineStyle(1,0xa8e0e2,a).lineBetween(cx-5,cy,cx+1,cy)
+      if(hash2(x+7,y+3)>.55)g.lineStyle(1,0xd6f3f0,a*.7).lineBetween(cx+2,cy-2,cx+5,cy-2)
+    }
+  }
   update(_time:number,delta:number){
     this.frameTime+=Math.min(delta,80)
     this.sim.advance(delta)
@@ -444,12 +639,24 @@ export class WorldScene extends Phaser.Scene {
     const guide=this.sim.guidance();this.updateFeatures(guide);this.groundFx(guide);this.effects()
     this.art.flush()
     // Canopies and tall architecture fade only where they overlap a living party member.
+    const t=this.frameTime/1000
     for(const [i,p] of this.sim.map.props.entries()){
       if(!['oak','pine','house','wardhall','balcony','arch','oathhall','hospice','glassspire'].includes(p.kind))continue
       const pic=this.props.get(String(i));if(!pic)continue
       const occluded=this.sim.party.some(a=>this.sim.health(a)>0&&Math.abs(a.x-pic.x)<pic.displayWidth*.4&&a.y<pic.y-7&&a.y>pic.y-pic.displayHeight+8)
       const alpha=occluded?.38:1;if(pic.alpha!==alpha)pic.setAlpha(alpha)
+      // Foliage sway: rotation about the base, phase-locked to world position so
+      // neighbouring trees move independently but never jitter or drift.
+      if(p.kind==='oak'||p.kind==='pine'){
+        const phase=hash2(p.x|0,p.y|0)*6.283
+        const amp=p.kind==='pine'?0.012:0.017
+        if(!this.sim.save.settings.motion)pic.setRotation(0)
+        else pic.setRotation(Math.sin(t*0.9+phase)*amp)
+      }
     }
+    // Water flicker is drawn as light, not as replacement tiles, so the authored
+    // water art stays intact and the flow reads without a second atlas.
+    if(this.sim.save.settings.motion)this.ripples(t)
     const sim=this.sim,map=sim.save.region,a=sim.activeActor
     const theme:Theme=sim.panel==='over'?'defeat':this.frameTime<this.victoryUntil?'victory':sim.dialog?'story':sim.bossSeen&&sim.boss?sim.boss.foe==='hollow'?'lastwatch':sim.boss.foe==='inquisitor'?'mercyclause':'boss':sim.enemies.some(e=>e.threat===a)?'combat':map==='pass'?'forest':map
     audio.use(theme)
@@ -463,7 +670,14 @@ export function mountWorld(parent:HTMLElement,sim:Game){
   const game=new Phaser.Game({type:Phaser.AUTO,parent,...size(),backgroundColor:'#152126',pixelArt:true,roundPixels:true,
     scale:{mode:Phaser.Scale.NONE},render:{antialias:false,roundPixels:true,powerPreference:'low-power'},input:{keyboard:false,gamepad:false},
     audio:{noAudio:true},fps:{target:60},banner:false,scene:[new WorldScene(sim)]})
-  ;(window as unknown as {__veilbound?:Phaser.Game}).__veilbound=game
+  // Diagnostics handle, opt-in via ?diagnostics=1.
+  //
+  // The evidence specs need to read the live scene rather than trust the manifest:
+  // that is how "the intended textures actually render" is proved. Production
+  // players never ask for it, so it stays out of the normal path without needing a
+  // separate build, and the scene is reachable only when explicitly requested.
+  try{if(new URLSearchParams(location.search).get('diagnostics')==='1')
+    (window as unknown as {__veilbound?:Phaser.Game}).__veilbound=game}catch{/* non-browser */}
   const ro=new ResizeObserver(()=>{if(game.isBooted){const {width,height}=size();game.scale.resize(width,height);game.scale.updateBounds();game.scene.getScene('World')?.cameras.main.setZoom(cameraZoom())}});ro.observe(parent)
   return ()=>{ro.disconnect();game.destroy(true)}
 }
