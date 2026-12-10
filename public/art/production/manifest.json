@@ -1,0 +1,1191 @@
+{
+  "version": 1,
+  "notes": "Actual files only. Approval and runtime checks are independent of file presence.",
+  "assets": {
+    "mobile-ui/attack-normal": {
+      "url": "/art/production/ui/attack-normal.png",
+      "size": [
+        88,
+        88
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/attack-normal"
+      ],
+      "runtime": "ClassicControls contextual action background",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "94600a689af2b5627868a42241a79b0593855475b875513a9f6b497987a0b2b7",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "94600a689af2b5627868a42241a79b0593855475b875513a9f6b497987a0b2b7",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicControls contextual action background"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/attack-pressed": {
+      "url": "/art/production/ui/attack-pressed.png",
+      "size": [
+        88,
+        88
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/attack-pressed"
+      ],
+      "runtime": "ClassicControls contextual action background",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "6d2793ffbb1183bae9c9e937c8f15005e4f684073072ddabb23e20518450f00a",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "6d2793ffbb1183bae9c9e937c8f15005e4f684073072ddabb23e20518450f00a",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicControls contextual action background"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "CDP move plus contextual attack defeats a target; blur and lost capture stop the held pad"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/moving-contextual-attack.webp"
+        ]
+      }
+    },
+    "mobile-ui/attack-interact": {
+      "url": "/art/production/ui/attack-interact.png",
+      "size": [
+        88,
+        88
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/attack-interact"
+      ],
+      "runtime": "ClassicControls contextual action background",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "ce270e7539cb8ada529256fc92cbf7ac6245f15cb1667a7294d40cf1b24e1091",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "ce270e7539cb8ada529256fc92cbf7ac6245f15cb1667a7294d40cf1b24e1091",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicControls contextual action background"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/browser.spec.ts",
+            "case": "touch Chapter II start creates a separate journey and records Veyra in the journal"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/checkpoint-1.5.0/touch-hud.webp"
+        ]
+      }
+    },
+    "mobile-ui/quickslot-normal": {
+      "url": "/art/production/ui/quickslot-normal.png",
+      "size": [
+        64,
+        64
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/quickslot-normal"
+      ],
+      "runtime": "ClassicControls ability/item state background",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "d4837905f3a898a7706631e0b84e38e204ec0e12c3e0a19ab88beb4c46b55d4f",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "d4837905f3a898a7706631e0b84e38e204ec0e12c3e0a19ab88beb4c46b55d4f",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicControls ability/item state background"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/quickslot-pressed": {
+      "url": "/art/production/ui/quickslot-pressed.png",
+      "size": [
+        64,
+        64
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/quickslot-pressed"
+      ],
+      "runtime": "ClassicControls ability/item state background",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "2a0bca145104af112a120950d94319bc42b309b084c2643d914a05b8335c2cb6",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "2a0bca145104af112a120950d94319bc42b309b084c2643d914a05b8335c2cb6",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicControls ability/item state background"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "real CDP multi-touch: move, cast once, change party and open a modal without stuck input"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/moving-pressed-skill.webp",
+          "docs/review/mobile/multi-touch-after-switch.webp"
+        ]
+      }
+    },
+    "mobile-ui/quickslot-disabled": {
+      "url": "/art/production/ui/quickslot-disabled.png",
+      "size": [
+        64,
+        64
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/quickslot-disabled"
+      ],
+      "runtime": "ClassicControls ability/item state background",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "f48af34569e9ad9f9885eb0fa8d711b852f0d40b98dd5b15076952d26ef9fd00",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "f48af34569e9ad9f9885eb0fa8d711b852f0d40b98dd5b15076952d26ef9fd00",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicControls ability/item state background"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "real CDP multi-touch: move, cast once, change party and open a modal without stuck input"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/moving-pressed-skill.webp",
+          "docs/review/mobile/multi-touch-after-switch.webp"
+        ]
+      }
+    },
+    "mobile-ui/quickslot-locked": {
+      "url": "/art/production/ui/quickslot-locked.png",
+      "size": [
+        64,
+        64
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/quickslot-locked"
+      ],
+      "runtime": "ClassicControls ability/item state background",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "2301efaa081d0d29abc6170645ad4bc7d29af19550e3470a733c69a110913835",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "2301efaa081d0d29abc6170645ad4bc7d29af19550e3470a733c69a110913835",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicControls ability/item state background"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "CDP move plus contextual attack defeats a target; blur and lost capture stop the held pad"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/moving-contextual-attack.webp"
+        ]
+      }
+    },
+    "mobile-ui/joystick-base": {
+      "url": "/art/production/ui/joystick-base.png",
+      "size": [
+        112,
+        112
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/joystick-base"
+      ],
+      "runtime": "ClassicJoystick fixed directional pad",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "b55a7202f78472a427af4e9bfd8c9f7089085063312dad529fdbc73b73734081",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "b55a7202f78472a427af4e9bfd8c9f7089085063312dad529fdbc73b73734081",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicJoystick fixed directional pad"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/joystick-knob": {
+      "url": "/art/production/ui/joystick-knob.png",
+      "size": [
+        48,
+        48
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/joystick-knob"
+      ],
+      "runtime": "ClassicJoystick captured-pointer thumb",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "30decb9e00ac31bd67c34c04c64f25bb71081c450983531f5830ab17acf7f3f5",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "30decb9e00ac31bd67c34c04c64f25bb71081c450983531f5830ab17acf7f3f5",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicJoystick captured-pointer thumb"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/target-cycle": {
+      "url": "/art/production/ui/target-cycle.png",
+      "size": [
+        56,
+        56
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/target-cycle"
+      ],
+      "runtime": "ClassicControls separate utility button",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "d959216bd475abd0bcef2f6df50dce1120e02b036affa51799213ddfc726de37",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "d959216bd475abd0bcef2f6df50dce1120e02b036affa51799213ddfc726de37",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicControls separate utility button"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/dodge": {
+      "url": "/art/production/ui/dodge.png",
+      "size": [
+        56,
+        56
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/dodge"
+      ],
+      "runtime": "ClassicControls separate utility button",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "ecf9f96b73e1e6f4a85017e2543c94af7d0248ebb9ef18b2ae8cde6e740b2b12",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "ecf9f96b73e1e6f4a85017e2543c94af7d0248ebb9ef18b2ae8cde6e740b2b12",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicControls separate utility button"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/page-switch": {
+      "url": "/art/production/ui/page-switch.png",
+      "size": [
+        56,
+        56
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/page-switch"
+      ],
+      "runtime": "ClassicControls separate utility button",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "c642a789961849e1784699571c078f7815d5abf1ddd0a1c23fa6bc1193b8c85e",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "c642a789961849e1784699571c078f7815d5abf1ddd0a1c23fa6bc1193b8c85e",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicControls separate utility button"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/party-frame": {
+      "url": "/art/production/ui/party-frame.png",
+      "size": [
+        144,
+        52
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/party-frame"
+      ],
+      "runtime": "ClassicParty portrait stack framing",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "50993ed34284cf840c64140ef69e36356365b3b18b52675120b3be3eaa8f4961",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "50993ed34284cf840c64140ef69e36356365b3b18b52675120b3be3eaa8f4961",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicParty portrait stack framing"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/minimap-frame": {
+      "url": "/art/production/ui/minimap-frame.png",
+      "size": [
+        144,
+        108
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/minimap-frame"
+      ],
+      "runtime": "Classic minimap border image",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "128ea0756ba28a15943a1de74c616648d767733f2cf05ad5f48a0937ebd4e908",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "128ea0756ba28a15943a1de74c616648d767733f2cf05ad5f48a0937ebd4e908",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "Classic minimap border image"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/panel-corner": {
+      "url": "/art/production/ui/panel-corner.png",
+      "size": [
+        32,
+        32
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/panel-corner"
+      ],
+      "runtime": "Shortcut editor ornamental corners",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "52194b415c152a61da9e4f4ed035a862f9205cddd670bfa1f5fc793b5fe0c018",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "52194b415c152a61da9e4f4ed035a862f9205cddd670bfa1f5fc793b5fe0c018",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "Shortcut editor ornamental corners"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/shortcuts-844x390.webp",
+          "docs/review/mobile/shortcuts-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/hp-frame": {
+      "url": "/art/production/ui/hp-frame.png",
+      "size": [
+        80,
+        12
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/hp-frame"
+      ],
+      "runtime": "ClassicParty named resource meter border",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "7df7554e24dba035861b0dedea11fae36cfd2d0c6feb66f9fa23a186761837f9",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "7df7554e24dba035861b0dedea11fae36cfd2d0c6feb66f9fa23a186761837f9",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicParty named resource meter border"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/mp-frame": {
+      "url": "/art/production/ui/mp-frame.png",
+      "size": [
+        80,
+        12
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/mp-frame"
+      ],
+      "runtime": "ClassicParty named resource meter border",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "048f5a46e4a4d65048b99d73d96e3b4ea46ac40a0ce9be134d8d5f80715f0f45",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "048f5a46e4a4d65048b99d73d96e3b4ea46ac40a0ce9be134d8d5f80715f0f45",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicParty named resource meter border"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    },
+    "mobile-ui/xp-frame": {
+      "url": "/art/production/ui/xp-frame.png",
+      "size": [
+        80,
+        12
+      ],
+      "source": "Original programmatic pixel artwork; scripts/author-mobile-ui.py",
+      "requirements": [
+        "mobile-ui/xp-frame"
+      ],
+      "runtime": "ClassicParty named resource meter border",
+      "review": {
+        "status": "pending",
+        "note": "Agent inspected the native 1x/nearest 2x sheets and actual emulated-touch screenshots. Human visual acceptance is still required; runtime verification is not art approval."
+      },
+      "rights": {
+        "basis": "Original project-authored pixel UI",
+        "authoringSource": "scripts/author-mobile-ui.py",
+        "note": "No extracted franchise interface textures; no third-party CC0 grant is asserted for these project-specific frames."
+      },
+      "inspection": {
+        "status": "inspected",
+        "reviewerType": "agent",
+        "date": "2026-12-09",
+        "assetSha256": "123c9fd1e3ad327f927490630aedde9f8298724715ff805ecb14a5890efe568e",
+        "scales": [
+          1,
+          2
+        ],
+        "evidence": [
+          "docs/review/mobile/ui-native-1x.webp",
+          "docs/review/mobile/ui-native-2x.webp"
+        ],
+        "note": "Original stepped metal rims, transparent corners, distinct pressed/locked/interact states and resource colours. Compact controls scale to 44 CSS px; human/device review remains pending."
+      },
+      "runtimeVerification": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "assetSha256": "123c9fd1e3ad327f927490630aedde9f8298724715ff805ecb14a5890efe568e",
+        "environment": "Chromium 158.0.8127.0 / software Canvas / emulated touch; no physical-phone acceptance",
+        "consumers": [
+          {
+            "path": "src/ui/classic-touch.css",
+            "usage": "ClassicParty named resource meter border"
+          },
+          {
+            "path": "src/ui/ClassicControls.tsx",
+            "usage": "State-driven touch HUD; stylesheet imported by src/main.tsx"
+          }
+        ],
+        "tests": [
+          {
+            "path": "tests/mobile-controls.spec.ts",
+            "case": "classic touch controls fit 844x390, all shortcuts and menus work"
+          },
+          {
+            "path": "tests/fixtures/touch.ts",
+            "case": "uiTexture asserts the active computed CSS URL and decodes its local image"
+          }
+        ],
+        "evidence": [
+          "docs/review/mobile/classic-844x390.webp",
+          "docs/review/mobile/classic-320x568.webp"
+        ]
+      }
+    }
+  }
+}

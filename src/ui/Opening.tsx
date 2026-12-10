@@ -63,7 +63,7 @@ export function Opening({ chapter, draft, motion, back, enter }: OpeningProps) {
         </figure>
         <section className="opening-panel" aria-labelledby="opening-title">
           <div className="opening-section-label"><BookOpen size={16}/><span>{title}</span><i/><span>{info.name}</span></div>
-          <div className="opening-copy" key={scene.id}>
+          <div className="opening-copy" key={scene.id} role="region" aria-label="Story text" tabIndex={0}>
             <h1 id="opening-title" ref={heading} tabIndex={-1}>{scene.title}</h1>
             <Ornament className="opening-rule"/>
             <p>{scene.text}</p>

@@ -1,7 +1,10 @@
+import { restoreAftermathEntries, restoreAftermathState } from '../data/aftermath'
+import { restoreChapterFiveEntry, restoreVerdictState } from '../data/chapterFive'
+import { restoreTestamentState } from '../data/chapterFour'
 import { COMPANIONS, ROLES, SKILLS } from '../data/classes'
 import { ITEMS } from '../data/items'
 import { MAPS } from '../data/maps'
-import { QUESTS, restoreChapterEntry } from '../data/quests'
+import { QUESTS, restoreChapterEntry, restoreNorthernEntry, restoreTestamentEntry } from '../data/quests'
 import { CAPACITY, compatible, MAX_STACK } from './inventory'
 import { clamp, createSave, defaultSettings, LEVEL_CAP, statsOf, xpRequired } from './progression'
 import { ATTRIBUTES, CLASSES, COMPANION_IDS, EQUIPMENT_SLOTS, type Character, type ClassId, type CompanionId, type DropRecord, type Gear, type RegionId, type Save, type Settings, type Stack, type Mode } from './types'
@@ -61,6 +64,16 @@ export function parseSave(v:unknown):Save|null {
   if(s.quests.q13?.progress[2])s.flags['husk-cleared']=true
   if(s.quests.q15?.progress[1])s.flags['hollow-cleared']=true
   restoreChapterEntry(s)
+  restoreNorthernEntry(s)
+  restoreTestamentEntry(s)
+  restoreAftermathEntries(s)
+  restoreAftermathState(s)
+  for(const [flag,values] of Object.entries({'covenant-trust':['trust','distance'],'covenant-proof':['verified','borrowed'],'covenant-witness':['free','sealed'],'sanctuary-route':['witness','writ','service'],'relay-source':['person','ward','ground'],'relay-return':['closed','keeper','release'],'testament-method':['relay','sever'],'testament-custody':['commons','escrow'],'c5-verdict':['public','protected']}))if(!values.includes(String(s.flags[flag])))delete s.flags[flag]
+  if(s.quests.q18?.state==='done')s.flags['covenant-oath-decided']=true
+  if(s.quests.q20?.progress[0])s.flags['executioner-cleared']=true
+  restoreTestamentState(s)
+  restoreChapterFiveEntry(s)
+  restoreVerdictState(s)
   if(s.quests.q10?.progress[0])s.flags['boss-cleared']=true
   for(const [id,val] of Object.entries(record(a.drops)))if(own(MAPS,id)&&Array.isArray(val)){
     const r=id as RegionId, m=MAPS[r], result:DropRecord[]=[]

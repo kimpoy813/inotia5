@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { RELAY_SOURCES, RELAY_RETURNS } from '../data/chapterFour'
 import { personaId, personFor } from '../data/chronicle'
 import { ENEMIES } from '../data/enemies'
 import { TILE, random } from '../data/maps'
@@ -11,17 +12,22 @@ import { FOOT_PAD, SPRITE_FRAMES } from './pixelInk'
 import { enemyAtlas, featureTexture, groundTexture, propTexture } from './pixels'
 import { isBoss } from './patterns'
 import { SCENERY_URLS, sceneryProp } from './sceneryArt'
+import { assetRef, humanAsset, terrainAsset, variantAsset } from './assetRegistry'
+import { EFFECT_IDS, SKILL_EFFECTS } from './effectArt'
+import { SceneAssets } from './SceneAssets'
 import type { Character, Point } from './types'
 
-const heightOver=(a:Actor)=>isBoss(a.foe)?85:a.foe==='archiveHusk'?61:a.foe==='guardian'?53:a.foe==='skeleton'?48:a.foe==='bailiff'?46:a.foe?['slime','spider','wolf','siltmaw'].includes(a.foe)?25:36:43
-const fliers=new Set(['wisp','bat','bellwing','omen'])
+const heightOver=(a:Actor)=>isBoss(a.foe)?a.foe==='inquisitor'?98:85:a.foe==='sunward'?65:a.foe==='votive'?55:a.foe==='ashbound'?58:a.foe==='covenantScout'?52:a.foe==='archiveHusk'?61:a.foe==='guardian'?53:a.foe==='skeleton'?48:a.foe==='bailiff'?46:a.foe?['slime','spider','wolf','siltmaw'].includes(a.foe)?25:36:43
+const fliers=new Set(['wisp','bat','bellwing','omen','votive'])
 const color=(s:string)=>parseInt(s.slice(1),16)
 const markGold=0xf4cf83
 const uv=(i:number)=>i%1
-const particleColors={village:0xe9cd89,road:0xdbc28f,forest:0xa0cdb6,spire:0xc0a8d8,pass:0xc5dfed,capital:0x91bac8,archive:0x91c1b9,bellvault:0xc0a8cd}
-type DrawEvent= Visual & { born:number; duration:number }
+const particleColors={village:0xe9cd89,road:0xdbc28f,forest:0xa0cdb6,spire:0xc0a8d8,pass:0xc5dfed,capital:0x91bac8,archive:0x91c1b9,bellvault:0xc0a8cd,covenant:0xc5d5df,training:0xc6b9a1,witness:0xb0cbdf,pilgrim:0xe1c99d,sanctuary:0xc2dfce,annex:0xb1ccd3,'refugee-road':0xc9b98f,'siege-citadel':0xd0a984,'crown-prison':0x9fb2c4}
+type DrawEvent= Visual & { born:number; duration:number; sprite?:Phaser.GameObjects.Sprite }
 export class WorldScene extends Phaser.Scene {
   private epochSeen=-1
+  private art!:SceneAssets
+  private artRevision=0
   private environment:Phaser.GameObjects.GameObject[]=[]
   private actors=new Map<string,Phaser.GameObjects.Sprite>()
   private props=new Map<string,Phaser.GameObjects.Image>()
@@ -38,7 +44,24 @@ export class WorldScene extends Phaser.Scene {
   private frameTime=0
   private victoryUntil=0
   constructor(private sim:Game){super({key:'World'})}
-  preload(){for(const [key,url] of Object.entries(SCENERY_URLS))this.load.image(`scenery-${key}`,url)}
+  private primeArt(){
+    this.art.beginRegion()
+    this.art.request(terrainAsset(this.sim.map.id))
+    for(const a of this.sim.party)if(a.character)this.art.request(humanAsset(a.character,a.key))
+    for(const a of this.sim.enemies)if(a.foe){this.art.request(assetRef('enemy',a.foe));if(a.foe==='inquisitor')for(const phase of [2,3])this.art.request(assetRef('enemy',`inquisitor-phase-${phase}`))}
+    for(const f of this.sim.mapFeatures){
+      if(f.kind==='npc'){const look=npcLook(f.id);if(look)this.art.request(humanAsset(look,f.id))}
+      else {const kind=f.icon??(f.kind==='loot'?f.item==='herb'?'herb':f.item==='ore'?'ore':'scroll':f.kind);for(let v=0;v<3;v++)this.art.request(variantAsset('features',kind,v))}
+    }
+    for(const kind of ['coin','scroll','clapper','drop'])this.art.request(variantAsset('features',kind))
+    for(const p of this.sim.map.props)if(this.staticProp(p.kind))this.art.request(variantAsset('props',p.kind,p.variant))
+    for(const id of EFFECT_IDS)this.art.request(assetRef('effects',id))
+  }
+  private staticProp(kind:string){return ['lamp','well','crate','shelf','bell','organ','lift','oathhall','wrappedbell','trainingrack','brazier','hospice','glassspire','vesselbed','lensbench'].includes(kind)}
+  preload(){
+    this.art=new SceneAssets(this);this.primeArt()
+    for(const [key,url] of Object.entries(SCENERY_URLS))this.load.image(`scenery-${key}`,url)
+  }
   create(){
     for(const key of Object.keys(SCENERY_URLS))if(this.textures.exists(`scenery-${key}`))this.textures.get(`scenery-${key}`).setFilter(Phaser.Textures.FilterMode.NEAREST)
     this.input.on('pointerdown',(p:Phaser.Input.Pointer)=>{if(p.button===0){audio.unlock();const v=p.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;this.sim.click(v)}})
@@ -50,6 +73,7 @@ export class WorldScene extends Phaser.Scene {
     this.glow=this.add.graphics().setDepth(2900)
     this.cameras.main.setRoundPixels(true)
     this.rebuild()
+    this.artRevision=this.art.revision
   }
   private makeGlow(){
     if(this.textures.exists('softlight'))return
@@ -58,6 +82,7 @@ export class WorldScene extends Phaser.Scene {
   }
   private store(key:string,source:HTMLCanvasElement){const t=this.textures.addCanvas(key,source)!;t.setFilter(Phaser.Textures.FilterMode.NEAREST);return t}
   private atlas(look:Look,id?:string){
+    const loaded=this.art.request(humanAsset(look,id));if(loaded)return loaded
     const person=id&&personFor(id)?.id,key=`person-${person??'custom'}-${look.classId}-${look.dye}-${look.skin}-${look.style}`
     if(!this.textures.exists(key)){
       const t=this.store(key,humanAtlas(look.classId,look.dye,look.skin,look.style,person||undefined))
@@ -66,9 +91,11 @@ export class WorldScene extends Phaser.Scene {
     return key
   }
   private getEnemy(a:Actor){
-    const key=`monster-${a.foe}`
+    const phase=a.foe==='inquisitor'?a.phase:1,id=phase>1?`${a.foe}-phase-${phase}`:a.foe!
+    const loaded=this.art.request(assetRef('enemy',id));if(loaded)return loaded
+    const key=`monster-${id}`
     if(!this.textures.exists(key)){
-      const {a:image,w,h}=enemyAtlas(a.foe!),t=this.store(key,image)
+      const {a:image,w,h}=enemyAtlas(a.foe!,phase),t=this.store(key,image)
       for(let dir=0;dir<2;dir++)for(let f=0;f<SPRITE_FRAMES;f++)t.add(dir*SPRITE_FRAMES+f,0,f*w,dir*h,w,h)
     }
     return key
@@ -77,24 +104,30 @@ export class WorldScene extends Phaser.Scene {
     const light=this.add.image(x,y,'softlight').setTint(tint).setScale(scale).setAlpha(alpha).setBlendMode(Phaser.BlendModes.ADD).setDepth(-2000)
     this.environment.push(light);return light
   }
-  private rebuild(){
+  private rebuild(preserveCamera=false){
+    const scroll={x:this.cameras.main.scrollX,y:this.cameras.main.scrollY}
+    this.primeArt()
     this.epochSeen=this.sim.epoch;this.follow=null
     for(const o of this.environment)o.destroy();this.environment=[];this.props.clear()
     for(const map of [this.actors,this.features,this.labels]){for(const o of map.values())o.destroy();map.clear()}
-    this.tweens.killAll();this.drawEvents=[];this.water=[]
+    this.tweens.killAll();for(const e of this.drawEvents)e.sprite?.destroy();this.drawEvents=[];this.water=[]
+    this.art.releaseUnused()
     const map=this.sim.map
-    const camera=this.cameras.main;camera.setBackgroundColor(map.id==='spire'||map.id==='bellvault'?0x131521:map.id==='capital'||map.id==='archive'?0x101e2a:0x233533)
+    const camera=this.cameras.main;camera.setBackgroundColor(['pilgrim','sanctuary'].includes(map.id)?0x263c45:map.id==='annex'?0x172a39:map.id==='spire'||map.id==='bellvault'?0x131521:map.id==='capital'||map.id==='archive'?0x101e2a:0x233533)
     camera.setBounds(0,0,map.w*TILE,map.h*TILE)
     const terrainSheet=this.textures.exists('scenery-terrain')?this.textures.get('scenery-terrain').getSourceImage() as HTMLImageElement:undefined
+    const groundKey=this.art.request(terrainAsset(map.id))
+    const regionSheet=groundKey?this.textures.get(groundKey).getSourceImage() as HTMLImageElement:undefined
     for(let y=0;y<map.h;y+=16)for(let x=0;x<map.w;x+=16){
-      const key=`ground-${map.id}-${x}-${y}`,w=Math.min(16,map.w-x),h=Math.min(16,map.h-y)
-      if(!this.textures.exists(key))this.store(key,groundTexture(map,x,y,w,h,terrainSheet))
+      const key=`ground-${map.id}-${regionSheet?'refined':'legacy'}-${x}-${y}`,w=Math.min(16,map.w-x),h=Math.min(16,map.h-y)
+      if(!this.textures.exists(key))this.store(key,groundTexture(map,x,y,w,h,terrainSheet,regionSheet))
       this.environment.push(this.add.image(x*TILE,y*TILE,key).setOrigin(0).setDepth(-2100))
     }
     for(const [i,p] of map.props.entries()){
       const painted=sceneryProp(p.kind,p.variant,map.id,i)
       const imported=painted&&this.textures.exists(`scenery-${painted.id}`)?painted:undefined
-      const key=imported?`scenery-${imported.id}`:`prop-${map.id}-${p.kind}-${p.variant}`
+      const refined=this.staticProp(p.kind)?this.art.request(variantAsset('props',p.kind,p.variant)):undefined
+      const key=imported?`scenery-${imported.id}`:refined??`prop-${map.id}-${p.kind}-${p.variant}`
       if(!this.textures.exists(key))this.store(key,propTexture(p.kind,p.variant,map.id))
       if(imported?.id==='cottage')this.environment.push(this.add.ellipse(p.x,p.y-2,112,21,0x18141d,.45).setDepth(-1955))
       if(imported&&(p.kind==='oak'||imported.id==='hollowOak'))this.environment.push(this.add.ellipse(p.x+1,p.y+1,imported.width*.74,10,0x15201e,.48).setDepth(-1955))
@@ -104,6 +137,11 @@ export class WorldScene extends Phaser.Scene {
         if(imported.shade)pic.setTint(imported.shade)
       }
       this.environment.push(pic);this.props.set(String(i),pic)
+      if(p.kind==='glassspire')this.light(p.x,p.y-42,p.variant===1?0xa3d7c9:0xf4d4a0,1.8,.35)
+      if(p.kind==='hospice'){this.light(p.x-37,p.y-44,0xf5db9e,1.3,.25);this.light(p.x+36,p.y-44,0xb4dac7,1.3,.22)}
+      if(p.kind==='lensbench')this.light(p.x,p.y-34,0xadd9cc,.8,.22)
+      if(p.kind==='brazier')this.light(p.x,p.y-18,0xffb57a,1.9,.50)
+      if(p.kind==='oathhall'){this.light(p.x-39,p.y-43,0xffb268,1.2,.30);this.light(p.x+35,p.y-43,0xffb268,1.2,.30)}
       if(p.kind==='lamp')this.light(p.x+6,p.y-19,0xffb268,1.24,.45)
       if(p.kind==='crystal')this.light(p.x,p.y-13,p.variant%2?0xbe86c3:0x8ddfc0,1,.42)
       if(p.kind==='bell')this.light(p.x,p.y-31,0xcba59b,3.5,.45)
@@ -111,13 +149,15 @@ export class WorldScene extends Phaser.Scene {
       if(p.kind==='shelf'||p.kind==='organ')this.light(p.x,p.y-10,0x6a9eab,1.5,.38)
       if(p.kind==='house'||p.kind==='balcony'){this.light(p.x-24,p.y-10,0xffb573,1.05,.23);this.light(p.x+26,p.y-10,0xffb573,.91,.26)}
     }
-    const rng=random(map.seed*1951);this.ambient=Array.from({length:map.id==='capital'?97:map.id==='pass'?63:43},()=>({x:rng()*1280,y:rng()*710,v:5+rng()*18,p:rng()}))
+    const rng=random(map.seed*1951);this.ambient=Array.from({length:map.id==='capital'?97:['pass','covenant','witness'].includes(map.id)?63:43},()=>({x:rng()*1280,y:rng()*710,v:5+rng()*18,p:rng()}))
     map.tiles.forEach((t,i)=>{if(t==='water'&&rng()<.34)this.water.push({x:(i%map.w+.15+rng()*.55)*TILE,y:(Math.floor(i/map.w)+.2+rng()*.62)*TILE})})
     this.updateActors()
     const p=this.sim.activeActor;camera.centerOn(p.x,p.y-16)
-    if(this.sim.save.settings.motion&&this.sim.epoch>1){camera.resetFX();camera.fadeIn(270,12,19,24)}
+    if(preserveCamera)camera.setScroll(scroll.x,scroll.y)
+    if(!preserveCamera&&this.sim.save.settings.motion&&this.sim.epoch>1){camera.resetFX();camera.fadeIn(270,12,19,24)}
   }
   private featureKey(name:string,variant=0){
+    const loaded=this.art.request(variantAsset('features',name,variant));if(loaded)return loaded
     const key=`feature-${name}-${variant}`
     if(!this.textures.exists(key))this.store(key,featureTexture(name,variant))
     return key
@@ -125,6 +165,7 @@ export class WorldScene extends Phaser.Scene {
   private sprite(a:Actor,key:string){
     let s=this.actors.get(a.key)
     if(!s){s=this.add.sprite(a.x,a.y,key,0).setOrigin(.5,1);this.actors.set(a.key,s)}
+    else if(s.texture.key!==key)s.setTexture(key,0)
     return s
   }
   private updateActors(){
@@ -152,7 +193,7 @@ export class WorldScene extends Phaser.Scene {
       needed.add(f.id)
       const look=f.kind==='npc'?npcLook(f.id):undefined
       const type=f.icon??(f.kind==='loot'?f.item==='herb'?'herb':f.item==='ore'?'ore':'scroll':f.kind)
-      const variant=f.kind==='exit'?this.sim.unlocked(f)?0:1:f.kind==='rune'?f.id==='tide'?1:f.id==='thorn'?2:0:type==='wheel'&&this.sim.save.flags[f.id]?1:0
+      const variant=type==='sourceDial'?Math.max(0,RELAY_SOURCES.indexOf(String(this.sim.save.flags['relay-source']) as typeof RELAY_SOURCES[number])):type==='returnDial'?Math.max(0,RELAY_RETURNS.indexOf(String(this.sim.save.flags['relay-return']) as typeof RELAY_RETURNS[number])):type==='pump'?Number(this.sim.save.flags['echo:manual-pump']===true):f.kind==='exit'?this.sim.unlocked(f)?0:1:f.kind==='rune'?f.id==='tide'?1:f.id==='thorn'?2:0:type==='wheel'&&this.sim.save.flags[f.id]?1:0
       const key=look?this.atlas(look,personaId(f.id)):this.featureKey(type,variant)
       let pic=this.features.get(f.id)
       if(!pic){pic=this.add.image(f.x,f.y+(look?FOOT_PAD:7),key,look?0:undefined).setOrigin(.5,1).setDepth(f.y+.06);this.features.set(f.id,pic)}
@@ -180,6 +221,17 @@ export class WorldScene extends Phaser.Scene {
       const g=this.glow,x=26*16,y=21*16
       g.fillStyle(0x162634,.78).fillRect(x,y-16,112,18);g.lineStyle(2,0x90bbbe,.82).lineBetween(x,y-3,x+112,y-3)
       for(let i=0;i<=14;i++){const xx=x+i*8;g.fillStyle(i%2?0x738f96:0x3a5765,.9).fillRect(xx,y-23,3,26);g.fillStyle(0xc1956c,.71).fillRect(xx,y-23,3,2)}
+    }
+    if(this.sim.map.id==='annex'&&!this.sim.gate){
+      const g=this.glow,x=24*16,y=25*16
+      g.fillStyle(0x253c4b,.92).fillRect(x,y-4,11*16,8)
+      for(let i=0;i<22;i++){g.fillStyle(i%2?0x748d98:0xb2c3b4,1).fillRect(x+i*8,y-20,3,24);g.fillStyle(0xc6ab79,1).fillRect(x+i*8,y-21,3,2)}
+      g.fillStyle(0x4c6f75,1).fillRect(x+72,y-17,32,8);g.fillStyle(0xdfc595,1).fillRect(x+84,y-16,6,6)
+    }
+    if(this.sim.map.id==='witness'&&!this.sim.gate){
+      const g=this.glow,x=19*16,y=28*16
+      g.fillStyle(0x263243,.88).fillRect(x,y-4,14*16,8)
+      for(let i=0;i<28;i++){g.fillStyle(i%2?0x627585:0x98a9b0,.92).fillRect(x+i*8,y-17,3,23);g.fillStyle(0xc3a58a,1).fillRect(x+i*8,y-18,3,2)}
     }
     if(this.sim.map.id==='spire'&&!this.sim.gate){
       const g=this.glow;g.lineStyle(2,0x78c5c0,.77);for(let i=0;i<7;i++)g.lineBetween(600+i*2,318,600+i*2,400);g.fillStyle(0x47878f,.2).fillRect(600,317,13,83)
@@ -251,10 +303,10 @@ export class WorldScene extends Phaser.Scene {
     }
     if(s){
       const k=this.frameTime/1000,c=particleColors[map.id],v=camera.worldView,gx=this.foreground
-      for(const m of this.ambient){const nx=((m.x+m.v*k*.47)%Math.max(v.width,1))+v.x,ny=((m.y+(map.id==='pass'?m.v:k%2)*k*.86)%Math.max(v.height,1))+v.y
+      for(const m of this.ambient){const nx=((m.x+m.v*k*.47)%Math.max(v.width,1))+v.x,ny=((m.y+(['pass','covenant','witness'].includes(map.id)?m.v:k%2)*k*.86)%Math.max(v.height,1))+v.y
         const alpha=.15+Math.sin(k*2+m.p*23)**2*.36
         if(map.id==='capital'){const ry=v.y+(m.y+k*m.v*5.3)%Math.max(v.height,1), rx=v.x+(m.x+k*m.v*1.4)%Math.max(v.width,1);gx.lineStyle(1,c,m.p*.19+.055).lineBetween(rx,ry,rx-2-m.p*3,ry+6+m.p*9);if(m.p>.84)g.lineStyle(1,0xb1b9c0,.20).strokeEllipse(rx-2,ry+7,6+2*Math.sin(k*6+m.p),3)}
-        else if(map.id==='pass')gx.fillStyle(c,alpha).fillRect(Math.floor(nx),Math.floor(ny),m.p>.7?2:1,1)
+        else if(['pass','covenant','witness'].includes(map.id))gx.fillStyle(c,alpha).fillRect(Math.floor(nx),Math.floor(ny),m.p>.7?2:1,1)
         else if(map.id==='road'&&m.p>.77)gx.lineStyle(1,c,.18).lineBetween(nx,ny,nx-2,ny+7)
         else gx.fillStyle(c,alpha).fillRect(Math.round(nx),Math.round(ny),m.p>.84?2:1,map.id==='forest'&&m.p>.65?2:1)
       }
@@ -272,12 +324,20 @@ export class WorldScene extends Phaser.Scene {
         if(this.environment.length%30===0)this.environment=this.environment.filter(o=>!!o.scene)
         continue
       }
-      this.drawEvents.push({...e,born:t,duration:e.kind==='level'?860:e.kind==='death'?650:e.kind==='slash'?275:435})
+      const id=e.skillId?SKILL_EFFECTS[e.skillId]:e.kind==='slash'?'slash':e.kind==='heal'?'heal':e.kind==='impact'?'impact':undefined
+      const key=id&&this.art.request(assetRef('effects',id))
+      const sprite=key&&this.drawEvents.filter(e=>e.sprite).length<48?this.add.sprite(Math.round(e.x),Math.round(e.y-13),key,0).setDepth(3050):undefined
+      if(sprite){
+        if(id==='slash'||id==='arrow')sprite.setRotation(e.angle??0)
+        sprite.setScale(e.kind==='burst'?Math.min(1.6,Math.max(.65,(e.size??32)/32)):.8)
+      }
+      this.drawEvents.push({...e,born:t,sprite,duration:e.kind==='level'?860:e.kind==='death'?650:e.kind==='slash'?275:435})
       if(e.heavy&&motion&&e.kind!=='hit')this.cameras.main.shake(105,.003)
     }
-    this.drawEvents=this.drawEvents.filter(e=>e.born+e.duration>t)
+    this.drawEvents=this.drawEvents.filter(e=>{if(e.born+e.duration>t)return true;e.sprite?.destroy();return false})
     for(const e of this.drawEvents){
       const f=(t-e.born)/e.duration,k=1-f,c=color(e.color),z=e.size??21,x=e.x,y=e.y-8, angle=e.angle??0, v=e.variation??0
+      if(e.sprite){e.sprite.setFrame(motion?Math.min(7,Math.floor(f*8)):3).setAlpha(k>.3?1:k/.3);continue}
       if(e.kind==='slash'){
         const a0=angle-.99+f*.45,a1=angle+.97+f*.60,r=z*(.65+.35*f)
         g.lineStyle(8-f*4,c,k*.22).beginPath().arc(x,y,r,a0-.12,a1+.2).strokePath()
@@ -306,15 +366,25 @@ export class WorldScene extends Phaser.Scene {
     this.frameTime+=Math.min(delta,80)
     this.sim.advance(delta)
     if(this.epochSeen!==this.sim.epoch)this.rebuild()
+    else if(this.artRevision!==this.art.revision&&!this.load.isLoading())this.rebuild(true)
+    if(!this.load.isLoading())this.artRevision=this.art.revision
     this.updateActors();this.scenery.clear();this.underlay.clear();this.glow.clear();this.foreground.clear()
     const guide=this.sim.guidance();this.updateFeatures(guide);this.groundFx(guide);this.effects()
+    this.art.flush()
+    // Canopies and tall architecture fade only where they overlap a living party member.
+    for(const [i,p] of this.sim.map.props.entries()){
+      if(!['oak','pine','house','wardhall','balcony','arch','oathhall','hospice','glassspire'].includes(p.kind))continue
+      const pic=this.props.get(String(i));if(!pic)continue
+      const occluded=this.sim.party.some(a=>this.sim.health(a)>0&&Math.abs(a.x-pic.x)<pic.displayWidth*.4&&a.y<pic.y-7&&a.y>pic.y-pic.displayHeight+8)
+      const alpha=occluded?.38:1;if(pic.alpha!==alpha)pic.setAlpha(alpha)
+    }
     const sim=this.sim,map=sim.save.region,a=sim.activeActor
-    const theme:Theme=sim.panel==='over'?'defeat':this.frameTime<this.victoryUntil?'victory':sim.dialog?'story':sim.bossSeen&&sim.boss?sim.boss.foe==='hollow'?'lastwatch':'boss':sim.enemies.some(e=>e.threat===a)?'combat':map==='pass'?'forest':map
+    const theme:Theme=sim.panel==='over'?'defeat':this.frameTime<this.victoryUntil?'victory':sim.dialog?'story':sim.bossSeen&&sim.boss?sim.boss.foe==='hollow'?'lastwatch':sim.boss.foe==='inquisitor'?'mercyclause':'boss':sim.enemies.some(e=>e.threat===a)?'combat':map==='pass'?'forest':map
     audio.use(theme)
   }
 }
 export function mountWorld(parent:HTMLElement,sim:Game){
-  const size=()=>{const d=parent.getBoundingClientRect(),factor=d.width<840?1.65:Math.min(2.7,Math.max(1.9,d.width/640));return {width:Math.max(150,Math.round(d.width/factor)),height:Math.max(150,Math.round(d.height/factor))}}
+  const size=()=>{const d=parent.getBoundingClientRect(),factor=d.width<1500?2:3;return {width:Math.max(150,Math.round(d.width/factor)),height:Math.max(150,Math.round(d.height/factor))}}
   const game=new Phaser.Game({type:Phaser.AUTO,parent,...size(),backgroundColor:'#152126',pixelArt:true,roundPixels:true,
     scale:{mode:Phaser.Scale.NONE},render:{antialias:false,roundPixels:true,powerPreference:'low-power'},input:{keyboard:false,gamepad:false},
     audio:{noAudio:true},fps:{target:60},banner:false,scene:[new WorldScene(sim)]})

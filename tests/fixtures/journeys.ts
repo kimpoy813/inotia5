@@ -20,6 +20,7 @@ export function legacyEnding(id:ClassId,decision?:'hidden'|'warned',region:Regio
   return s
 }
 export function advanceTo(s:Save,last:number){
+  if(last>26)throw new Error('Legacy fixture helper stops at q26; chapter ownership is not a numeric range after 1.5.0.')
   for(const q of QUEST_LIST)if(q.category==='Main'&&Number(q.id.slice(1))<=last)s.quests[q.id]={state:'done',progress:q.objectives.map(o=>o.count)}
   const next=QUEST_LIST.find(q=>q.id===`q${last+1}`)
   if(next){s.quests[next.id]={state:'active',progress:next.objectives.map(()=>0)};s.tracked=next.id}

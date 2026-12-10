@@ -1,16 +1,22 @@
+import { SUPPORT_QUESTS } from '../data/chapterSupplies'
+import { AFTERMATH_QUESTS, RECALL_OPENING, chapterComplete, recallRecorded, restoreAftermathEntries, restoreAftermathState } from '../data/aftermath'
+import { LYRA_REFUSAL, RELAY_RETURNS, RELAY_SOURCES, RETURN_LABELS, SOURCE_LABELS, TESTAMENT_ART, restoreTestamentState, sanctuaryRoute, testamentAccountable, testamentCare } from '../data/chapterFour'
+import { VERDICTS, chapterFiveReady, type Verdict } from '../data/chapterFive'
+import { COVENANT_ORDER_LINES } from '../data/chapterThree'
+import { lore } from '../data/continuity'
 import { COMPANIONS, ROLES } from '../data/classes'
 import { BELL_REVELATION, BELL_VISION, ECHO_BY_ID, personaId, personFor, type StoryLine } from '../data/chronicle'
 import { ENEMIES, type EnemyDef, type EnemyId } from '../data/enemies'
 import { ITEMS } from '../data/items'
 import { MAPS, VILLAGE_START, type Feature, type Spawn } from '../data/maps'
-import { NPC_TEXT, QUEST_LIST, QUESTS, restoreChapterEntry } from '../data/quests'
+import { NPC_TEXT, QUEST_LIST, QUESTS, restoreChapterEntry, restoreNorthernEntry, restoreTestamentEntry } from '../data/quests'
 import { add, countItem, craft, enhance, equip, remove, trade, unequip } from './inventory'
 import { distance, open, pathfind, safePoint, sight, slide, vector } from './navigation'
 import { BOSS_RULES, angularDistance, casts, closestInLane, inTelegraph, isBoss, rayAngles, retreatFrom, withinArena, type Telegraph } from './patterns'
 import { clamp, damage, gainXp, makeCompanion, statsOf } from './progression'
 import type { Attribute, Character, CompanionId, DropRecord, Facing, Mode, Point, Quest, QuestEvent, RegionId, Save, Settings, Skill, Slot, StatusId, StatusSpec } from './types'
 
-export type Panel = 'inventory'|'character'|'skills'|'party'|'journal'|'map'|'shop'|'forge'|'settings'|'pause'|'help'|'over'
+export type Panel = 'inventory'|'character'|'skills'|'party'|'journal'|'map'|'shop'|'forge'|'settings'|'pause'|'help'|'over'|'shortcuts'
 export type ActorKey = 'hero'|CompanionId
 export type Focus = { label: string; action: string; x: number; y: number; key: string; feature?: Feature; drop?: DropRecord }
 export type Choice = { label: string; run: () => void }
@@ -26,9 +32,9 @@ export type Actor = Point & {
 }
 export type Projectile = Point & { key:number; owner:Actor; skill?:Skill; dir:Point; time:number; speed:number; power:number; hits:Set<string>; color:string; rank:number; ailment?:StatusSpec }
 export type Trap = Point & { key:number; owner:Actor; skill:Skill; rank:number; expiry:number; ready:number }
-export type Visual = Point & { kind:'slash'|'burst'|'cast'|'hit'|'heal'|'text'|'death'|'loot'|'level'|'step'|'impact'; color:string; size?:number; angle?:number; text?:string; sound?:string; heavy?:boolean; variation?:number }
-export type Toast = { id:number; text:string; kind:'info'|'good'|'bad'; until:number }
-const NAMES:Record<string,string>={tarek:'Captain Tarek',lyra:'Lyra',seris:'Seris',guard:'Wounded Sentinel',corin:'Corin',mara:'Mara',ellan:'Ellan',bess:'Bess',ruin:'The Oath Gate','oath-door':'The Spire','inscription':'Weathered Inscription',veilstone:'Fractured Waystone',mira:'Mira',gatekeeper:'Crown Gatekeeper',ren:'Provisioner Ren','forge-city':'Smith Kera','census-stone':'The Census of the Living','sealing-press':'The Sealing Press','bell-altar':'The Altar of the Last Bell'}
+export type Visual = Point & { kind:'slash'|'burst'|'cast'|'hit'|'heal'|'text'|'death'|'loot'|'level'|'step'|'impact'; color:string; size?:number; angle?:number; text?:string; sound?:string; heavy?:boolean; variation?:number; skillId?:string }
+export type Toast = { id:number; text:string; kind:'info'|'good'|'bad'; until:number; scope?:'boss'|'quest' }
+const NAMES:Record<string,string>={chronicle:'Your Chronicle',tarek:'Captain Tarek',lyra:'Lyra',seris:'Seris',guard:'Wounded Sentinel',corin:'Corin',mara:'Mara',ellan:'Ellan',bess:'Bess',ruin:'The Oath Gate','oath-door':'The Spire','inscription':'Weathered Inscription',veilstone:'Fractured Waystone',mira:'Mira',gatekeeper:'Crown Gatekeeper',ren:'Provisioner Ren','forge-city':'Smith Kera','census-stone':'The Census of the Living','sealing-press':'The Sealing Press','bell-altar':'The Altar of the Last Bell'}
 const CAPTIONS:Record<string,string>={tarek:'The Fallen Commander',lyra:'The Wandering Healer',seris:'The Lost Guardian',mara:'Lumenford Blacksmith',corin:'Lumenford Merchant',guard:'The Lost Patrol',bess:'Keeper of the Lanterns',ellan:'Lumenford Villager'}
 const RUNES=['ember','tide','thorn']
 const HARMFUL:StatusId[]=['poison','burn','bleed','stun','slow','silence','sunder','root']
@@ -52,9 +58,11 @@ export class Game {
   harvested=new Set<string>()
   epoch=0
   hidden=false
+  inputEpoch=0
+  private touchCombat=false
   bossSeen=false
   runeIndex=0
-  chapterSignal:1|2|false=false
+  chapterSignal:1|2|3|4|5|false=false
   enteredAt=0
   onPersist:(s:Save)=>Promise<boolean>
   private callbacks=new Set<()=>void>()
@@ -70,7 +78,20 @@ export class Game {
   constructor(public save:Save,onSave:(s:Save)=>Promise<boolean>=async()=>true, private random:()=>number=Math.random) {
     this.onPersist=onSave
     restoreChapterEntry(save)
+    restoreNorthernEntry(save)
+    restoreTestamentEntry(save)
+    restoreAftermathEntries(save)
+    restoreAftermathState(save)
+    restoreTestamentState(save)
     this.loadMap(save.region,{x:save.x,y:save.y},true)
+    // Mandatory postscript records are unsellable/unconsumable. Recover an interrupted
+    // award, but never duplicate a full-bag reward left on any earlier map.
+    let recovered=false
+    for(const q of AFTERMATH_QUESTS)if(q.prize&&save.quests[q.id]?.state==='done'&&!countItem(save.bag,q.prize)&&!Object.values(save.drops).some(drops=>drops?.some(d=>d.stack?.id===q.prize))){
+      if(!add(save.bag,q.prize))this.loot(q.prize,1,this.activeActor)
+      recovered=true
+    }
+    if(recovered)void this.persist()
     if(!this.activeActor.character!.hp) {
       const living=this.party.find(a=>this.health(a)>0);if(living)this.save.controlled=living.key as ActorKey;else this.panel='over'
     }
@@ -79,7 +100,7 @@ export class Game {
   snapshot=()=>this.revision
   refresh(){this.revision++;for(const cb of this.callbacks)cb()}
   get map(){return MAPS[this.save.region]}
-  get gate(){return this.map.id==='archive'?this.save.flags['water-gates']===true:this.save.flags.gate===true}
+  get gate(){return this.map.id==='annex'?this.save.flags['annex-gate']===true:this.map.id==='witness'?this.save.flags['witness-gate']===true:this.map.id==='archive'?this.save.flags['water-gates']===true:this.map.id==='siege-citadel'?this.save.quests.q32?.state==='done':this.map.id==='crown-prison'?this.save.quests.q33?.state==='done':this.save.flags.gate===true}
   get entry(){return this.save.flags.decision==='warned'?'warned':'hidden'}
   get activeActor(){return this.party.find(a=>a.key===this.save.controlled)??this.party[0]}
   get actor(){return this.activeActor.character!}
@@ -106,6 +127,7 @@ export class Game {
     })
   }
   private loadMap(region:RegionId,point:Point,initial=false) {
+    this.resetInput()
     const prior=this.save.region
     this.save.region=region
     const p=safePoint(this.map,point,this.gate);this.save.x=p.x;this.save.y=p.y
@@ -113,29 +135,30 @@ export class Game {
     this.syncParty(true,p)
     for(const spawn of this.map.spawns) {
       const id=spawn.id
-      if(id==='omen'||(spawn.entry&&spawn.entry!==this.entry))continue
+      if(id==='omen'||!this.onRoute(spawn)||(spawn.needs&&!this.save.quests[spawn.needs]&&!this.save.flags[spawn.needs]))continue
       if(isBoss(id)&&this.save.flags[BOSS_RULES[id].cleared]) {
         const item=BOSS_RULES[id].prize, q=id==='warden'?this.save.quests.q10:this.save.quests.q15, i=id==='warden'?1:2
-        if(q?.state!=='done'&&!q?.progress[i]&&!this.drops.some(d=>d.stack?.id===item)&&!countItem(this.save.bag,item))this.loot(item,1,spawn)
+        if(item&&q?.state!=='done'&&!q?.progress[i]&&!this.drops.some(d=>d.stack?.id===item)&&!countItem(this.save.bag,item))this.loot(item,1,spawn)
       }else if(id!=='archiveHusk'||!this.save.flags['husk-cleared'])this.spawn(spawn)
     }
+    if(region==='refugee-road')this.save.flags['c5-entered']=true
     this.epoch++;this.enteredAt=this.time;this.mark('visit',region,1)
     if(!initial&&region!==prior)void this.persist()
   }
   private spawn(s:Spawn,summoned=false){const e=this.makeActor(s.key,safePoint(this.map,s,this.gate),undefined,s.id);e.summoned=summoned;this.enemies.push(e);return e}
   private render(v:Visual){this.visuals.push(v);if(this.visuals.length>200)this.visuals.shift()}
   consumeVisuals(){return this.visuals.splice(0)}
-  toast(text:string,kind:Toast['kind']='info') {this.toasts=[...this.toasts.slice(-3),{text,kind,id:++this.seed,until:this.time+3900}];this.refresh()}
+  toast(text:string,kind:Toast['kind']='info',scope?:Toast['scope']) {this.toasts=[...this.toasts.slice(-3),{text,kind,scope,id:++this.seed,until:this.time+3900}];this.refresh()}
   async persist(manual=false){this.save.x=this.activeActor?.x??this.save.x;this.save.y=this.activeActor?.y??this.save.y;const ok=await this.onPersist(this.save);if(manual)this.toast(ok?'Journey saved':'Unable to write this save',ok?'good':'bad');return ok}
   visibility(hidden:boolean){this.hidden=hidden;this.resetInput();if(hidden)void this.persist()}
-  resetInput(){this.keyboard={x:0,y:0};this.stick={x:0,y:0}}
-  setKeyboard(x:number,y:number){this.keyboard={x,y}}
-  setStick(x:number,y:number){this.stick={x,y}}
+  resetInput(){this.keyboard={x:0,y:0};this.stick={x:0,y:0};this.inputEpoch++;if(this.touchCombat)this.clearOrder()}
+  setKeyboard(x:number,y:number){this.keyboard=this.blocked?{x:0,y:0}:{x:Number.isFinite(x)?x:0,y:Number.isFinite(y)?y:0}}
+  setStick(x:number,y:number){this.stick=this.blocked?{x:0,y:0}:{x:Number.isFinite(x)?x:0,y:Number.isFinite(y)?y:0}}
   setPanel(panel:Panel|null){this.panel=panel;this.resetInput();this.refresh()}
   toggle(panel:Panel){if(this.panel==='over')return;if(this.dialog){this.dismiss();return}this.setPanel(this.panel===panel?null:panel)}
   escape(){if(this.dialog){this.dismiss();return}if(this.panel==='over')return;this.setPanel(this.panel?null:'pause')}
   settings(change:Settings){this.save.settings={...change};this.refresh();void this.persist()}
-  private clearOrder(){this.auto=false;this.route=[];this.destination=null;this.pendingFocus=null}
+  private clearOrder(){this.auto=false;this.touchCombat=false;this.route=[];this.destination=null;this.pendingFocus=null}
   private face(a:Actor,v:Point){if(!v.x&&!v.y)return;a.aim=v;a.facing=Math.abs(v.x)>Math.abs(v.y)?v.x<0?'west':'east':v.y>0?'south':'north'}
   private stepActor(a:Actor,v:Point,speed:number,dt:number,face=true){
     if (!v.x&&!v.y || a.effects.root || a.effects.stun) {a.moving=false;return}
@@ -166,6 +189,18 @@ export class Game {
     if(preferred&&this.health(preferred)>0&&this.ranges(a,preferred,range))return preferred
     if(a===this.activeActor&&this.target)return this.ranges(a,this.target,range)?this.target:undefined
     return this.enemies.filter(e=>this.health(e)>0&&this.ranges(a,e,range)).sort((p,q)=>distance(a,p)-distance(a,q))[0]
+  }
+  /** The same context drives both the mobile label and its action. A living,
+   * visible selected combat target takes precedence over a nearby interaction. */
+  get contextualFocus(){
+    const target=this.target
+    return target&&this.ranges(this.activeActor,target,190)?undefined:this.nearest()
+  }
+  contextAction(){
+    if(this.blocked)return
+    if(this.contextualFocus){this.interact();return}
+    if(this.target&&!this.ranges(this.activeActor,this.target,190))this.selected=null
+    this.basicOrder();this.touchCombat=this.auto
   }
   basicOrder(){
     if(this.blocked)return
@@ -216,10 +251,10 @@ export class Game {
     if(targetRequired||s.kind==='burst'||s.kind==='trap')delete a.effects.veil
     const color=s.color, variation=Number(s.id.at(-1))||1, point=enemy??a
     switch(s.kind) {
-      case 'bolt':this.fire(a,point,s.power,color,s,rank);this.render({x:a.x,y:a.y,kind:'cast',color,angle:Math.atan2(a.aim.y,a.aim.x),sound:s.sound,variation});break
+      case 'bolt':this.fire(a,point,s.power,color,s,rank);this.render({x:a.x,y:a.y,kind:'cast',color,angle:Math.atan2(a.aim.y,a.aim.x),skillId:s.id,sound:s.sound,variation});break
       case 'strike':{
         const list=s.radius?this.enemies.filter(b=>this.health(b)>0&&this.ranges(a,b,s.radius)&&(!s.cone||((b.x-a.x)*a.aim.x+(b.y-a.y)*a.aim.y)>=-7)):[enemy!]
-        this.render({x:a.x,y:a.y,kind:'slash',color,angle:Math.atan2(a.aim.y,a.aim.x),size:s.radius||s.range,sound:s.sound,variation})
+        this.render({x:a.x,y:a.y,kind:'slash',color,angle:Math.atan2(a.aim.y,a.aim.x),size:s.radius||s.range,skillId:s.id,sound:s.sound,variation})
         for(const b of list)this.skillHit(a,b,s,rank,s.range+9)
         break
       }
@@ -227,19 +262,19 @@ export class Game {
       case 'drain':{
         const n=this.strike(a,enemy!,s.power*(1+(rank-1)*.24),!!s.magic)
         if(s.focus)c.mp=Math.min(statsOf(this.save,c).maxMp,c.mp+18+(rank-1)*5);else this.heal(a,Math.round(n*1.1))
-        this.render({x:point.x,y:point.y,kind:'burst',color,size:23,sound:s.sound,variation});break
+        this.render({x:point.x,y:point.y,kind:'burst',color,size:23,skillId:s.id,sound:s.sound,variation});break
       }
       case 'dash':{
         a.inv=this.time+380
         if(a===this.activeActor)this.clearOrder()
-        this.render({x:a.x,y:a.y,kind:'slash',color,angle:Math.atan2(a.aim.y,a.aim.x),size:33,sound:s.sound})
+        this.render({x:a.x,y:a.y,kind:'slash',color,angle:Math.atan2(a.aim.y,a.aim.x),size:33,skillId:s.id,sound:s.sound})
         const d=enemy?Math.max(0,distance(a,enemy)-12):s.range
         if(d>4){a.roll={dir:{...a.aim},speed:d/.21,until:this.time+214}}
         if(enemy)this.pendingHits.push({time:this.time+207,run:()=>{if(this.health(a)>0&&this.health(enemy)>0&&this.ranges(a,enemy,29))this.skillHit(a,enemy,s,rank,33)}})
         if(s.self)this.apply(a,s.self,a,rank)
         break
       }
-      case 'trap':this.traps.push({key:++this.seed,x:a.x,y:a.y,owner:a,skill:s,rank,ready:this.time+300,expiry:this.time+18000});this.render({x:a.x,y:a.y,kind:'cast',color,sound:s.sound,variation,size:18});break
+      case 'trap':this.traps.push({key:++this.seed,x:a.x,y:a.y,owner:a,skill:s,rank,ready:this.time+300,expiry:this.time+18000});this.render({x:a.x,y:a.y,kind:'cast',color,skillId:s.id,sound:s.sound,variation,size:18});break
       case 'ward':case 'heal':case 'purge':{
         const recipients=s.radius?allies:s.kind==='heal'?[best]:[a]
         for(const b of recipients){
@@ -247,13 +282,13 @@ export class Game {
           if(s.kind!=='ward')this.heal(b,Math.round(statsOf(this.save,c).healing*s.power*(1+(rank-1)*.24)))
           if(s.self)this.apply(b,s.self,a,rank)
         }
-        this.render({x:a.x,y:a.y,kind:'burst',color,size:s.radius?Math.min(54,s.radius):24,sound:s.sound,variation});break
+        this.render({x:a.x,y:a.y,kind:'burst',color,size:s.radius?Math.min(54,s.radius):24,skillId:s.id,sound:s.sound,variation});break
       }
     }
     return null
   }
   private burst(a:Actor,point:Point,s:Skill,rank:number) {
-    this.render({x:point.x,y:point.y,kind:'burst',color:s.color,size:s.radius,sound:s.sound,heavy:s.power>=2.5,variation:Number(s.id.at(-1))})
+    this.render({x:point.x,y:point.y,kind:'burst',color:s.color,size:s.radius,skillId:s.id,sound:s.sound,heavy:s.power>=2.5,variation:Number(s.id.at(-1))})
     for(const b of this.enemies)if(this.health(b)>0&&this.ranges(b,point,s.radius)&&sight(this.map,a,b,this.gate))this.skillHit(a,b,s,rank,s.range+s.radius+12)
   }
   private skillHit(a:Actor,b:Actor,s:Skill,rank:number,limit:number) {
@@ -323,7 +358,7 @@ export class Game {
     if(basic&&this.random()>d.accuracy){this.render({x:b.x,y:b.y,kind:'text',color:'#c6c5b8',text:'MISS'});return 0}
     const attack=(magic?d.magical:d.physical)*(1+(a.effects.might?.strength??0))*(b.vulnerable>this.time?1.32:1)
     const defense=(magic?e.resist:e.armor)*(1-(b.effects.sunder?.strength??0))
-    const braced=b.foe==='bailiff'&&b.warning?.pattern==='sweep'&&angularDistance(b.warning.angle,Math.atan2(a.y-b.y,a.x-b.x))<1.17
+    const braced=(b.foe==='bailiff'||b.foe==='prismGuard')&&b.warning?.pattern==='sweep'&&angularDistance(b.warning.angle,Math.atan2(a.y-b.y,a.x-b.x))<1.17
     if(braced)this.render({x:b.x,y:b.y,kind:'text',color:'#f2bf83',text:'GUARD'})
     return this.deal(b,damage(attack,power*(braced?(magic ? .65 : .36):1),defense,{variance:.92+this.random()*.16,crit,critPower:d.critPower,resistance:magic?e.resist*.004:0}),crit?'#ffe098':'#fff2d7',crit,a)
   }
@@ -372,7 +407,7 @@ export class Game {
         this.save.flags[BOSS_RULES[a.foe].cleared]=true
         this.projectiles=this.projectiles.filter(p=>!p.owner.foe)
         for(const summon of this.enemies)if(summon.summoned&&summon.hp>0){summon.hp=0;summon.deadAt=this.time;summon.state='dead';summon.warning=undefined}
-        this.toast(a.foe==='warden'?'Warden felled · Recover the Oath Shard':'The watch is over · Recover the Last Bell Clapper','good');void this.persist()
+        this.toast(a.foe==='inquisitor'?'The vessel seat is unclaimed · Open the patients’ manual release':a.foe==='executioner'?'The commission ends · Examine the unbinding brazier':a.foe==='c5-crown-marshal'?'The marshal yields · Recover the disposition ledger':a.foe==='warden'?'Warden felled · Recover the Oath Shard':'The watch is over · Recover the Last Bell Clapper','good');void this.persist()
       }
     }else if(a===this.activeActor){
       const next=this.party.find(p=>p!==a&&this.health(p)>0);if(next){this.control(next.key as ActorKey);this.toast(`${a.key==='hero'?this.save.name:COMPANIONS[a.key as CompanionId].name} is down`,'bad')}
@@ -380,13 +415,13 @@ export class Game {
     }
   }
   private discover(a:Actor){if(a.foe&&!a.summoned)this.save.flags[`seen:${a.foe}`]=true}
-  private bossIntro(a:Actor){if(!isBoss(a.foe))return;this.bossSeen=true;this.toast(BOSS_RULES[a.foe].intro,'bad');this.render({x:a.x,y:a.y,kind:'cast',color:ENEMIES[a.foe].color,size:40,sound:a.foe==='hollow'?'bell':'boss'})}
+  private bossIntro(a:Actor){if(!isBoss(a.foe))return;this.bossSeen=true;this.toast(BOSS_RULES[a.foe].intro,'bad','boss');this.render({x:a.x,y:a.y,kind:'cast',color:ENEMIES[a.foe].color,size:40,sound:a.foe==='hollow'?'bell':'boss'})}
   private checkPhase(a:Actor,id:keyof typeof BOSS_RULES) {
     const rules=BOSS_RULES[id],fraction=a.hp/ENEMIES[id].hp, next=fraction<=rules.thresholds[1]?3:fraction<=rules.thresholds[0]?2:1
     if(next<=a.phase)return
     a.phase=next;a.pattern=0;a.state='recovery';a.recovery=this.time+710;a.warning=undefined;delete a.effects.stun
     this.render({x:a.x,y:a.y,kind:'burst',color:next===2?'#efbd78':'#ef8a9c',size:77,heavy:true,sound:id==='hollow'?'bell':'boss'})
-    this.toast(`Phase ${next===2?'II':'III'} · ${rules.phases[next-2]}`,'bad')
+    this.toast(`Phase ${next===2?'II':'III'} · ${rules.phases[next-2]}`,'bad','boss')
     this.reinforcements(a,next===2?1:2)
   }
   private reinforcements(a:Actor,num:number){
@@ -530,7 +565,17 @@ export class Game {
     a.moving=false
     const input=vector(this.keyboard.x+this.stick.x,this.keyboard.y+this.stick.y)
     if(a.roll){ if(this.time<a.roll.until)this.stepActor(a,a.roll.dir,a.roll.speed,dt);else a.roll=undefined }
-    else if(input.x||input.y){this.clearOrder();this.stepActor(a,input,stats.speed,dt)}
+    else if(input.x||input.y){
+      // A deliberate touch attack may coexist with a held movement pointer.
+      // Desktop/manual movement still cancels chase orders as before. No cooldown,
+      // hit geometry, movement speed or damage scheduling is changed here.
+      const combat=this.touchCombat&&this.auto
+      if(!combat)this.clearOrder()
+      else {this.route=[];this.destination=null;this.pendingFocus=null}
+      this.stepActor(a,input,stats.speed,dt)
+      const target=this.target
+      if(combat&&target&&this.ranges(a,target,role.range+(isBoss(target.foe)?9:0)))this.basic(a,target)
+    }
     else if(this.auto){
       const t=this.target
       if(!t)this.clearOrder()
@@ -640,16 +685,20 @@ export class Game {
     this.syncParty();this.refresh();void this.persist()
   }
   private startQuest(q:Quest){
+    if(q.id==='q29'&&!chapterFiveReady(this.save)){this.toast('Chapter V requires the completed I–IV records, the recall and a settled testament custody.','bad');return}
     if(this.save.quests[q.id]||q.after&&this.save.quests[q.after]?.state!=='done')return false
     this.save.quests[q.id]={state:'active',progress:q.objectives.map(()=>0)}
     if(q.category==='Main')this.save.tracked=q.id
+    // Optional encounters appear when their work is accepted, even without leaving
+    // the current map. Existing encounter permissions/spawn keys are untouched.
+    if(SUPPORT_QUESTS.some(side=>side.id===q.id))for(const spawn of this.map.spawns)if(spawn.needs===q.id&&this.onRoute(spawn)&&!this.enemies.some(a=>a.key===spawn.key))this.spawn(spawn)
     for(const ob of q.objectives){
       if(ob.event==='collect'&&ob.target)this.mark('collect',ob.target,countItem(this.save.bag,ob.target),false,q.id)
       if(ob.event==='recruit'&&this.save.companions[ob.target as CompanionId])this.mark('recruit',ob.target,1,false,q.id)
       if(ob.event==='inspect'&&ob.target&&this.save.flags[`echo:${ob.target}`])this.mark('inspect',ob.target,1,false,q.id)
       if(ob.event==='visit'&&this.map.id===ob.target)this.mark('visit',ob.target,1,false,q.id)
     }
-    this.toast(`New quest · ${q.title}`,'good');void this.persist();return true
+    this.toast(`New quest · ${q.title}`,'good','quest');void this.persist();return true
   }
   mark(event:QuestEvent,target:string|undefined,n:number,announce=true,only?:string){
     if(n<=0)return
@@ -659,7 +708,7 @@ export class Game {
         data.progress[i]=Math.min(o.count,data.progress[i]+n);changed=true
       }})
       if(changed&&data.progress.every((x,i)=>x>=q.objectives[i].count)){
-        data.state='ready';if(announce)this.toast(`Objective complete · ${q.title}`,'good')
+        data.state='ready';if(announce)this.toast(`Objective complete · ${q.title}`,'good','quest')
       }
       if(changed&&event!=='move'&&announce)void this.persist()
     }
@@ -667,15 +716,27 @@ export class Game {
   track(id:string){if(this.save.quests[id]&&this.save.quests[id].state!=='done'){this.save.tracked=id;this.refresh()}}
   private finish(q:Quest) {
     const state=this.save.quests[q.id];if(state?.state!=='ready')return
+    if(q.id==='q27'&&!recallRecorded(this.save)){this.toast('Choose a recall at the countermand press first.','bad');return}
+    if(q.id==='q28'&&!['stay','convoy'].includes(String(this.save.flags['testament-handover'])))return
+    if(q.id==='q34'&&!VERDICTS.includes(this.save.flags['c5-verdict'] as Verdict)){this.toast('Record a verdict at the altar before reporting to Edrin.','bad');return}
+    const wasTracked=this.save.tracked===q.id
     const requested:Record<string,[string,number]>={q3:['herb',3],'side-lamps':['essence',2],'side-iron':['ore',2],q15:['bell-key',1]}
     const delivery=requested[q.id]
     if(delivery&&!remove(this.save.bag,...delivery)){this.toast(`Bring ${delivery[1]} × ${ITEMS[delivery[0]].name} in your bag to turn this in.`,'bad');return}
     state.state='done';this.save.gold+=q.gold;this.xp(q.xp)
-    const prize=q.id==='q16'?this.save.flags['bell-fate']==='names'?'dawnseal':'cipherheart':q.prize
+    const prize=q.id==='q16'?this.save.flags['bell-fate']==='names'?'dawnseal':'cipherheart':q.id==='q21'?this.save.flags['covenant-witness']==='free'?'free-witness':'sealed-writ':q.id==='q26'?this.save.flags['testament-custody']==='commons'?'open-hand':'wardglass':q.prize
     if(prize&&!add(this.save.bag,prize))this.loot(prize,1,this.activeActor)
     if(q.id==='q9')this.save.flags.gate=true
+    if(q.id==='q34')this.chapterSignal=5
+    if(q.id==='q16')restoreNorthernEntry(this.save)
+    if(q.id==='q21')restoreTestamentEntry(this.save)
+    if(q.id==='q21'||q.id==='q26')restoreAftermathEntries(this.save)
     if(q.next)this.startQuest(QUESTS[q.next]);else if(this.save.tracked===q.id)this.save.tracked=this.main?.id??q.id
-    this.toast(`Quest complete · ${q.title}`,'good');this.render({x:this.activeActor.x,y:this.activeActor.y,kind:'cast',color:'#f2d78e',sound:'quest'});void this.persist()
+    // In fresh play recommend the new local episode; import restoration above never
+    // takes a player away from their currently tracked Chapter IV or side quest.
+    if(wasTracked&&q.id==='q21')this.save.tracked='q27'
+    if(wasTracked&&q.id==='q26')this.save.tracked='q28'
+    this.toast(`Quest complete · ${q.title}`,'good','quest');this.render({x:this.activeActor.x,y:this.activeActor.y,kind:'cast',color:'#f2d78e',sound:'quest'});void this.persist()
     if(q.id==='q10')this.say(q.end,QUESTS.q10.finish,this.shardChoices(),'A choice at the end of Chapter I')
     else if(q.id==='q11'){
       const branch=this.entry==='warned'?'Your letter reached the Crown before it reached Iona. Two men with bronze shields followed me as far as the canal. They’ll be watching the public stair.':'Good. The Crown is still looking in the forest. I know a way through the canal. By the time they look down, we’ll be inside.'
@@ -690,24 +751,223 @@ export class Game {
     }else if(q.id==='q16'){
       const open=this.save.flags['bell-fate']==='names'
       this.chapterSignal=2
-      this.say('iona',[open?'I’ll read the names in the square. When the Crown asks who stands witness, I’ll let the crowd answer.':'I’ll bring the book door to door. Some people will need time before they’re ready to hear a knock.',...q.finish],[],'Chapter II complete · The Bell Below','/art/vesperhold.webp')
+      this.say('iona',[open?'I will read the names in the square. Tarek’s signature goes with them, not behind them. The families will have witnesses. We will have to protect those witnesses.':'I will take copies to the families. They decide when to speak. The Crown will call our evidence a rumour; we must keep the originals safe until the witnesses are ready.',...q.finish],[],'Chapter II complete · The Bell Below','/art/vesperhold.webp')
+    }else if(q.id==='q18'){
+      const trusted=this.save.flags['covenant-trust']==='trust'
+      this.say('veyra',[{speaker:'hero',text:trusted?'Walk beside me. I keep the commission. If another order comes, I hear it before you answer.':'No more orders between us. You may walk with the party, but I will not use your seal to open a private way.'},{speaker:'veyra',text:trusted?'The side stair will answer my seal. You can read every page of the commission. I should have offered both before you had to ask.':'Then we take the public hall. I will not call a boundary a betrayal.'}],[],q.title,'/art/chapters/covenant.webp')
+    }else if(q.id==='q19'){
+      this.say('oren',[...q.finish,this.save.flags['covenant-proof']==='verified'?'Write the flood into my account. Write that the name is uncertain. Hadrik’s latch will accept the correction; it was built to hear a witness, not a legend.':'The shrine accepts the winter account. That is not the same as proving it. A training frame has answered the old command. Be careful past the latch.'],[],q.title,'/art/chapters/covenant.webp')
+    }else if(q.id==='q20'){
+      this.say('hero',q.finish,[],'A living hand · An unanswered letter','/art/chapters/covenant.webp')
+    }else if(q.id==='q21'){
+      this.chapterSignal=false
+      const response=this.save.flags['covenant-witness']==='sealed'?'Oren watches the seal harden. “Then I can no longer correct it.” The writ will compel a hearing; it cannot promise the account is true.':this.save.flags['witness-backed']?'Oren writes the date of the flood, crosses out the stranger’s name, and signs. “Take that. And if I remember differently, let me say so.”':'“I cannot swear to it yet.” Oren leaves the signature blank. You fold the account without sealing it. His door remains open.'
+      this.say('oren',[response,...q.finish,{speaker:'chronicle',text:'The northern testimony is settled. The pilgrim road remains open. Before you leave, Veyra has identified outstanding commissions in the training hall: ending their author did not stop the copies.'}],[],'Northern testimony · The Ashen Covenant','/art/chapters/covenant.webp')
+    }else if(q.id==='q22'){
+      const route=sanctuaryRoute(this.save);this.save.flags['sanctuary-route']=route
+      const response=route==='witness'?'Oren’s corrected, voluntary account has a name Naima can write back to. “Use the witness door. No guards, no audience. He can send a correction the same way.”':route==='writ'?'Naima reads the writ. “They have to admit you. They will also know you are coming.” The public stair opens under a pair of Synod Censors.':'Naima leaves the witness line empty. “You do not owe me a better memory. Use the public stair. What you do here can be witnessed here.”'
+      this.say('naima',[response,...q.finish],[],q.title,TESTAMENT_ART);void this.persist()
+    }else if(q.id==='q23'){
+      this.save.flags['lyra-refused']=true
+      this.say('lyra',[...LYRA_REFUSAL,...q.finish.map(text=>({speaker:'hero',text}))],[],'The empty seat · Lyra’s refusal',TESTAMENT_ART);void this.persist()
+    }else if(q.id==='q24'){
+      this.save.flags['annex-gate']=true
+      // This quest completes inside the boss map. Add its newly unlocked actors without
+      // resetting the map, duplicating enemies, or teleporting the party.
+      for(const spawn of this.map.spawns)if(spawn.needs==='q25'&&this.onRoute(spawn)&&!this.enemies.some(a=>a.key===spawn.key)&&!this.save.flags['inquisitor-cleared'])this.spawn(spawn)
+      this.say('hero',[this.save.flags['testament-method']==='relay'?'You leave the manual returns within reach of the beds. The shared circuit will need people to tend it. It will not need a prisoner.':'You cut the vessel feed. Emergency votives stir behind the grating. '+(this.save.quests['side-rounds']?.state==='done'?'The hand pump and oil lamps will carry the ordinary wards through the dark.':'The ordinary wards lose their light too. Naima will need help keeping the patients here.'),...q.finish],[],q.title,TESTAMENT_ART);void this.persist()
+    }else if(q.id==='q25'){
+      this.say('hero',q.finish,[],'The release · A refusal in your sibling’s hand',TESTAMENT_ART)
+    }else if(q.id==='q26'){
+      this.chapterSignal=false
+      const care=this.save.flags['testament-safe']===true,accountable=this.save.flags['testament-accountable']===true
+      const response=this.save.flags['testament-custody']==='commons'?'Naima posts the release instructions without the patients’ names. “Anyone can learn to open it. Including someone who means to close it again. We keep teaching the difference.”':'Naima gives three wardkeepers separate copies. No Crown or Synod seal. “An escrow, not a secret forever. If they stop answering to the patients, we open the book.”'
+      this.say('naima',[response,care?'The wards remain usable. The people who stay do so with water, light and a working way out.':'Without the feed or a repaired pump, the wardkeepers move patients into the city. Everyone is out of the seat, but the interrupted care is a real cost.',accountable?'Living countersignatures go with the protocol. The public will hear from people who can correct the account.':'The protocol travels without independent countersignatures. A sealed claim is not a substitute; you will need living witnesses at the citadel.',...q.finish,{speaker:'chronicle',text:'The protocol is settled; the handover is not. Naima’s new shift rota is in the hospice court. Check the ordinary ward exits, then decide how care will continue. The displaced road to Greyhaven opens after the shift book is settled; Chapters VI–VII remain unimplemented.'}],[],'The sanctuary protocol · The Channel’s Testament',TESTAMENT_ART)
+    }else if(q.id==='q27'){
+      this.chapterSignal=chapterComplete(this.save,3)?3:false
+      const response=this.save.flags['covenant-recall']==='public'?'The redacted command is posted at each relay. Veyra’s signature remains visible. Anyone can prove what was ordered; the Crown will hear that proof before you reach its gate.':'The relay keepers receive private counterorders. Fewer pursuers will know the route, but you carry the burden of proving what was recalled. The original is retained, not burned.'
+      this.say('veyra',[response,...q.finish,{speaker:'chronicle',text:'Chapter III is complete. The existing pilgrim road and every earlier choice remain intact. The recall will travel with you toward the two oaths.'}],[],'Chapter III complete · The Ashen Covenant','/art/chapters/covenant.webp')
+    }else if(q.id==='q28'){
+      this.chapterSignal=chapterComplete(this.save,4)?4:false
+      const response=this.save.flags['testament-handover']==='stay'?'The volunteers keep the hospice open. A small escort will carry the protocol; fewer hands can travel to the citadel. Patients who want to leave may still go.':'The volunteers will accompany a staffed convoy. Patients may take city beds instead; no one is put on a road by decree. The hospice will close its ordinary wards for the departure, and the travelling party accepts responsibility for more people.'
+      this.say('naima',[response,this.save.flags['testament-safe']===false?'The earlier relocation is not crossed out. Preparing a safer handover now does not make the interrupted care disappear.':'The handover records a working ward, not a miracle without a maintenance bill.',...q.finish,{speaker:'chronicle',text:'Chapter IV is complete. The service road to Greyhaven is open in the annex; the displaced road leads to Chapter V. Chapters VI–VII and the three full-campaign endings are not yet playable. The recall and handover remain in this save for the continuation.'}],[],'Chapter IV complete · The Channel’s Testament',TESTAMENT_ART)
+    }else if(q.id==='q29'){
+      this.say('c5-ilan',[this.save.quests.q28?.state==='done'?'The annex sent word ahead. A keeper, a convoy, and a wall’s worth of complaints about bread. I will take the complaints. You can take the road.':'The annex sent word ahead. I hope you are more useful than the seal on that letter.',...q.finish],[],'The road of the displaced','/art/expansion/cinematics/chapter-5-opening.png')
+    }else if(q.id==='q30'){
+      this.say('c5-ilan',[this.save.flags['c5-marshal-cleared']?'The north road is open. Do not expect the citadel to thank a road.':'Wagons first. Always wagons first.',...q.finish],[],q.title,'/art/expansion/cinematics/chapter-5-opening.png')
+    }else if(q.id==='q31'){
+      this.say('c5-sela',[this.save.flags['c5-verdict']?'You read the column. Good. Now decide what the column is going to do.':'You read the column. Good. Now read the margin.',...q.finish],[],q.title,'/art/expansion/cinematics/chapter-5-opening.png')
+    }else if(q.id==='q32'){
+      this.say('c5-sela',[...q.finish],[],q.title,'/art/expansion/cinematics/chapter-5-opening.png')
+    }else if(q.id==='q33'){
+      this.say('c5-edrin',[...q.finish],[],'The Crown Marshal · A vault that still thinks it is a wall','/art/expansion/cinematics/chapter-5-ending.png')
+    }else if(q.id==='q34'){
+      this.chapterSignal=5
+      const open=this.save.flags['c5-verdict']==='public'
+      this.say('c5-edrin',[open?'The tribunal will read the whole ledger. Every family named in it will hear what the wall cost them. The people who profited will hear it too. We will need guards at the doors.':'The witness council will hear it first. Names stay with the people who gave them. The Crown will call that a secret; we will keep the reading roll open so it cannot stay one.',...q.finish,{speaker:'chronicle',text:'Chapter V is complete. Chapters VI–VII and the full-campaign endings remain unimplemented. The verdict, the recall and the handover remain in this save for the continuation.'}],[],'Chapter V complete · The War of the Two Oaths','/art/expansion/cinematics/chapter-5-ending.png')
     }else this.say(q.end,q.finish,[],q.title)
   }
+  private correctSideRecord(id:string){
+    const northern=id==='c3-pay-counter',quest=northern?'c3-side-testimony':'c4-side-testimony',q=this.save.quests[quest]
+    const title=QUESTS[quest].title,art=northern?'/art/chapters/covenant.webp':TESTAMENT_ART
+    if(!q)return
+    if(q.state==='done'||q.progress[1]){this.say('hero',[northern?'The correction retains all six unpaid nights. Bring the account to Oren; finding an error is not the same as paying what is owed.':'The impressions have been copied without heat. Take the correction to Naima. The original belongs to the patient.'],[],title,art);return}
+    if(!q.progress[0]){this.say('hero',[northern?'Read the ration issue ledger in the west classroom first. This counter cannot tell us when the apprentices were due back.':'Examine the erased chart beside the sanctuary’s eastern basin first. Do not apply a treatment to evidence we have not seen.'],[],title,art);return}
+    const correct=()=>{
+      const state=this.save.quests[quest];if(!state||state.state==='done'||!state.progress[0]||state.progress[1])return
+      this.mark('puzzle',northern?'c3-pay-correction':'c4-chart-copy',1)
+      this.save.flags[northern?'echo:c3-pay-correction':'echo:chart-copy']=true
+      this.say('hero',[northern?'You use the issue date and the six-night allowance. The last column becomes “absence unaccounted for”; the unpaid balance stays. The machine cannot decide whether the apprentices deserted.':'You open the side shutter and cover the focusing lens. Shadows make the old indentations readable: “not measured.” No heat, no invented pain score. You leave the patient’s name out of the travelling copy.'],[],title,art);void this.persist()
+    }
+    this.say('hero',[northern?'The ledger allows six nights between issue and return. The counter stopped pay on the issue date. Its two settings ask which date establishes the debt.':'The ink was scraped away, but the pen left impressions. The bench offers a hot focused beam and a cool side shutter. A note warns that the ward paper scorches before the ink darkens.'],[
+      {label:northern?'Count six nights from the issue date':'Use cool light across the paper',run:correct},
+      {label:northern?'Treat the missing return stamp as desertion':'Concentrate the hot beam on the erasure',run:()=>this.say('hero',[northern?'An absent stamp cannot prove when somebody deserted. I will not turn a missing answer into a conviction. The issue date and the allowance are the facts we have.':'The edge begins to curl. You close the beam before it touches the writing. Use the side shutter; a sharper light is not always a better answer.'],[],title,art)},
+      {label:northern?'Leave the record unchanged for now':'Leave the chart sealed for now',run:()=>{}},
+    ],title,art)
+  }
+  private chooseVerdict(){
+    const q=this.save.quests.q34
+    if(!q||q.state==='done')return
+    if(!this.save.flags['c5-marshal-cleared']||!countItem(this.save.bag,'c5-record-of-two-oaths')){this.say('hero',['The altar needs the disposition ledger. The marshal carried it; the vault will not release a record it still considers classified.']);return}
+    if(VERDICTS.includes(this.save.flags['c5-verdict'] as Verdict)){this.say('hero',['The verdict is recorded. Edrin is waiting to sign beneath it.']);return}
+    const choose=(verdict:Verdict)=>{
+      const state=this.save.quests.q34
+      if(!state||state.state==='done'||VERDICTS.includes(this.save.flags['c5-verdict'] as Verdict))return
+      this.save.flags['c5-verdict']=verdict
+      this.mark('inspect','c5-altar',1);void this.persist()
+      this.say('hero',[verdict==='public'?'You write the verdict in the open column, then copy it to the notice boards the Crown must maintain. Anyone may read who ordered the wall and who paid for it. Anyone may also see who spoke.':'You write the verdict into the witnesses’ roll and leave the public column for a summary. The families hold their own names. The Crown can call it a closed hearing; it cannot call the dead an arithmetic error.'],[],'A verdict with a complaint column','/art/expansion/cinematics/chapter-5-ending.png')
+    }
+    this.say('hero',[this.save.flags['c5-verdict']?'A verdict is already written here.':'The ledger has two empty seals and one complaint column. The altar does not decide what is just. It decides who can still answer.',{speaker:'hero',text:'A public verdict makes the siege provable to everyone. A protected verdict keeps the names with the witnesses. Neither one lets me pretend the gate cost nothing.'}],[
+      {label:'Open tribunal · the ledger read aloud',run:()=>choose('public')},
+      {label:'Witness council · the ledger held in escrow',run:()=>choose('protected')},
+    ],QUESTS.q34.title,'/art/expansion/cinematics/chapter-5-ending.png')
+  }
+  private chooseCovenantRecall(){
+    const q=this.save.quests.q27
+    if(!q||q.state==='done')return
+    if(!q.progress[0]){this.say('hero',['Read the dispatch carbon in the upper relay office first. Do not sign a recall without knowing what the press is still sending.']);return}
+    if(recallRecorded(this.save)){this.say('hero',['The recall is already committed. Bring the docket to Veyra at the refuge; her undertaking belongs in the same account.']);return}
+    const choose=(method:'public'|'quiet')=>{
+      if(this.save.quests.q27?.state==='done'||!this.save.quests.q27?.progress[0]||recallRecorded(this.save))return
+      this.save.flags['covenant-recall']=method
+      this.mark('puzzle','covenant-recall',1);void this.persist()
+      this.say('hero',[method==='public'?'You block out the destination column, then print the command and the author’s name. A keeper cannot plausibly claim never to have seen this recall. Neither can the Crown.':'You send a signed counterorder down each private route and retain the carbon. The routes remain less visible; proving that the recalls arrived will be your responsibility.','Veyra is waiting at the refuge. A machine cannot give her undertaking for her.'],[],'The countermand is sent','/art/chapters/covenant.webp')
+    }
+    this.say('veyra',[...RECALL_OPENING,{speaker:'hero',text:'The destinations do not leave this room. A public recall makes the command provable and warns the Crown. Private recalls protect the relay network, but leave us carrying the proof. Neither route clears your name.'}],[
+      {label:'Publish the command; redact its destinations',run:()=>choose('public')},
+      {label:'Send private recalls; retain the original',run:()=>choose('quiet')},
+    ],QUESTS.q27.title,'/art/chapters/covenant.webp')
+  }
+  private chooseTestamentHandover(){
+    const q=this.save.quests.q28
+    if(!q||q.state==='done')return
+    if(!q.progress[0]||!q.progress[1]){this.say('naima',['Read the voluntary rota in the hospice court and test the ordinary ward doors in the sanctuary. I will not sign for a shift or an exit we have only imagined.'],[],QUESTS.q28.title,TESTAMENT_ART);return}
+    const care=testamentCare(this.save)
+    const choose=(plan:'stay'|'convoy')=>{
+      const state=this.save.quests.q28
+      if(!state||state.state==='done'||!state.progress[0]||!state.progress[1]||plan==='stay'&&!testamentCare(this.save))return
+      this.save.flags['testament-handover']=plan
+      this.save.flags['handover-ward-ready']=testamentCare(this.save)
+      this.mark('talk','naima',1);this.finish(QUESTS.q28)
+    }
+    this.say('naima',[{speaker:'naima',text:'The volunteers cannot staff the hospice and accompany a full convoy at the same time. The patients choose whether to travel. We choose what care we can honestly offer them.'},{speaker:'hero',text:care?'The wards have light or a working fallback. We can leave a staffed hospice and a smaller escort—or bring the volunteers with those who choose the road.':'The wards still have neither a feed nor the repaired pump. We can organise a staffed convoy, or return to the ordinary work before promising to keep this place open.'},{speaker:'naima',text:this.save.flags['testament-custody']==='commons'?'The public protocol can be copied without us. Leaving does not mean taking away the instructions. It does mean finding people to answer when they fail.':this.save.flags['testament-custody']==='escrow'?'The escrow copies remain with the wardkeepers. No officer gets to turn a travelling keeper into the sole owner of a release.':'The older copy does not record who accepted custody. We will not invent that agreement in this shift book.'}],[
+      ...(care?[{label:'Keep the hospice open; send a small escort',run:()=>choose('stay')}] : []),
+      {label:'Accompany the patients’ staffed convoy',run:()=>choose('convoy')},
+      {label:'Leave the plan undecided for now',run:()=>{}},
+    ],QUESTS.q28.title,TESTAMENT_ART)
+  }
+  private turnTestamentDial(id:string){
+    const q=this.save.quests.q24
+    if(!q||q.state==='done'||this.save.flags['relay-calibrated']){this.toast('The release circuit is calibrated');return}
+    if(!q.progress[0]){this.say('hero',['Read the joint research contract before touching the selectors. It contains the test conditions.']);return}
+    const source=id==='source-selector',key=source?'relay-source':'relay-return',values=source?RELAY_SOURCES:RELAY_RETURNS,labels=source?SOURCE_LABELS:RETURN_LABELS
+    const current=values.indexOf(String(this.save.flags[key]) as never),index=((current<0?0:current)+1)%values.length
+    this.save.flags[key]=values[index];this.toast(`${source?'Feed':'Return'} · ${labels[index]}`)
+    if(this.save.flags['relay-source']==='ward'&&this.save.flags['relay-return']==='release'){
+      this.save.flags['relay-calibrated']=true;this.mark('puzzle','testament-relay',1)
+      this.toast('Test passed · No living subject, release from either side','good')
+    }
+    this.refresh();void this.persist()
+  }
+  private chooseTestamentMethod(){
+    const q=this.save.quests.q24
+    if(!q||q.state==='done')return
+    if(!q.progress[0]||!q.progress[1]){this.say('hero',['Test the circuit first. Feed to the ward circuit; return to a release any hand can reach. The two selectors are beside the lower benches.']);return}
+    const choose=(method:'relay'|'sever')=>{
+      if(!this.save.quests.q24||this.save.quests.q24.state==='done')return
+      this.save.flags['testament-method']=method;this.mark('inspect','mercy-console',1);this.finish(QUESTS.q24)
+    }
+    this.say('lyra',[{speaker:'lyra',text:'The release works. A shared relay keeps the wards lit, but people will have to tend it and keep the handles free. Cutting the feed ends this machine’s claim immediately. It also darkens the wards and wakes its emergency votives.'},{speaker:'hero',text:this.save.quests['side-rounds']?.state==='done'?'The wardkeepers have water and lamps. They helped us prepare. I can choose without pretending either route costs nothing.':'We have not repaired the hand pump. If I cut the feed now, ordinary patients will have to move. I can still return to Naima before deciding.'},{speaker:'lyra',text:'Neither plan puts me in that seat. Choose how we do the work—not who gets used to do it.'}],[
+      {label:'Build the patient-controlled relay',run:()=>choose('relay')},
+      {label:'Cut the feed; take the wards dark',run:()=>choose('sever')},
+    ],QUESTS.q24.title,TESTAMENT_ART)
+  }
+  private chooseTestamentCustody(){
+    if(this.save.quests.q25?.state!=='done'||this.save.quests.q26?.state==='done')return
+    const choose=(custody:'commons'|'escrow')=>{
+      if(this.save.quests.q26?.state==='done')return
+      this.save.flags['testament-custody']=custody
+      this.save.flags['testament-safe']=testamentCare(this.save)
+      this.save.flags['testament-accountable']=testamentAccountable(this.save)
+      this.mark('talk','naima',1);this.finish(QUESTS.q26)
+    }
+    this.say('naima',[QUESTS.q26.begin,testamentCare(this.save)?'The wards have a working fallback. That part of the promise can be kept.':'The interrupted wards have to relocate. We will put that cost in the account, not hide it in a footnote.',testamentAccountable(this.save)?'Oren or the wardkeepers can countersign as living witnesses. They can also disagree with us.':'There is no independent countersignature yet. You can still help the wardkeepers with their rounds before closing this account. The choice alone will not create a witness.'],[
+      {label:'Publish a commons of release instructions',run:()=>choose('commons')},
+      {label:'Place the protocol in wardkeepers’ escrow',run:()=>choose('escrow')},
+    ],QUESTS.q26.title,TESTAMENT_ART)
+  }
+  private chooseCovenantOrder(){
+    if(this.save.quests.q18?.state==='done')return
+    const choose=(trust:'trust'|'distance')=>{
+      if(this.save.quests.q18?.state==='done')return
+      this.save.flags['covenant-trust']=trust;this.save.flags['covenant-oath-decided']=true
+      this.mark('inspect','kill-order',1);this.finish(QUESTS.q18)
+    }
+    this.say('veyra',[...QUESTS.q18.finish,...COVENANT_ORDER_LINES.map(line=>line.speaker==='hero'&&!this.save.companions.veyra?{...line,text:'You let me walk into reach of someone who had agreed to kill me.'}:line)],[
+      {label:'Keep Veyra beside you; keep the commission',run:()=>choose('trust')},
+      {label:'Set a boundary; refuse her private route',run:()=>choose('distance')},
+    ],'The hand beneath the seal','/art/chapters/covenant.webp')
+  }
+  private chooseCovenantProof(){
+    if(this.save.quests.q19?.state!=='ready')return
+    const choose=(proof:'verified'|'borrowed')=>{
+      if(this.save.quests.q19?.state!=='ready')return
+      this.save.flags['covenant-proof']=proof;this.finish(QUESTS.q19)
+    }
+    this.say('oren',[lore('I remember {assassin} in the snow. The calendar and the silt prove someone came after the flood. I cannot promise the name belongs to that visitor.'),{speaker:'hero',text:'The shrine wants a name, not an answer. We can correct the account—or use the memory it has supplied to make the order listen.'},{speaker:'oren',text:'If you use the winter account, the old sentries will answer it too. If you correct me, leave the visitor’s name uncertain. That is all the evidence supports.'}],[
+      {label:'Correct the account with the physical evidence',run:()=>choose('verified')},
+      {label:'Use the shrine’s memory; wake the old sentry',run:()=>choose('borrowed')},
+    ],QUESTS.q19.title,'/art/chapters/covenant.webp')
+  }
+  private chooseCovenantWitness(){
+    if(this.save.quests.q21?.state==='done'||this.save.quests.q20?.state!=='done')return
+    const choose=(fate:'free'|'sealed')=>{
+      if(this.save.quests.q21?.state==='done')return
+      this.save.flags['covenant-witness']=fate
+      // The final outcome is earned through evidence and conduct, not this button alone.
+      this.save.flags['witness-backed']=fate==='free'&&this.save.flags['covenant-proof']==='verified'&&(this.save.flags['covenant-trust']==='trust'||this.save.quests['side-hearth']?.state==='done')
+      this.mark('talk','oren',1);this.finish(QUESTS.q21)
+    }
+    this.say('oren',['An unsealed statement can be corrected. A sealed writ can force the order to hear us. It also turns what I said into something I can no longer take back.','You found the discrepancies. You saw the locks. Tell me whether I still get to say no.'],[
+      {label:'Leave his testimony voluntary and correctable',run:()=>choose('free')},
+      {label:'Seal the winter account into a binding writ',run:()=>choose('sealed')},
+    ],QUESTS.q21.title,'/art/chapters/covenant.webp')
+  }
   private shardChoices(fromPass=false):Choice[]{return [
-    {label:'Keep the shard hidden',run:()=>this.ending('hidden','Then let the capital believe the bells only fell silent. We owe the dead one more quiet night.',fromPass)},
-    {label:'Warn the kingdom',run:()=>this.ending('warned','Then I will write it in my own hand, and sign the name I should have signed the first time.',fromPass)},
+    {label:'Keep the shard hidden',run:()=>this.ending('hidden','Then the shard stays with you. No record the Crown can seize. No public witness if they come for us. I understand the risk.',fromPass)},
+    {label:'Warn the kingdom',run:()=>this.ending('warned','Then I sign the warning, and the warrant that led us here. They do not get to publish one without the other.',fromPass)},
   ]}
   private ending(decision:'hidden'|'warned',text:string,fromPass=false){
     if(this.save.flags.decision)return
     this.save.flags.decision=decision;this.chapterSignal=1;void this.persist()
     if(fromPass){this.mark('talk','veyra',1);this.finish(QUESTS.q11);return}
-    this.say('tarek',[text,'The dawn comes late to Lumenford. Far in the north, another bell answers. Ashen Pass is open now.'],[],'Chapter I complete · The Broken Seal')
+    this.say('tarek',[text,lore('The dispatch contains a damaged travel record from {homeland}. A survivor called {assassin} is said to have refused both factions. The date is missing. It is a lead, not proof that the old stories ended well.'),'You wrap the shard beside the second cup. Far in the north, a bell answers. Someone paid for your life. You mean to find them, not spend their sacrifice on another unquestioned order. Ashen Pass is open.'],[],'Chapter I complete · The Broken Seal')
   }
   private chooseFate(){
-    this.say('iona',['I can read each name in the square and make the Crown hear them. Or I can take the book to the families and let them decide when to speak.','There’s strength in a square full of voices. There’s also a kind of strength in being the first person to knock quietly.'],[
+    this.say('iona',['I can read each name in the square and make the Crown hear them. Or I can take the book to the families and let them decide when to speak.','Public names make witnesses—and targets. Private copies protect families, but let the Crown deny the scale of what it did. Neither choice makes the danger disappear.'],[
       {label:'Read the names in public',run:()=>this.endBell('names')},
       {label:'Shelter the names with the families',run:()=>this.endBell('sheltered')},
-    ],'When the Bell Forgets')
+    ],QUESTS.q16.title)
   }
   private endBell(fate:'names'|'sheltered'){
     if(this.save.quests.q16?.state==='done')return
@@ -715,7 +975,7 @@ export class Game {
   }
   private setSpeaker(d:Conversation){
     const line=d.lines[d.index],id=typeof line==='string'?d.origin:line.speaker,p=personFor(id)
-    d.portrait=personaId(id);d.speaker=p?.name??NAMES[id]??id
+    d.portrait=personaId(id);d.speaker=id==='hero'?this.save.name:p?.name??NAMES[id]??id
     if(p)this.save.flags[`met:${p.id}`]=true
   }
   say(id:string,lines:StoryLine[],choices:Choice[]=[],caption=personFor(id)?.title??CAPTIONS[id]??'From the Chronicle',art?:string){
@@ -728,7 +988,7 @@ export class Game {
     const choices:Choice[]=[];const main=this.main
     let lines=[NPC_TEXT[personaId(f.id)]??'The road is quiet today.']
     const ready=QUEST_LIST.filter(q=>q.end===f.id&&this.save.quests[q.id]?.state==='ready')
-    for(const q of ready)choices.push({label:`Report: ${q.title}`,run:()=>q.id==='q16'?this.chooseFate():this.finish(q)})
+    for(const q of ready)choices.push({label:`Report: ${q.title}`,run:()=>q.id==='q16'?this.chooseFate():q.id==='q19'?this.chooseCovenantProof():q.id==='q21'?this.chooseCovenantWitness():q.id==='q26'?this.chooseTestamentCustody():q.id==='q28'?this.chooseTestamentHandover():this.finish(q)})
     if(main?.giver===f.id&&this.save.quests[main.id].state==='active')lines=[main.begin]
     if(f.id==='veyra'&&main?.id==='q11'&&this.save.quests.q11.state==='active')choices.push({label:'Show Veyra the Oath Shard',run:()=>{
       if(!this.save.flags.decision){this.say('veyra',['I can still get a letter to the city before we’re seen. What did you intend to tell the Crown?'],this.shardChoices(true),'The unfinished choice');return}
@@ -740,6 +1000,53 @@ export class Game {
     }
     if(f.id==='seris-archive'&&main?.id==='q14'&&this.save.quests.q14.state==='active')choices.push({label:'Hear what happened at the seal',run:()=>{this.mark('talk',f.id,1);this.finish(main)}})
     if(f.id==='iona'&&main?.id==='q16'&&this.save.quests.q16.state==='active')choices.push({label:'Decide what happens to the names',run:()=>this.chooseFate()})
+    if(f.id==='oren'&&main?.id==='q17'){
+      lines=['I answered the coordinates, not the sender. You brought the commission yourself. Good. I was afraid they would send someone to deliver you.']
+      choices.push({label:'Ask about the obsolete cipher',run:()=>{this.mark('talk','oren',1);this.finish(QUESTS.q17)}})
+    }
+    if(f.id==='oren'&&main?.id==='q21'&&this.save.quests.q21.state==='active')choices.push({label:'Decide how to carry the testimony',run:()=>this.chooseCovenantWitness()})
+    if(f.id==='oren'&&this.save.quests.q21?.state==='done')lines=[this.save.flags['covenant-witness']==='sealed'?'The writ has my words. If I remember something different, will anyone still hear me?':this.save.flags['witness-backed']?'I have kept a copy. If the account changes, I will send you the correction. That is what witnesses are for.':'No new memory today. The door still opens. Both of those things matter.']
+    if(f.id==='veyra-covenant'&&this.save.quests.q27&&this.save.quests.q27.state==='active'){
+      if(recallRecorded(this.save))choices.push({label:'Hear Veyra’s undertaking for the recall',run:()=>{this.mark('talk','veyra-covenant',1);this.finish(QUESTS.q27)}})
+      else choices.push({label:'Ask about the outstanding commissions',run:()=>this.say('veyra',RECALL_OPENING,[],QUESTS.q27.title,'/art/chapters/covenant.webp')})
+    }
+    if(f.id==='veyra-covenant'&&this.save.flags['covenant-trust'])lines=[this.save.flags['covenant-trust']==='trust'?'No new commissions. I will tell you before I open the next one.':'The public hall, as you asked. I can carry my own explanations.']
+    if(f.id==='veyra-covenant'&&this.save.quests.q27?.state==='done'&&recallRecorded(this.save))lines=[this.save.flags['covenant-recall']==='public'?'The relays have posted the redacted order. My signature stayed on the page. I am answering the first replies; some are not questions I wanted to be asked.':'The private recalls are travelling. I have kept each receipt beside the carbon. I will not ask you to accept my silence as evidence again.']
+    if(f.id==='naima'&&main?.id==='q22'&&this.save.quests.q22.progress[1])choices.push({label:'Present the northern account',run:()=>{this.mark('talk','naima',1);this.finish(QUESTS.q22)}})
+    if(f.id==='naima'&&main?.id==='q26')choices.push({label:'Decide who holds the release instructions',run:()=>this.chooseTestamentCustody()})
+    if(f.id==='naima'){
+      if(this.save.quests.q28?.state==='active')choices.push({label:'Plan the wardkeepers’ handover',run:()=>this.chooseTestamentHandover()})
+      choices.push({label:'Browse wares',run:()=>this.setPanel('shop')})
+      if(this.save.quests.q26?.state==='done')lines=[this.save.flags['testament-custody']==='commons'?'The first correction came from a patient. I left space for it on the public copy.':'The wardkeepers have sent the first correction. If the patients stop receiving those, we have a problem.']
+      if(this.save.quests.q28?.state==='done'&&this.save.flags['testament-handover'])lines=[this.save.flags['testament-handover']==='stay'?'The night shift is filled. The escort will be smaller, but no one here has to wait for a miracle to bring a cup of water.':'The volunteers are packing for the convoy. Patients who choose the city beds will not be put on the departure roll. We leave together, or we leave room for someone to say no.']
+    }
+    if(f.id==='c5-ilan'){
+      if(this.save.quests.q30?.state==='active')choices.push({label:'Report: Bread Before Banners',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q30)}})
+      if(this.save.quests.q29?.state==='active'){
+        const read=this.save.quests.q29.progress[1]>0
+        choices.push({label:read?'Report: The Road of the Displaced':'Ask about the convoy ledger',run:()=>{
+          if(!read){this.say('c5-ilan',['Read the ration ledger by the soup line before you report to me. I will not have a keeper quoting my figures second-hand.'], [], 'The road of the displaced');return}
+          this.mark('talk',f.id,1);this.finish(QUESTS.q29)
+        }})
+      }
+      if(this.save.quests['c5-side-supplies']?.state==='ready')choices.push({label:'Hand over the convoy bronze',run:()=>this.finish(QUESTS['c5-side-supplies'])})
+      choices.push({label:'Use the convoy forge',run:()=>this.setPanel('forge')},{label:'Browse the convoy stores',run:()=>this.setPanel('shop')})
+      if(this.save.quests['c5-side-supplies']?.state==='done')lines.push('The gate holds and the queue moves. The bread will run out before the gratitude does.')
+      if(this.save.quests.q34?.state==='done')lines=[this.save.flags['c5-verdict']==='public'?'The tribunal notice is nailed to a wagon. Nine families read it before breakfast. The Crown will have to answer in front of all of them.':'The council is meeting in the shrine. Names stay with the families who gave them. The reading roll is still open to any witness who wants to add a correction.']
+    }
+    if(f.id==='c5-sela'){
+      if(this.save.quests.q31?.state==='active'&&this.save.quests.q31.progress[1])choices.push({label:'Hear Sela’s testimony',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q31)}})
+      if(this.save.quests.q32?.state==='active'&&this.save.quests.q32.progress[1])choices.push({label:'Report: The Commander’s Record',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q32)}})
+      if(this.save.quests['c5-side-testimony']?.state==='ready')choices.push({label:'Return the witness account',run:()=>this.finish(QUESTS['c5-side-testimony'])})
+      if(this.save.quests['c5-side-testimony']?.state==='active'&&!this.save.quests['c5-side-testimony'].progress[0])choices.push({label:'Ask about Testimony of Sela',run:()=>this.say(f.id,[QUESTS['c5-side-testimony'].begin],[{label:'Accept quest',run:()=>{this.startQuest(QUESTS['c5-side-testimony'])}},{label:'Not now',run:()=>{}}],QUESTS['c5-side-testimony'].title)})
+      if(this.save.quests['c5-side-testimony']?.state==='done')lines.push('I will say the date aloud at the tribunal. Not as a grievance. As a record that the wall was a decision.')
+      if(this.save.quests.q34?.state==='done')lines=[this.save.flags['c5-verdict']==='public'?'They will read my brother’s name next to the word wall. Good. He was a person before he was a structure.':'The families keep the names. The Crown keeps its paperwork. Let it try to close a hearing that the witnesses can reopen.']
+    }
+    if(f.id==='c5-edrin'){
+      if(this.save.quests.q33?.state==='active')choices.push({label:'Hear Edrin’s account',run:()=>{if(!this.save.flags['c5-marshal-cleared']||!countItem(this.save.bag,'c5-record-of-two-oaths')){this.say('c5-edrin',['The ledger first. I will not speak for a vault I am still locked inside.']);return}this.mark('talk',f.id,1);this.finish(QUESTS.q33)}})
+      if(this.save.quests.q34?.state==='active')choices.push({label:'Deliver the verdict',run:()=>{this.mark('talk',f.id,1);this.finish(QUESTS.q34)}})
+      if(this.save.quests.q34?.state==='done')lines=[this.save.flags['c5-verdict']==='public'?'I signed in front of the families. The tribunal may dislike the reading. It cannot claim it did not happen.':'I signed into the witnesses’ roll. They hold my name the way they hold their own. That is more than the Crown ever offered them.']
+    }
     if(f.id==='gatekeeper')lines=[this.save.flags['bell-fate']==='names'?'My father was on that list. All this time I thought he’d deserted. I don’t know how to take my helmet off in front of you.':this.entry==='warned'?'Your captain’s letter is on every desk in the city. That doesn’t mean it’s being read.':'It’s quiet on the census today. That usually means someone is working very hard to keep it that way.']
     if(f.id==='mira'&&this.save.quests['side-letter']?.state==='done')lines=[this.save.flags['bell-fate']==='names'?'Iona said Meret’s name to a whole square of people. I heard it all the way out here.':this.save.flags['bell-fate']==='sheltered'?'Iona kept my daughter’s name between us. I’ll say it to the street when I’m ready.':'I’ve put Meret’s letter on the sill. She always knew how to bring a little light in.']
     if(f.id==='iona'&&this.save.quests.q16?.state==='done')lines=[this.save.flags['bell-fate']==='names'?'Yesterday the chapel opened without a birth roll. There was a queue this morning.':'The first family came to the archives today. They asked what the pages could remember. We found out together.']
@@ -748,23 +1055,31 @@ export class Game {
       const canRecruit=id==='veyra'?this.save.quests.q11?.state==='done':this.save.quests.q6?.state==='done'
       if(canRecruit&&!this.save.companions[id])choices.push({label:`Recruit ${COMPANIONS[id].name}`,run:()=>{
         this.recruit(id)
-        const q=this.main, response=id==='veyra'?'I know every door in Vesperhold that shouldn’t open. If your party is full, keep me in reserve until you need one.':`I’m with you, ${this.save.name}. Let’s see where that road leads.`
+        const q=this.main, response=id==='veyra'?'My commission says to recover the shard. It does not say I have to stop you carrying it. An interpretation, not a promise. Keep me in reserve if your party is full.':id==='lyra'?`I am coming for the people I can hear, ${this.save.name}. And for the one you cannot stop listening for. Neither of us has to do this alone.`:`I will walk beside you, ${this.save.name}. Not ahead of the witnesses. Not this time.`
         if(q?.end===f.id&&this.save.quests[q.id].state==='ready')this.say(id,[response],[{label:`Report: ${q.title}`,run:()=>this.finish(q)}]);else this.say(id,[response])
       }})
     }
     for(const q of QUEST_LIST)if(q.category==='Side'&&q.giver===f.id&&!this.save.quests[q.id]&&(!q.after||this.save.quests[q.after]?.state==='done')&&(q.id!=='side-lyra'||this.save.companions.lyra))choices.push({label:`Ask about ${q.title}`,run:()=>this.say(f.id,[q.begin],[{label:'Accept quest',run:()=>{this.startQuest(q)}},{label:'Not now',run:()=>{}}],q.title)})
+    if(f.id==='oren'){
+      choices.push({label:'Use the refuge forge',run:()=>this.setPanel('forge')})
+      if(this.save.quests['c3-side-testimony']?.state==='done')lines.push('The first ration arrears have been claimed. I did not ask the families to come back here to collect them. The missing children are still missing. The debt was never theirs.')
+    }
+    if(f.id==='naima'){
+      choices.push({label:'Use the ward workshop',run:()=>this.setPanel('forge')})
+      if(this.save.quests['c4-side-testimony']?.state==='done')lines.push('I have corrected the zero. The original is with the patient; my name stays on both the error and its correction. No one gets to use the correction as a receipt for forgiveness.')
+    }
     if(f.id==='ren')lines=['I’ve kept the window light on. If you walk out with anything down there, I want it to know where the road ends.']
     if(f.id==='forge-city')lines=['Bronze from the archives tempers well. Beats putting your ear to it and asking what it’s for.']
     if(f.id==='corin'||f.id==='ren')choices.push({label:'Browse wares',run:()=>this.setPanel('shop')})
     if(f.id==='mara'||f.id==='forge-city')choices.push({label:'Use the forge',run:()=>this.setPanel('forge')})
     if(f.id==='lyra')choices.push({label:'Rest and recover',run:()=>{this.recover();this.toast('The party is restored','good');void this.persist()}})
-    if(f.id==='seris'&&this.save.quests.q4?.state==='active'&&!this.save.quests.q4.progress[0])choices.push({label:'Show Seris the sigil',run:()=>{this.mark('talk','seris',1);this.say('seris',['There’s a waystone east of the camp, near the pool. Touch it and tell me whose voice you hear.'])}})
+    if(f.id==='seris'&&this.save.quests.q4?.state==='active'&&!this.save.quests.q4.progress[0])choices.push({label:'Show Seris the sigil',run:()=>{this.mark('talk','seris',1);this.say('seris',['The waystone east of this camp retains voices from the ritual. Touch it. Tell me what it says, not what you hope it means.'])}})
     if(f.id==='tarek'&&this.save.quests.q10?.state==='done'&&!this.save.flags.decision)choices.push({label:'Decide the shard’s fate',run:()=>this.say('tarek',QUESTS.q10.finish,this.shardChoices())})
     if(f.id==='tarek'&&this.save.quests.q1.state==='active')lines=[QUESTS.q1.begin,`${ROLES[this.save.hero.classId].name} or no, don’t stand in its light. Click the spark to engage, or press Tab then use a skill.`]
     this.say(f.id,lines,choices)
   }
-  get mapFeatures(){return this.map.features.filter(f=>this.onRoute(f)&&(f.kind==='exit'||((!f.needs||!!this.save.quests[f.needs])&&!this.harvested.has(f.id)&&!this.save.flags[`taken:${f.id}`])))}
-  onRoute(f:Feature){return !f.entry||this.entry===f.entry}
+  get mapFeatures(){return this.map.features.filter(f=>this.onRoute(f)&&(f.kind==='exit'||((!f.needs||!!this.save.quests[f.needs]||!!this.save.flags[f.needs])&&!this.harvested.has(f.id)&&!this.save.flags[`taken:${f.id}`])))}
+  onRoute(f:Pick<Feature,'entry'|'when'>){return (!f.entry||this.entry===f.entry)&&(!f.when||this.save.flags[f.when.flag]===f.when.is)}
   unlocked(f:Feature){return this.onRoute(f)&&(!f.needs||this.save.quests[f.needs]?.state==='done'||!!this.save.flags[f.needs])}
   focuses():Focus[]{
     const verb={npc:'Talk',exit:'Travel',loot:'Gather',shrine:'Rest & save',inspect:'Examine',rune:'Touch',chest:'Open'}
@@ -781,11 +1096,13 @@ export class Game {
         if(!this.unlocked(f)){this.toast(f.id==='to-pass'?'Finish The Broken Seal to travel onward.':'The way is closed. Follow the main quest.','bad');return}
         if(f.to){this.loadMap(f.to.region,f.to);this.refresh()}return
       case 'shrine':this.recover();this.save.checkpoint={region:this.map.id,x:this.activeActor.x,y:this.activeActor.y};this.render({x:f.x,y:f.y,kind:'burst',color:'#f0e0a0',size:34,sound:'heal'});this.toast('Checkpoint restored · HP and MP replenished','good');void this.persist();return
-      case 'loot':case 'chest':
+      case 'loot':case 'chest':{
         if(!f.item)return
-        if(!add(this.save.bag,f.item)){this.toast('Inventory full','bad');return}
+        const quantity=f.qty??1
+        if(!add(this.save.bag,f.item,quantity)){this.toast('Inventory full','bad');return}
         if(f.kind==='chest'||ITEMS[f.item].type==='Quest')this.save.flags[`taken:${f.id}`]=true;else this.harvested.add(f.id)
-        this.mark('collect',f.item,1);this.render({x:f.x,y:f.y,kind:'loot',color:'#f2cf91',sound:'loot'});this.toast(`Acquired ${ITEMS[f.item].name}`,'good');void this.persist();return
+        this.mark('collect',f.item,quantity);this.render({x:f.x,y:f.y,kind:'loot',color:'#f2cf91',sound:'loot'});this.toast(`Acquired ${quantity>1?`${quantity} × `:''}${ITEMS[f.item].name}`,'good');void this.persist();return
+      }
       case 'rune': {
         if(this.gate||this.save.flags.runes){this.toast('The runes are already lit');return}
         if(f.id!==RUNES[this.runeIndex]){this.runeIndex=0;this.toast('The light fades. Read the inscription for the order.','bad');return}
@@ -794,6 +1111,81 @@ export class Game {
         return
       }
       case 'inspect':{
+        if(f.id==='c5-altar'){if(this.save.quests.q33?.state==='done'){this.chooseVerdict();return}this.say('hero',['The altar is not ready. The ledger is still in the vault, under a soldier who believes the wall is worth more than the people behind it.']);return}
+        if(f.id==='c5-convoy-ledger'){
+          this.save.flags['echo:c5-convoy-ledger']=true;this.mark('inspect',f.id,1)
+          this.say('hero',['Two hundred delivered. Nine missing. One gate. The ledger is written in two hands: a clerk’s and a cook’s. The cook’s figures are the only ones that add up.',{speaker:'c5-ilan',text:'They stopped sending the third column. I keep sending it anyway. A missing person does not become a missing number just because the paper would prefer it.'}],[],'A roll with three columns','/art/expansion/cinematics/chapter-5-opening.png');void this.persist();return
+        }
+        if(f.id==='c5-record'){
+          if(!this.save.quests.q31?.progress[0]){this.say('hero',['Read the gate’s notice board before the record. Find out which side wrote the version of this siege that it wants you to believe.']);return}
+          this.save.flags['echo:c5-record']=true;this.mark('inspect',f.id,1)
+          this.say('c5-sela',['Crown paper. Covenant ink. And a third hand in the margins, keeping the count of people who ate. The margin is the only honest column on the page.',{speaker:'hero',text:'Your brother is entered here as a wall. Wall, not casualty. Someone wrote him into the structure of the city to make the arithmetic close.'}],[],'The recovered record','/art/expansion/cinematics/chapter-5-ending.png');void this.persist();return
+        }
+        if(f.id==='c5-seal'){
+          if(!this.save.quests.q32?.progress[0]){this.say('hero',['The yard seal is held by the sappers’ cut lines. Break them before you ask it to open.']);return}
+          if(this.save.quests.q32?.progress[1]){this.say('hero',['The seal is open. The vault stairs are behind it.']);return}
+          this.mark('inspect',f.id,1)
+          this.say('hero',['Two oaths, one water. The yard seal answers a witness, not a rank. The stone parts along the old conduit line and leaves the cistern untouched.'],[],'The rune-sealed yard','/art/expansion/cinematics/chapter-5-ending.png');void this.persist();return
+        }
+        if(f.id==='c5-side-record'){
+          const side=this.save.quests['c5-side-testimony']
+          if(!side){this.say('c5-sela',['Not yet. First hear what I have to say about the record. A witness account is not a favour; it is a statement.'], [], 'Testimony of Sela');return}
+          if(side.state==='done'){this.say('c5-sela',['You have the account. Read it to whoever needs it, not to whoever paid for it.']);return}
+          this.mark('inspect',f.id,1);this.say('c5-sela',[QUESTS['c5-side-testimony'].finish[0]],[],QUESTS['c5-side-testimony'].title,'/art/expansion/cinematics/chapter-5-ending.png');this.finish(QUESTS['c5-side-testimony']);return
+        }
+        if(f.id==='c3-pay-counter'||f.id==='c4-raking-bench'){this.correctSideRecord(f.id);return}
+        if(f.id==='countermand-press'){this.chooseCovenantRecall();return}
+        if(f.id==='ward-exits'){
+          if(!this.save.quests.q28?.progress[0]){this.say('hero',['Read the voluntary rota first. We are checking whether the assigned night shift can release these doors without a keeper’s key.']);return}
+          this.save.flags['echo:ward-exits']=true;this.mark('inspect',f.id,1)
+          this.say('lyra',['The hand-return opens from both sides, without a name or a keeper’s seal. The first handle sticks until you clear a splinter. We write that down too.',{speaker:'hero',text:'A release can exist and still be out of reach. The night shift needs an inspection, not another framed promise. Naima gets the defect as well as the successful test.'}],[],'The ordinary doors',TESTAMENT_ART);void this.persist();return
+        }
+        if(f.id==='admissions-board'){
+          this.mark('inspect',f.id,1);this.say('hero',['Admission: injury, fever, cold, nowhere else to go. Name: if offered. The Synod’s replacement board is leaning against the wall, turned inward.','You once delivered these replacement notices. You remember asking for a receipt. You do not remember asking who would be turned away.'],[],'A door outside the register',TESTAMENT_ART);return
+        }
+        if(f.id==='testament-table'){
+          if(this.save.quests.q23?.state==='done'){this.say('lyra',['The seat is still empty. That is not a vacancy. It is an answer.']);return}
+          if(!this.save.quests.q23?.progress.slice(0,2).every(Boolean)){this.say('hero',['Read both research letters before accepting anyone’s account of this seat. The correction is as important as the first page.']);return}
+          this.mark('inspect',f.id,1);this.finish(QUESTS.q23);return
+        }
+        if(f.id==='annex-contract'){
+          this.mark('inspect',f.id,1);this.save.flags['echo:annex-contract']=true
+          this.say('hero',['The Crown supplies “unclaimed identities.” The Synod supplies “continuing care.” The same columns continue beneath both signatures. Your old delivery number is in the margin.',{speaker:'lyra',text:'The test must send the feed to the ward circuit, not a living subject or the ground. The return must let any hand release it, not only a keeper. Turn the two selectors below the grating.'}],[],'Two seals · One command',TESTAMENT_ART);void this.persist();return
+        }
+        if(f.id==='source-selector'||f.id==='return-selector'){this.turnTestamentDial(f.id);return}
+        if(f.id==='mercy-console'){
+          if(this.save.quests.q24?.state==='done'){this.say('hero',['The seat is disconnected. Its release is no longer the Inquisitor’s decision.']);return}
+          this.chooseTestamentMethod();return
+        }
+        if(f.id==='annex-release'){
+          if(this.save.quests.q25?.state==='done'){this.say('hero',['The release stays within reach of the beds. There is nothing to lock again.']);return}
+          if(!this.save.flags['inquisitor-cleared']){this.say('hero',['Serev’s staff still controls the inner circuit. Break that claim before opening the patients’ release.']);return}
+          this.mark('inspect',f.id,1);this.finish(QUESTS.q25);return
+        }
+        if(f.id==='manual-pump'){
+          this.save.flags['echo:manual-pump']=true;this.mark('inspect',f.id,1)
+          this.say('hero',['A washer, a handle, the weight of your shoulder. The basin fills without listening for your name. Naima can put this work on the wardkeepers’ repair slip.'],[],'Ordinary work',TESTAMENT_ART);void this.persist();return
+        }
+        if(f.id==='signature-register'){
+          this.save.flags['echo:signature-register']=true;this.mark('inspect',f.id,1)
+          this.say('hero',['The training register pairs every courier’s mark with a countersignature. Your old commission has Veyra’s name beside it. There is a second line: “If recovery is refused, see termination authority.”'],[],'A second signature','/art/chapters/covenant.webp');void this.persist();return
+        }
+        if(f.id==='kill-order'){
+          if(this.save.quests.q18?.state==='done'){this.say('hero',['The completion space remains empty. The order is in your hands now.']);return}
+          if(!this.save.quests.q18?.progress[0]){this.say('hero',['The counterseal is unfamiliar. Read the signature register in the west classroom before breaking it.']);return}
+          this.chooseCovenantOrder();return
+        }
+        if(f.id==='witness-latch'){
+          if(!this.save.quests.q20){this.say('hero',['The latch asks for a witness’s account. Bring the calendar and the threshold evidence back to Oren before entering the shrine.']);return}
+          if(this.save.flags['witness-gate']){this.toast('The witness’s account has opened the oath');return}
+          this.save.flags['witness-gate']=true
+          this.toast('The oath is open · Hadrik waits beyond the grating','good');this.render({x:f.x,y:f.y,kind:'burst',color:'#d6c9a4',size:30,sound:'chime'});void this.persist();return
+        }
+        if(f.id==='unbinding-brazier'){
+          if(this.save.quests.q20?.state==='done'){this.say('hero',['You have the message. Nothing left in the brazier can order you to stay.']);return}
+          if(!this.save.flags['executioner-cleared']){this.say('hero',['Hadrik’s blade holds the final seal. The brazier will not open while his commission stands.']);return}
+          this.mark('inspect',f.id,1);this.finish(QUESTS.q20);return
+        }
         if(f.id==='inscription'){this.say(f.id,['Ember first remembers what the water takes; only then may the thorn be laid.','Three marks glow on the map: Ember in the west, Tide to the north, Thorn to the south.']);return}
         if(f.id==='horizon'){this.say('Kingdom Overlook',['Twice the eclipse has crossed the capital. There is only one sun.','Below the arch, a woman holds her cloak against the wind. She watches the road, not the city.'],[],'Chapter II · The Bell Below','/art/vesperhold.webp');return}
         const echo=ECHO_BY_ID[f.id]
@@ -810,10 +1202,10 @@ export class Game {
         }
         if(f.id==='census-stone'){
           this.mark('inspect',f.id,1)
-          this.say(f.id,['Households: 7,214. Residents: 19,903. Above the total, several rows have been scraped so deep that rain pools in the letters.','At the bottom, a single name remains. Caldus. Next to it is a word you can barely make out: “Paid.”']);return
+          this.say(f.id,['Households: 7,214. Residents: 19,903. Certified by the Office of Continuance. Several rows have been scraped deep enough to hold rain; the subtraction has been initialled in fresh ink.','A surviving line reads “Caldus: paid.” Beneath it, a rule: names accepted toward the stability of the Veil cannot be reclaimed. You have delivered letters to this office.']);return
         }
         if(f.id==='bell-altar'&&this.save.quests.q15?.state!=='ready'){
-          this.say(f.id,[this.save.quests.q15?.state==='done'?'Nothing in the bronze asks you to stay. The mark on your hand no longer hurts.':'There is an empty slot in the altar. You can hear something walking between the columns.']);return
+          this.say(f.id,[this.save.quests.q15?.state==='done'?'Nothing in the bronze asks you to stay. Your mark is quieter. Not healed. Somewhere, the other strand still answers.':'There is an empty slot in the altar. You can hear something walking between the columns.']);return
         }
         if(f.id==='sealing-press'&&this.save.quests.q13?.state!=='ready'){
           this.say(f.id,[this.save.quests.q13?.state==='done'?'A narrow strip of ink runs towards Seris’s hand.':'When the Husk moves, something printed inside it moves a moment later.']);return
@@ -822,7 +1214,7 @@ export class Game {
         this.mark('inspect',f.id,1)
         const ending=QUEST_LIST.find(q=>q.end===f.id&&this.save.quests[q.id]?.state==='ready')
         if(ending){this.finish(ending);return}
-        this.say(f.id,[f.id==='veilstone'?'“Let me through.” It speaks with your voice. Then it repeats the words, too quietly to be asking you.':f.id==='oath-door'?'The latch is shaped to hold three moving lights. Look for the runes, and mind the guardians.':'The old stone is warm to the touch.']);return
+        this.say(f.id,[f.id==='veilstone'?'“Little Lantern. Take my hand.” The voice comes from the stone. You reach before remembering there was no hand left to hold. Seris has turned away.':f.id==='oath-door'?'The latch is shaped to hold three moving lights. Look for the runes, and mind the guardians.':'The old stone is warm to the touch.']);return
       }
     }
   }
@@ -844,6 +1236,15 @@ export class Game {
       if(ob.event==='visit')points=m.features.filter(f=>f.kind==='shrine').slice(0,1)
     }
     if(q.id==='q13'&&region==='archive'&&this.map.id==='archive'&&this.gate&&ob?.event==='kill'&&this.activeActor.y>23*16){points=[{x:29.5*16,y:22.1*16}];text='Cross the open grating to reach the Archive Husk'}
+    if(q.id==='q24'&&ob?.event==='puzzle'&&this.map.id==='annex'){
+      points=this.map.features.filter(f=>f.id==='source-selector'||f.id==='return-selector')
+      const source=RELAY_SOURCES.indexOf(String(this.save.flags['relay-source']) as typeof RELAY_SOURCES[number]),ret=RELAY_RETURNS.indexOf(String(this.save.flags['relay-return']) as typeof RELAY_RETURNS[number])
+      text=`Feed: ${SOURCE_LABELS[Math.max(0,source)]} · Return: ${RETURN_LABELS[Math.max(0,ret)]}. Set Ward circuit / Any hand.`
+    }
+    if(q.id==='c3-side-testimony'&&ob?.event==='puzzle')points=this.map.id==='covenant'?this.map.features.filter(f=>f.id==='c3-pay-counter'):[]
+    if(q.id==='c4-side-testimony'&&ob?.event==='puzzle')points=this.map.id==='annex'?this.map.features.filter(f=>f.id==='c4-raking-bench'):[]
+    if(q.id==='q27'&&ob?.event==='puzzle')points=this.map.id==='training'?this.map.features.filter(f=>f.id==='countermand-press'):[]
+    if(q.id==='q20'&&this.map.id==='witness'&&!this.gate){points=this.map.features.filter(f=>f.id==='witness-latch');text='Open the oath latch with Oren’s account'}
     if(region!==this.map.id){
       const search:[RegionId,Feature|undefined][]=[[this.map.id,undefined]],seen=new Set<RegionId>([this.map.id]);let first:Feature|undefined
       while(search.length){const [r,from]=search.shift()!;if(r===region){first=from;break}for(const f of MAPS[r].features)if(f.to&&!seen.has(f.to.region)&&this.unlocked(f)){seen.add(f.to.region);search.push([f.to.region,from??f])}}

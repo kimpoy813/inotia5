@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "checkpoint": "1.5.0",
+  "branch": "arena/c515d3e1-inotia5",
+  "baseline": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+  "environment": {
+    "browser": "Chromium 158.0.8127.0",
+    "renderer": "software Canvas",
+    "touch": "emulated CDP pointers and emulated CSS safe areas",
+    "physicalDeviceTested": false,
+    "fpsMeasured": false
+  },
+  "cleanInstall": {
+    "command": "npm ci --no-audit --no-fund",
+    "passed": true,
+    "packagesAdded": 58
+  },
+  "units": {
+    "command": "npm test",
+    "passed": 92,
+    "failed": 0,
+    "files": 8,
+    "baselineSnapshotsUnchanged": 4
+  },
+  "productionAuditTests": {
+    "command": ".venv/bin/python -m unittest discover -s tests -p 'test_production_audit.py'",
+    "passed": 15,
+    "failed": 0
+  },
+  "libraryValidation": {
+    "refinedPNGs": 601,
+    "candidatePNGs": 325,
+    "structurallyValid": 926,
+    "artApprovalImplied": false
+  },
+  "proposedContentValidation": {
+    "maps": 15,
+    "quests": 40,
+    "enemies": 25,
+    "items": 50,
+    "runtimeIntegrationImplied": false
+  },
+  "editions": {
+    "unofficial": {
+      "build": "veilbound-5dd3d37249e98c",
+      "precacheEntries": 1019,
+      "typeScriptAndVite": "passed",
+      "browserStats": {
+        "startTime": "2026-12-09T10:05:36.378Z",
+        "duration": 425207.395,
+        "expected": 62,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "scenariosByFile": {
+        "browser.spec.ts": 10,
+        "chapter-four.spec.ts": 9,
+        "chapter-three.spec.ts": 7,
+        "mobile-controls.spec.ts": 13,
+        "redesign.spec.ts": 5,
+        "visual-review.spec.ts": 18
+      }
+    },
+    "original": {
+      "build": "veilbound-7679f8f87e63ce",
+      "precacheEntries": 1019,
+      "typeScriptAndVite": "passed",
+      "browserStats": {
+        "startTime": "2026-12-09T09:58:18.268Z",
+        "duration": 425937.801,
+        "expected": 62,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "scenariosByFile": {
+        "browser.spec.ts": 10,
+        "chapter-four.spec.ts": 9,
+        "chapter-three.spec.ts": 7,
+        "mobile-controls.spec.ts": 13,
+        "redesign.spec.ts": 5,
+        "visual-review.spec.ts": 18
+      }
+    }
+  },
+  "productionGate": {
+    "counts": {
+      "requirements": 1262,
+      "present": 827,
+      "humanApproved": 0,
+      "runtimeVerified": 18,
+      "motionBlocked": 56,
+      "complete": 0,
+      "remaining": 1262
+    },
+    "inventoryAudit": "passed",
+    "releaseCommandExit": 1,
+    "releaseStatus": "blocked as expected; no human-approved requirements"
+  },
+  "evidence": {
+    "gameplayScreenshots": 200,
+    "nativeArtInspectionSheets": 2,
+    "index": "docs/review/evidence.json"
+  },
+  "limitations": [
+    "Only Chapters I-IV are playable.",
+    "No physical Android/iOS, measured FPS, complete human playthrough or human audio/art acceptance.",
+    "No remote deployment or production promotion.",
+    "The standard Playwright Chromium download previously failed repeatedly; the alternate npm-distributed browser runtime was used."
+  ],
+  "sourceCheckpoint": "532eb08dae8005d973c7a584e848ca46ca09edb9"
+}

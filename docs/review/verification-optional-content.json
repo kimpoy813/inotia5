@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "checkpoint": "1.5.1 + optional III\u2013IV testimony",
+  "branch": "arena/c515d3e1-inotia5",
+  "baseline": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+  "commitBeforeEvidence": "2f7a96ee89cd3adee9aa32355d40c602a2f2a831",
+  "frozenCompatibilitySource": "532eb08dae8005d973c7a584e848ca46ca09edb9",
+  "environment": {
+    "browser": "Chromium 158.0.8127.0",
+    "renderer": "software Canvas",
+    "touch": "emulated CDP pointers and CSS safe areas",
+    "physicalDeviceTested": false,
+    "fpsMeasured": false
+  },
+  "units": {
+    "command": "npm test",
+    "passed": 227,
+    "failed": 0,
+    "files": 11,
+    "newOptionalTests": 119,
+    "baselineSnapshotsUnchanged": 4,
+    "additionalFrozenContracts": {
+      "quests": 34,
+      "maps": 14,
+      "items": 46
+    }
+  },
+  "libraryValidation": {
+    "refinedPNGs": 619,
+    "candidatePNGs": 325,
+    "structurallyValid": 944,
+    "artApprovalImplied": false
+  },
+  "releaseAudit": {
+    "command": "python scripts/production-audit.py --release",
+    "requirements": 1262,
+    "present": 827,
+    "humanApproved": 0,
+    "runtimeVerified": 18,
+    "motionBlocked": 56,
+    "complete": 0,
+    "exitCode": 1,
+    "verdict": "BLOCKED"
+  },
+  "editions": {
+    "unofficial": {
+      "build": "veilbound-572cf33eacedfc",
+      "precacheEntries": 1037,
+      "browserPassed": 70,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "original": {
+      "build": "veilbound-7cab8f550ab955",
+      "precacheEntries": 1037,
+      "browserPassed": 70,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0
+    }
+  },
+  "optionalContent": {
+    "sideQuests": 2,
+    "items": 10,
+    "recipes": 4,
+    "enemies": 4,
+    "features": 2,
+    "spawns": 7,
+    "newBrowserScenarios": 4,
+    "balanceMeasured": {
+      "journeys": 108,
+      "classes": 6,
+      "difficulties": 3,
+      "companionPairs": 3,
+      "tonicsUsed": 0,
+      "allJourneysSurvived": true
+    },
+    "evidence": "review/checkpoint-1.5.1/supplies-*.webp"
+  },
+  "transparency": {
+    "browserJourneysUseDisclosedPostAcceptanceCheckpoints": true,
+    "acceptanceSpawnsCombatCraftingCoveredInModelTests": true,
+    "newEnemyArtReviewedByAgentNotHuman": true,
+    "motionOrPerformanceApprovalImplied": false,
+    "productionArtIncomplete": true,
+    "chaptersVToVIIUnimplemented": true,
+    "additionalRecipesOutstanding": 6
+  },
+  "balance": {
+    "path": "art-drafts/review/support-balance-initial.json",
+    "ignoredDraft": true,
+    "note": "Prepared legal checkpoints; actual optional routes, existing encounters, reloads and crafting. HP sampled after model advances. Minimum hero HP was 87.1% in III and 90.1% in IV; no party member fell and no tonic was consumed, so the optional encounters are modest additions, not tuned late-game difficulty."
+  }
+}

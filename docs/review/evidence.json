@@ -1,0 +1,2173 @@
+{
+ "date": "2026-12-09",
+ "browser": "Chromium 158.0.8127.0, software Canvas",
+ "notes": "Actual production gameplay, prepared saves and production UI; touch and nonzero safe-area insets are emulated. WebP conversion only: no compositing or image generation. The separate artInspections array contains labelled pixel-art inspection sheets, NOT gameplay. Historical 1.4.0 captures are retained with their original build fingerprints. The optional-content increment adds six actual gameplay captures from build veilbound-572cf33eacedfc; its native enemy/workstation inspection sheets remain uncommitted drafts and are not human-approved.",
+ "captures": [
+  {
+   "path": "docs/review/after/archive-open.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "0adbf44a3e6ea041da105d31cb397dc92820f733907b8f6db1bf82db860727eb"
+  },
+  {
+   "path": "docs/review/after/archive.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "3383b788a00ba8e7958d4c880abf60af1214ca1f6bf84edbbcea87b5a85ea3b7"
+  },
+  {
+   "path": "docs/review/after/ashen-recap.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 844,
+   "height": 390,
+   "sha256": "fd92b95fd977e9c5a601ab76108f748f0812a32f08ad4c66aa65e7dbee109b52"
+  },
+  {
+   "path": "docs/review/after/bellvault.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "3195a1089db3316c83bf3c5c4bd3ff37335812de98ce7b87f966a2b992e800c8"
+  },
+  {
+   "path": "docs/review/after/capital.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "c285d7103f3bc31f2b602d6984ea37d7ff6d656bf79a8899b00f230d64668042"
+  },
+  {
+   "path": "docs/review/after/character.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "6d6cf2e9377719dcf5bcf35f679c68a254f225206b9bbae0a7d20a81d353f0c4"
+  },
+  {
+   "path": "docs/review/after/covenant.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "37a749179ace62935a04b642dcba40c8ea99a35e07ba5f4ff6f62471ad4481b4"
+  },
+  {
+   "path": "docs/review/after/creation-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "a6cec2ddd420672735e958ec8fb25bda120e3011e9b6ff33e8f918122da483f4"
+  },
+  {
+   "path": "docs/review/after/creation-1920.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "c9fc79e2f425084313492c33e777842512e71780dc5b8dd9fd60331ba3b97a37"
+  },
+  {
+   "path": "docs/review/after/creation-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 390,
+   "height": 844,
+   "sha256": "491fd03522943690ed7ec5363fdf1b30c990bf8e6d9ccb1ce59989a75caa059a"
+  },
+  {
+   "path": "docs/review/after/creation-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 844,
+   "height": 390,
+   "sha256": "509cf50ab8ea5bbc46335521b27aa707fde335a9ef3d0ccabda2bc2116088059"
+  },
+  {
+   "path": "docs/review/after/forest.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f908bc034e5000f45ecdf18a374631e9837d3c88efe4ba8b03604be14d461b27"
+  },
+  {
+   "path": "docs/review/after/gloomroot-combat.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "feb3b87af1dae4200f980fdfa8cb3114cd3a7133676f9877ebc29ef6caedbde6"
+  },
+  {
+   "path": "docs/review/after/hud-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "8eadbb8984f450d8a02ab4eb042a6f8b15f15e3267b8cf21f2424225c21ec311"
+  },
+  {
+   "path": "docs/review/after/hud-1920.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "9102851b9c0e72d1ee9649167a5d3ba227195a13b60ffc58eb83c74edeafb7e2"
+  },
+  {
+   "path": "docs/review/after/hud-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 390,
+   "height": 844,
+   "sha256": "523a36579c0037b5cafb7de3c49a74f475ad5d0318560fd9468c1c86e8451d73"
+  },
+  {
+   "path": "docs/review/after/hud-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 844,
+   "height": 390,
+   "sha256": "97f0970d45b6e3a692f2ed8e64cae222a67c8106e6b48bd8b91fce2285a6765d"
+  },
+  {
+   "path": "docs/review/after/inventory-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "fec579ab583804afcb9d8c1e0fec1af0b67d7bfd35ac6c36dbe64b064d31a0ce"
+  },
+  {
+   "path": "docs/review/after/inventory-1920.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "5f205aa5cdf717de8adea0aa0fc2706c16d04d9c7aa34cbb9238f704d4757197"
+  },
+  {
+   "path": "docs/review/after/inventory-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 390,
+   "height": 844,
+   "sha256": "7ce9fe1352b6546590f31f13871cd30a9a49bbceac7534392cc181f6375843c9"
+  },
+  {
+   "path": "docs/review/after/inventory-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 844,
+   "height": 390,
+   "sha256": "8d66a6331cae675228b9339a3a11ed8ac5d5cd8a1d0e1f5d0280c925549ced86"
+  },
+  {
+   "path": "docs/review/after/inventory.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "fb414877d23aa8cc28e3adc1c0cf478b66e6f60e3770768588074b77a60e056d"
+  },
+  {
+   "path": "docs/review/after/journal.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "aa66d0003c232d12b9c5c06a042bc94e0c977632c74675e72eb0414c9560ff32"
+  },
+  {
+   "path": "docs/review/after/last-bell-combat.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "680de0fd5d2709130d9659195456ec986080d46e3a0e2f1c622749a6db2c9abb"
+  },
+  {
+   "path": "docs/review/after/map.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "e62d9a7e40c50f05867ab4ac700e636dc09cbd8175b9127862b8223d00b702d1"
+  },
+  {
+   "path": "docs/review/after/north-complete-free.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "ec86c7fadc0358fdf3e4de0fe9104461e934dc5272c50f8de0ad810072b8a2fe"
+  },
+  {
+   "path": "docs/review/after/north-complete-sealed.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "a5c946ef515fc9427331c5155a5216f41950655161f0fea351025230a296552a"
+  },
+  {
+   "path": "docs/review/after/north-edition-unofficial.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "3d50158d74af880574e1b1adccb585433a9c46a3741f3a964fada8e061a21985"
+  },
+  {
+   "path": "docs/review/after/north-ending-free.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "07a6bcd4495ddb0b09253f9928f7798ed37d28b3d605397c843b174ed6dcd935"
+  },
+  {
+   "path": "docs/review/after/north-ending-sealed.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "16bdd151b8de3efdc227cd417f02ceebce8f00dc8575d2269b06ad8dc81aa933"
+  },
+  {
+   "path": "docs/review/after/north-executioner-phase-three.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "07ecb5ed7baf138d44731ea4c4db094223efdde4f1d1b70e591334077165f5ed"
+  },
+  {
+   "path": "docs/review/after/north-executioner-phase-two.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "dbd5ad39077385bd16bc38cb35d8181af048159530f226d7417f898a8dda0632"
+  },
+  {
+   "path": "docs/review/after/north-executioner.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "51d726ef3f565004fc7dfe63e0332f3c4a2ac698aa41946663b9f448859d4273"
+  },
+  {
+   "path": "docs/review/after/north-order-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 390,
+   "height": 844,
+   "sha256": "3e8a0eb0fe979c7b7430e227be08c0db1c9eb152d16f4611ec73e6940c49ca07"
+  },
+  {
+   "path": "docs/review/after/north-order-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 844,
+   "height": 390,
+   "sha256": "0c848bd95adc86f06c57dce549f098e14c4292a359a84854a59b7708b50b4ca9"
+  },
+  {
+   "path": "docs/review/after/north-oren-dialogue.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "742ec6c2cde1e6c10e068050fff18b8d01d070039de4c162960964d1facd54a4"
+  },
+  {
+   "path": "docs/review/after/north-sibling-letter.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "693dc6e4e144089829daa2e52e419d6ab968f74f9426f1605622b868e190bace"
+  },
+  {
+   "path": "docs/review/after/party.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "b28e37cd009424c7f57b6467f1b336ed8c3f8d43c58321231bcdd1bffc1a6d10"
+  },
+  {
+   "path": "docs/review/after/pass.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "3aa245c880f0d4e275247017f06eee88ae89807772c8bc4cacfeb6b2d1904ef8"
+  },
+  {
+   "path": "docs/review/after/prologue-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "cb4de787deb7fbc523bc586af7c4425b2b237decbe5781137f5be2b2eabf5caa"
+  },
+  {
+   "path": "docs/review/after/prologue-1920.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "487936dcaa02b3d2b1ac17b9ea0992eeeca705778b822a993ac323b3bc5dc959"
+  },
+  {
+   "path": "docs/review/after/prologue-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 390,
+   "height": 844,
+   "sha256": "fa543596c084adb3261c5da56d4e9c25b27d247ad3535efc5fbb1efe8be1a8c3"
+  },
+  {
+   "path": "docs/review/after/prologue-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 844,
+   "height": 390,
+   "sha256": "ce6d4ad8fbad42d59d00e6d248041746fab676f99884a113285d36e437650b18"
+  },
+  {
+   "path": "docs/review/after/road.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "6eb4fe3653253a1b2a09da7fd39893524b2272d1b947eaf410f73ae0ce94661e"
+  },
+  {
+   "path": "docs/review/after/skillbook.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "6cde91fcaf384e247f7c6be61d26e2c783f3284207166eb96a03b04801aed311"
+  },
+  {
+   "path": "docs/review/after/spire.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f208ee6861cca929a38ae5c09d8c98d2997ad7c55849cdf2518a07285e52a743"
+  },
+  {
+   "path": "docs/review/after/title-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "412c81413d78bd5bc1ff5be10a10c159ee2bc808ef27cb416b1444bf5f2332b4"
+  },
+  {
+   "path": "docs/review/after/title-1920.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "93e92682b2973f57757506e898c786deb716bfa4602bd2c8711e86b6470c61af"
+  },
+  {
+   "path": "docs/review/after/title-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 390,
+   "height": 844,
+   "sha256": "39f977923489a2c959c8b95799ba81fca4761877ad772979a93da4c4b405ca76"
+  },
+  {
+   "path": "docs/review/after/title-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 844,
+   "height": 390,
+   "sha256": "0cd12635968dafe558d7747a9913bd1ffbb29fcbc04901cbfacbb0b0df7d6630"
+  },
+  {
+   "path": "docs/review/after/training.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "0cf2049be1c4cccc56609bc1636b7371b3e7cd646e81c03b80b92dea0504f031"
+  },
+  {
+   "path": "docs/review/after/veyra.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "e26b95e1b20478dc0527ea4ee1200aa7963962b8c0dbaf9df795cc5ec9148c7f"
+  },
+  {
+   "path": "docs/review/after/village.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "c324525963e012f098ed02dafbeb1fed687dd2c53be3ae422aedbb2080e143d2"
+  },
+  {
+   "path": "docs/review/after/watchbook.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "317baf8289f0c13edcd5ebf5fff383564ef03cb002f9d0b72cdfce6a6e9f701b"
+  },
+  {
+   "path": "docs/review/after/witness.webp",
+   "edition": "unofficial",
+   "build": "veilbound-22151a88e058df",
+   "width": 1280,
+   "height": 720,
+   "sha256": "383c0d786315562d11f2d71f3da963af9e5cb67784ab6b4d2c43c6d2be64ebe0"
+  },
+  {
+   "path": "docs/review/original/title-1280.webp",
+   "edition": "original",
+   "build": "veilbound-677118f7f7e677",
+   "width": 1280,
+   "height": 720,
+   "sha256": "79a3ffab8dd7f4e561a0d7db0450d46ba2500282b8f8bd17b8b8430041c209ea"
+  },
+  {
+   "path": "docs/review/original/prologue-1280.webp",
+   "edition": "original",
+   "build": "veilbound-677118f7f7e677",
+   "width": 1280,
+   "height": 720,
+   "sha256": "795e11544fd3067fecd1b66caae26226463dc880063e8edd6b6ff5fd64ec83e5"
+  },
+  {
+   "path": "docs/review/original/north-edition-original.webp",
+   "edition": "original",
+   "build": "veilbound-677118f7f7e677",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f70e21770eb3717c777e55ba32cd6c3d050732e4d7edf7f8934ed88293312b40"
+  },
+  {
+   "path": "docs/review/before/archive.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "42c7ab1e4e8b5f296584b3ec9308c1f4fe2e5d2199b3f3cadd32400540d2e13d"
+  },
+  {
+   "path": "docs/review/before/bellvault.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "e3026dd41d9897373ab752890372b819f15f560b9893a3bcc8fa29a4844678d3"
+  },
+  {
+   "path": "docs/review/before/capital.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "5a468a43bf4d1f18f2ea756cbbb3783f224a50035aef06c5589abfb280a4c03c"
+  },
+  {
+   "path": "docs/review/before/character.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "4b8a5514ccba90b2e5e16b41afb11f94e0391e6ba900b11cab034e1124d42b54"
+  },
+  {
+   "path": "docs/review/before/creation-1280.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f4d06e7e1cd8cfd640a0798e569c9cb496efe5e68bdeb7cc27ed223a2625ee88"
+  },
+  {
+   "path": "docs/review/before/creation-1920.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "763f0bb7a7904e6e2c9d356d2279617f8f41a9530b23b34316f34e3b0c7cd3b2"
+  },
+  {
+   "path": "docs/review/before/creation-390.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 390,
+   "height": 844,
+   "sha256": "30ebaa856e240876b6e9061cbfb6db659de56ac67bca6ddd3360e5049a10eb2e"
+  },
+  {
+   "path": "docs/review/before/creation-844.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 844,
+   "height": 390,
+   "sha256": "b1b69b9b5ce7c11300ea6eb29270a910a6b11f3be2a8b9d66028079e8684f2ba"
+  },
+  {
+   "path": "docs/review/before/forest.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "ca60d8c27a7d206dcf88e9e55199d5ad3ad0d2837c34b5bd91934829b77c712c"
+  },
+  {
+   "path": "docs/review/before/hud-1280.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "908f5b58a4d3eea161e8c2420919bb627465c6afa1a244bb4a122b1c037f132a"
+  },
+  {
+   "path": "docs/review/before/hud-1920.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "91a2b15fae132cf382c8cd91bea3d6cc89e0abe5a2b9ecade8fb38fc34caad42"
+  },
+  {
+   "path": "docs/review/before/hud-390.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 390,
+   "height": 844,
+   "sha256": "d5fe2d5458df9c19072266018fc2b5621714c9baf21403cba8590534d90f162a"
+  },
+  {
+   "path": "docs/review/before/hud-844.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 844,
+   "height": 390,
+   "sha256": "5f5d04b83a0a7885764db39252838797f6a993f6c3146ee7e2822fed86cfd22a"
+  },
+  {
+   "path": "docs/review/before/inventory-1280.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "2bee36d1f9578d90a8f926cc6ab47b6b93bcbc26b99bc17a26dba55c36826963"
+  },
+  {
+   "path": "docs/review/before/inventory-1920.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "5e3b5ab36f6df2263e6cca9ed9882806f5f92415f73ba762407456af5fedc456"
+  },
+  {
+   "path": "docs/review/before/inventory-390.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 390,
+   "height": 844,
+   "sha256": "7ea2d039b52924e5b318a82476297a85f35a93f6c08a551c0b8af522299f8fb5"
+  },
+  {
+   "path": "docs/review/before/inventory-844.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 844,
+   "height": 390,
+   "sha256": "fad3602a2fdf474fb150f20e3d5a3783df4d5120afdca5c9fdeb37f69e4a48b4"
+  },
+  {
+   "path": "docs/review/before/inventory.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "2d2381fda0963e3acd400c3bd9cdf99d8918e21d3f5daf445add0023b0e1d7ca"
+  },
+  {
+   "path": "docs/review/before/journal.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "6a1497fe3fb19d0c70ac22fb26d393b7c2f782178b27fc07a8d6066a277b5fcf"
+  },
+  {
+   "path": "docs/review/before/map.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "d87f23faf57f8702a21ffd4317ec444f455d0028fa9ae5a843398ca1a42bfd06"
+  },
+  {
+   "path": "docs/review/before/party.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "a4b3b5e9e55093bef0ebfe03a3b91843c73b5ec951c37b91f650729b88310269"
+  },
+  {
+   "path": "docs/review/before/pass.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "ea3fcbe4b42658b008762bd4925608ed6b7c990e355157e5aa2b23453764eaa2"
+  },
+  {
+   "path": "docs/review/before/prologue-1280.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "386fa1ccad27d4edb2ba8dc713deb5383204a4d5dcb2b280db3ff10add30fe50"
+  },
+  {
+   "path": "docs/review/before/prologue-1920.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "67c81468af18e6a86bb24dea00828bfd98f40cf3588110c80808884a7ae8fb96"
+  },
+  {
+   "path": "docs/review/before/prologue-390.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 390,
+   "height": 844,
+   "sha256": "ef7908f932830bcfdc0b2e333b26b59f3831190d7efecf786455c21ea5206949"
+  },
+  {
+   "path": "docs/review/before/prologue-844.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 844,
+   "height": 390,
+   "sha256": "909055adfee5394947500dd772d44d10ec37b81e6204e948e4710e1e79e86c08"
+  },
+  {
+   "path": "docs/review/before/road.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "d97d21c46f986b8af575fe1d857b6c08002ae9ac2800a3d4666d9a798710be83"
+  },
+  {
+   "path": "docs/review/before/skillbook.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "bb98214ed56da9f037773b292967955d95503801391c8a6b09799692f56f95f2"
+  },
+  {
+   "path": "docs/review/before/spire.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f73b334b178e0a07f1367bb9a09f5e8a52c57b015847c337378eed8b2070be20"
+  },
+  {
+   "path": "docs/review/before/title-1280.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "584530bb920a9ca38a04589aa69ae0fa2587cae7506ab81a836d2b19da51a6a3"
+  },
+  {
+   "path": "docs/review/before/title-1920.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "928287cdf8e0b1e2d31dba23877669b9abca6da3547e8ddbb372de6aac56a8f7"
+  },
+  {
+   "path": "docs/review/before/title-390.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 390,
+   "height": 844,
+   "sha256": "df9e7379b55f2155510d6926833969314394afd69cf91d0c9f06b8d8f24bb6dc"
+  },
+  {
+   "path": "docs/review/before/title-844.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 844,
+   "height": 390,
+   "sha256": "1bc4c1541ac2655dcb93a391d9de9c2342e599a76c4ef00f0671a0747faa4aca"
+  },
+  {
+   "path": "docs/review/before/village.webp",
+   "edition": "baseline",
+   "baseCommit": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+   "width": 1280,
+   "height": 720,
+   "sha256": "092b1ed906d3b9e8b332124858a855428a801b097d0a18a11f9ea5f3a8a2a339"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/creation.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f6b7b249c9c6924f8c5762c1c12131a5a732f830712ca63bdb3cb15b70058e7f",
+   "source": "test-results/browser-hero-art-and-prolo-23120-the-first-save-and-gameplay/creation.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/prologue.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "0433a32dacaaa8f8ee0e762c8c9df494c67c70c4fc71f0975c850d9f6d28e7f6",
+   "source": "test-results/browser-hero-art-and-prolo-23120-the-first-save-and-gameplay/prologue.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/watchbook.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "a44a110351040b72df4829e1b0308c87e7b71dc6810fb24bb57e3165c5c6a8d3",
+   "source": "test-results/browser-hero-art-and-prolo-23120-the-first-save-and-gameplay/watchbook.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/lumenford.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "8959c6c54a122453408b1151f6cc24e10693199e6024ef6cd201a1ab576b9d2d",
+   "source": "test-results/browser-hero-art-and-prolo-23120-the-first-save-and-gameplay/lumenford.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/portrait-prologue.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "789195ccf16e3aeb71cc7e317ef9b9502f4286ad4b338dde318315e6ef26c19f",
+   "source": "test-results/browser-portrait-touch-the-18020-game-menus-remain-reachable/portrait-prologue.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/portrait-touch.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "c892c86909522587b812b225bd5f0b177dce219ed89e8f2e5b39455f3ac5ed40",
+   "source": "test-results/browser-portrait-touch-the-18020-game-menus-remain-reachable/portrait-touch.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/boss.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "b619baf7e5b6e3e0eb0703c895c848e68a3e7d2d25b4d938a99038b814a438fc",
+   "source": "test-results/browser-boss-arena-party-e-a1502-nd-export-use-production-UI/boss.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/title.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "5812b1e9cabd687609cbf98e6c01fa8a88a204871aee3ae85dc22ff1cde372aa",
+   "source": "test-results/browser-a-Chapter-I-save-o-326b2-ision-and-continues-offline/title.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/veyra.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "2e7c9faa11618564b82c7a6d8a81e5afad45135f734e83521aff6b803246b1d1",
+   "source": "test-results/browser-a-Chapter-I-save-o-326b2-ision-and-continues-offline/veyra.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/vesperhold.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "3f7e588fee734c02ace4e25fd9c07f4a9d2cdd65dca562853787693846101298",
+   "source": "test-results/browser-a-Chapter-I-save-o-326b2-ision-and-continues-offline/vesperhold.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/ashen-recap.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "1231a2c1de5cd23dc886b8aa661010eb16eb739f26094f9f8c0b21e8f928551a",
+   "source": "test-results/browser-touch-Chapter-II-s-e4446-ecords-Veyra-in-the-journal/ashen-recap.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/touch-hud.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "ef06225446cd668f5b1792f3c017900d7abdce5fbfe8cc9ee4fc4753e2082e91",
+   "source": "test-results/browser-touch-Chapter-II-s-e4446-ecords-Veyra-in-the-journal/touch-hud.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/last-bell.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "cb7d5c37841cb7d80c01cb42fd30f4555a179fb28f4b6465a8db10c15ec35f49",
+   "source": "test-results/browser-the-Last-Bell-read-8b7ac-rec-vision-and-final-choice/last-bell.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-admissions.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "41ca83dcd97d36ee32c739ff37d2d111c23ab6a3248ddfd804518f0dc0043a82",
+   "source": "test-results/chapter-four-a-real-northe-96ada-ad-and-Naima\u2019s-witness-door/testament-admissions.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-naima.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f39a1482f63479eeb3affb5ba4f26121243ce7f535a332a082ad9fe1285e6b80",
+   "source": "test-results/chapter-four-a-real-northe-96ada-ad-and-Naima\u2019s-witness-door/testament-naima.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-correction.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "a590748efcc33039b1e0273c457c7a047a38f6f17c165277920a31aa2a98c8b5",
+   "source": "test-results/chapter-four-the-corrected-b1cba-essel-or-forced-recruitment/testament-correction.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-lyra.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "0922546ad373bf982371ab7a19e0f312ae282ee0d2addf1b175eaadcc98d6796",
+   "source": "test-results/chapter-four-the-corrected-b1cba-essel-or-forced-recruitment/testament-lyra.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-circuit-locked.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f9d85465d95cb56361ee4344e06da1c402ecb52cf1ed53024de01799d9f9451b",
+   "source": "test-results/chapter-four-the-real-feed-bbc58-deliberately-chosen-release/testament-circuit-locked.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-circuit-calibrated.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "820f5a6f00e8886c17fc995c28e1f50e4b26bd913f4c99e81a652338c65a38de",
+   "source": "test-results/chapter-four-the-real-feed-bbc58-deliberately-chosen-release/testament-circuit-calibrated.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-method-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "2a8a1ae62f208d43f34659600374fda4f833911c8c3d398b8ff782f47f7791f4",
+   "source": "test-results/chapter-four-the-laborator-df0aa-ult-touch-choice-on-844\u00d7390/testament-method-844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-method-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "720866d5a284cbbb8a6435da4ff3c4f1199af5a6bbe7be5d6779ec8f39882363",
+   "source": "test-results/chapter-four-the-laborator-2dd37-ult-touch-choice-on-390\u00d7844/testament-method-390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-inquisitor.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "94abeaf32daf01a27e2c6602c4bd3541f7386ac4ec5827817ba88f81a497aa3e",
+   "source": "test-results/chapter-four-the-Radiant-I-6d0d5-ents-can-release-themselves/testament-inquisitor.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-inquisitor-phase-two.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "aca30f50282f4315473137ee2ad8598a170296a0f3430764448eac9c1dd3fde7",
+   "source": "test-results/chapter-four-the-Radiant-I-6d0d5-ents-can-release-themselves/testament-inquisitor-phase-two.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-inquisitor-phase-three.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "23dde8b7c30b0cb6042da753d898f16483b3b90eea007eacb521cdc91c53346b",
+   "source": "test-results/chapter-four-the-Radiant-I-6d0d5-ents-can-release-themselves/testament-inquisitor-phase-three.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-release.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "6fb993233bf763ce91487def3e1a636e90683e83b6bbecebc332c4b96ca6f348",
+   "source": "test-results/chapter-four-the-Radiant-I-6d0d5-ents-can-release-themselves/testament-release.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-ending-commons.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "fc22acc18d7388bbed5a58b08f1cf8cbd8b0e10afcaa1de2b3120369e0f937dc",
+   "source": "test-results/chapter-four-the-commons-p-3083b-ard-after-an-offline-reload/testament-ending-commons.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-complete-commons.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "5c1b72eb94e7c176d9435b5097a5cfd3f2d27e54d7a61d66128ef8b4fa707df8",
+   "source": "test-results/chapter-four-the-commons-p-3083b-ard-after-an-offline-reload/testament-complete-commons.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-ending-escrow.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "6ae85f65eaf29086eb6f730ccdea5bc4835c3a17b5318017f68f7b1f29317ab7",
+   "source": "test-results/chapter-four-the-escrow-pr-2da2e-ard-after-an-offline-reload/testament-ending-escrow.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-complete-escrow.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "ca3310521ff945481b74fbab4b61aa7d04b5f59f191d9e41c8627f6b5418e338",
+   "source": "test-results/chapter-four-the-escrow-pr-2da2e-ard-after-an-offline-reload/testament-complete-escrow.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/testament-edition-unofficial.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "e6c806e718a28482d4620f5e52a70fb07d1f2ad81a0bf908ad7533a520508ff4",
+   "source": "test-results/chapter-four-the-sanctuary-a0159-rms-a-missing-person\u2019s-fate/testament-edition-unofficial.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-oren-dialogue.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "89978db80000166fbbd508bb97f6812397c4a89eadb8f24a642553b0a3a1fad1",
+   "source": "test-results/chapter-three-a-real-Chapt-eb1c5-rn-road-and-introduces-Oren/north-oren-dialogue.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-order-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "3f2eb36922624a768d18db179c9e20e66ed7ca1078b95e3d1eaa3064fae6e00d",
+   "source": "test-results/chapter-three-saved-kill-o-fc3ee-reachable-choice-on-844\u00d7390/north-order-844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-order-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "17bf413879546ef425c10517bc89d39e819f5d73802098c5294491038d2703c6",
+   "source": "test-results/chapter-three-saved-kill-o-2c805-reachable-choice-on-390\u00d7844/north-order-390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-executioner.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "be718cd52d5eebd0d8b77f1155ce54f0c45319384e279f45ca320c88fafd5c7f",
+   "source": "test-results/chapter-three-executioner--f7684-duction-renderer-and-combat/north-executioner.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-executioner-phase-two.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "55b499399c3be43e2121406343f227fdd1b84bfdc8dfea50b5b05e33dcc198e5",
+   "source": "test-results/chapter-three-executioner--f7684-duction-renderer-and-combat/north-executioner-phase-two.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-executioner-phase-three.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "da855187c204e12c1d89d1239b3fe728657da692f73a279989e103a06aed6769",
+   "source": "test-results/chapter-three-executioner--f7684-duction-renderer-and-combat/north-executioner-phase-three.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-sibling-letter.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "4c03c2cf5c8b756c3384b1985a5af0c9d071720bad536d4d45a0ed4c4896fe45",
+   "source": "test-results/chapter-three-executioner--f7684-duction-renderer-and-combat/north-sibling-letter.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-ending-free.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "d3b7d83189f77fa5a78f1bd1440321416bc937a8b843bb2748c50f9204685081",
+   "source": "test-results/chapter-three-northern-fre-f456f-d-survive-an-offline-reload/north-ending-free.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-complete-free.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "6fa8ed22617445ad1920938df9c1276f5cf40c65b0dfc87ee4875bab668e7243",
+   "source": "test-results/chapter-three-northern-fre-f456f-d-survive-an-offline-reload/north-complete-free.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-ending-sealed.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "424f63d593bf9b16be633e38fdfd31cd9a6a5322bdae8a259e0a387298307029",
+   "source": "test-results/chapter-three-northern-sea-e7bc8-d-survive-an-offline-reload/north-ending-sealed.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-complete-sealed.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "8d309c6c0c99b5c0e889862ea1bc77897e1b625f223c946fca94fd6fc17f8610",
+   "source": "test-results/chapter-three-northern-sea-e7bc8-d-survive-an-offline-reload/north-complete-sealed.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/north-edition-unofficial.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "a286e27bab5d064ed0c9371711ea3ee500bef6f0e36d866ccc33173455c75683",
+   "source": "test-results/chapter-three-selected-sto-888f9-d-northern-witness-dialogue/north-edition-unofficial.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/classic-844x390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "8e80f09a47ff98c5ea1ee87c2f950d3bd9a8ef396c8ed6e93e69248bc15a56e0",
+   "source": "test-results/mobile-controls-classic-to-f68eb-ll-shortcuts-and-menus-work/classic-844x390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/shortcuts-844x390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "3ca86df167289cd07b6a55f070d235ffa2ae3aa6f8809c9e895b2bd9772a7c6b",
+   "source": "test-results/mobile-controls-classic-to-f68eb-ll-shortcuts-and-menus-work/shortcuts-844x390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/safe-area-844x390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "a297b01491b48b904a541bf4f922980814a9017a06952e24dbfa37ece1b7112a",
+   "source": "test-results/mobile-controls-classic-to-f68eb-ll-shortcuts-and-menus-work/safe-area-844x390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/classic-667x375.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 667,
+   "height": 375,
+   "sha256": "78381e682bebc5ee906eaa82f3fa8320b09f1bef59168010149bf9b8e03e6daa",
+   "source": "test-results/mobile-controls-classic-to-aa992-ll-shortcuts-and-menus-work/classic-667x375.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/shortcuts-667x375.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 667,
+   "height": 375,
+   "sha256": "60f379b16d769b41c352af24af4a9be1f2ed59a21aae6e562ce93390bf21d225",
+   "source": "test-results/mobile-controls-classic-to-aa992-ll-shortcuts-and-menus-work/shortcuts-667x375.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/safe-area-667x375.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 667,
+   "height": 375,
+   "sha256": "66799b38b0942fc7369584895ef84a990743ec2d1de98ab468a7a8a0a0c02b7c",
+   "source": "test-results/mobile-controls-classic-to-aa992-ll-shortcuts-and-menus-work/safe-area-667x375.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/classic-390x844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "2a298e1e3c7699a05389b36d404314397ee107d2c7e5758232c11a36b5b6c3c0",
+   "source": "test-results/mobile-controls-classic-to-2dc8e-ll-shortcuts-and-menus-work/classic-390x844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/shortcuts-390x844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "af2d2e1aa2f247bbb9d1a1ea9573f5c5b3196b570c65595032145f02572cbb44",
+   "source": "test-results/mobile-controls-classic-to-2dc8e-ll-shortcuts-and-menus-work/shortcuts-390x844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/safe-area-390x844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "9174f6bad2744826d61b669366f1771b2a7cb6c91bf610010fbf49615afc05e0",
+   "source": "test-results/mobile-controls-classic-to-2dc8e-ll-shortcuts-and-menus-work/safe-area-390x844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/classic-320x568.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 320,
+   "height": 568,
+   "sha256": "4e6b25b9b7b8b4beab47e53f2aee2d22097c60235d70a89e31fc59fb322bb553",
+   "source": "test-results/mobile-controls-classic-to-23ac8-ll-shortcuts-and-menus-work/classic-320x568.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/shortcuts-320x568.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 320,
+   "height": 568,
+   "sha256": "2f113288288e9c9c688bfd7308cc4bf2fe92eec1a0ece1a6274d69a339efab13",
+   "source": "test-results/mobile-controls-classic-to-23ac8-ll-shortcuts-and-menus-work/shortcuts-320x568.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/safe-area-320x568.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 320,
+   "height": 568,
+   "sha256": "d63fcd2c70d7dc29b69d434898585dca874f4c28ea776b273b3f7fe74441b877",
+   "source": "test-results/mobile-controls-classic-to-23ac8-ll-shortcuts-and-menus-work/safe-area-320x568.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/classic-1024x600.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1024,
+   "height": 600,
+   "sha256": "b3062365ec2823a0f90966c14a5faec41b692fc2530b52bf22fffb64b50eb308",
+   "source": "test-results/mobile-controls-classic-to-e2265-ll-shortcuts-and-menus-work/classic-1024x600.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/shortcuts-1024x600.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1024,
+   "height": 600,
+   "sha256": "965d3681faecadc1477b7e9c251cd57cd44e6b78be244e0fb0fcfc58926a207e",
+   "source": "test-results/mobile-controls-classic-to-e2265-ll-shortcuts-and-menus-work/shortcuts-1024x600.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/safe-area-1024x600.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1024,
+   "height": 600,
+   "sha256": "0c23d366ed275c488c9fd1a546e0f0a7107f496fbbcb2e27701bfc5f1460f702",
+   "source": "test-results/mobile-controls-classic-to-e2265-ll-shortcuts-and-menus-work/safe-area-1024x600.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/moving-pressed-skill.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "b5f1b064e9525f1cf5a7da5178644fa25f2bead5b878c09b2399ee194f19d9e2",
+   "source": "test-results/mobile-controls-real-CDP-m-a130b-a-modal-without-stuck-input/moving-pressed-skill.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/multi-touch-after-switch.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "10cfaac6cb9e1a0bec54385c8f12e6e1cca94ae3af912ab915604b1e9e3d0432",
+   "source": "test-results/mobile-controls-real-CDP-m-a130b-a-modal-without-stuck-input/multi-touch-after-switch.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/moving-contextual-attack.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 667,
+   "height": 375,
+   "sha256": "e2c04b0fdc6266a6b7b1366f03a39b099cf7e04f0d2608301097d81f40f57927",
+   "source": "test-results/mobile-controls-CDP-move-p-f053d-t-capture-stop-the-held-pad/moving-contextual-attack.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/held-skill-no-repeat.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "1ffb8017757afe1934426f29ad6c3b30fa178b284e253aea2fe7a076d237be21",
+   "source": "test-results/mobile-controls-holding-a--9ed1e-resh-contact-can-cast-again/held-skill-no-repeat.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/boss-safe-area-844x390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "af0d3ede1780fa7298fb8b91e0cf3b9d1e5fcced6c274acaa790ab7e23d9b2a7",
+   "source": "test-results/mobile-controls-boss-tells-59d17-safe-area-insets-at-844x390/boss-safe-area-844x390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/boss-safe-area-320x568.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 320,
+   "height": 568,
+   "sha256": "ef59eb3a2ac4107dc7e7bed3c4c646dae2b2455713e50cefb8c263446bbe17c3",
+   "source": "test-results/mobile-controls-boss-tells-67ad8-safe-area-insets-at-320x568/boss-safe-area-320x568.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/mobile/chapter-notice-320x568.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 320,
+   "height": 568,
+   "sha256": "36c4179fd37586c77418ec3cb9454bc0131e9578b3ebb62fc4f6ebd5bbc0f959",
+   "source": "test-results/mobile-controls-a-chapter--2b7f3-he-smallest-portrait-layout/chapter-notice-320x568.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/village.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "9dd6821ebf5911a92b79a1890aa047e159fc8f550a2bd97a2dd97ba192670d5d",
+   "source": "art-drafts/review/after-1.5.0/village.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/road.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "ccb0af389283306c059eb86a16a157968024bedf2ec2e7a973fbab3120e58e92",
+   "source": "art-drafts/review/after-1.5.0/road.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/forest.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "a6a2295d4e4714e792835c05e71166ca17f48ef51d20d58a7cafe53e37cc0ea6",
+   "source": "art-drafts/review/after-1.5.0/forest.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/spire.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "034f03c226191b2d058bdd65ae95834451f5f021d1c96958b52be41f8a969612",
+   "source": "art-drafts/review/after-1.5.0/spire.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/pass.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "8bf4b1b228368a1f6d328f410ae70dbba8040d01030183e0b0d549bb068c2b2e",
+   "source": "art-drafts/review/after-1.5.0/pass.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/capital.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "067b4ff4090184d8b487605a0ac683dbc77786ad19d5fefa0ff14074b75099c6",
+   "source": "art-drafts/review/after-1.5.0/capital.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/archive.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "4d7e114406a3f3c4db069434e485bff6e9354ee7402a4722f44ade0192d81686",
+   "source": "art-drafts/review/after-1.5.0/archive.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/bellvault.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "6b01d77c3961e503b151dbd7c52b0cd1dce2f53bdc8980db78fdb37751ad38d6",
+   "source": "art-drafts/review/after-1.5.0/bellvault.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/covenant.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "b94e3a7ac744d39dd69a95bf90985a35915a7d0b323dd069eca52f321d85d243",
+   "source": "art-drafts/review/after-1.5.0/covenant.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/training.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f81b91a1f69d068645c99f6cc7f042a49e6b1c4091a8eb5c410a6936e3a52ca1",
+   "source": "art-drafts/review/after-1.5.0/training.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/witness.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "429cb4146908511db912680f3870d8899b53dc313897e069b3f480dcd4840ed1",
+   "source": "art-drafts/review/after-1.5.0/witness.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/pilgrim.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "0a43babead2f18b8c0ee57e32c00221c36e50e0ed5efaf49097db86a6babfaa4",
+   "source": "art-drafts/review/after-1.5.0/pilgrim.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/sanctuary.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "0f08c7b484057eeba9e6d0b9dd9eef9792eb7670d32e5524cbeadcc9b36474b2",
+   "source": "art-drafts/review/after-1.5.0/sanctuary.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/annex.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "660003e7225caca8be0482f6fd8786f90070e33daa0e0e58ee7a4d81688f6d31",
+   "source": "art-drafts/review/after-1.5.0/annex.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/inventory.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "9241701c9545de8b44d7347cccff99431c2ae13b831d3ef966502152baaac7fb",
+   "source": "art-drafts/review/after-1.5.0/inventory.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/skillbook.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "22906edb00fa3097fcf9c14fee69654b6426e485f4ba02475b1494d10c7b68bc",
+   "source": "art-drafts/review/after-1.5.0/skillbook.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/character.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "303b254977ffc04de79b793627ff35264e40596c3bf222e778708d7b1a50b334",
+   "source": "art-drafts/review/after-1.5.0/character.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/journal.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "69905d98d3e758032d25742e15140ea8198ea33b4560f7c2c0309e9ce0383423",
+   "source": "art-drafts/review/after-1.5.0/journal.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/party.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "e7c468511198ddb757a15795fc5862f235f30fbbf33aeb7b7f86651b9672cecf",
+   "source": "art-drafts/review/after-1.5.0/party.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/map.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "7c51384e678da56859e9be4ac5b08aa2d7f793489ba822451f3ab7651bfc1faf",
+   "source": "art-drafts/review/after-1.5.0/map.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/title-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "cc9823b1f30b96e262c634a221b1558b79ea7cc1f5a0bd4179639fe3e908b720",
+   "source": "art-drafts/review/after-1.5.0/title-1280.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/creation-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f6b7b249c9c6924f8c5762c1c12131a5a732f830712ca63bdb3cb15b70058e7f",
+   "source": "art-drafts/review/after-1.5.0/creation-1280.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/prologue-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "0433a32dacaaa8f8ee0e762c8c9df494c67c70c4fc71f0975c850d9f6d28e7f6",
+   "source": "art-drafts/review/after-1.5.0/prologue-1280.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/hud-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "365f5ec856af5e24c804417e1bcf34c852fd8ebf45920a392ef2874b0bfd8ba4",
+   "source": "art-drafts/review/after-1.5.0/hud-1280.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/inventory-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "0be4add569ab076c016e573b3e834ab98aa2fe15a8ea80bd266c0ff87ad8307e",
+   "source": "art-drafts/review/after-1.5.0/inventory-1280.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/title-1920.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "4c4887aaee6886aa509d5fd6c971a142a983afb0a087dfb7ad6168a2bada9a85",
+   "source": "art-drafts/review/after-1.5.0/title-1920.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/creation-1920.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "9221d62e5bdd0316cf901a48e1dc8e5edabf744014102c3cf5eb6b9507eb38f0",
+   "source": "art-drafts/review/after-1.5.0/creation-1920.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/prologue-1920.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "74a612d35f95e9c25a6068f588c314679646bc546907a6398b4c603b5155713d",
+   "source": "art-drafts/review/after-1.5.0/prologue-1920.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/hud-1920.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "e9086ede36c59fa7c23400fd51e72cf431faec9a991b37c1c9188be12bb374f9",
+   "source": "art-drafts/review/after-1.5.0/hud-1920.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/inventory-1920.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 1920,
+   "height": 1080,
+   "sha256": "e8764c5fab8df9b9bb16e5cb856054c62a576335181b562f3fb016c83c66608a",
+   "source": "art-drafts/review/after-1.5.0/inventory-1920.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/title-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "459e4fa94048c406e1022540dc98dd2e47a9a539d08913e1a73fa0d7194cfb1e",
+   "source": "art-drafts/review/after-1.5.0/title-844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/creation-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "90917c82b15bb480bb43a51a9d6ac467aa1d44cd9b832f4d308b32839f70d6fb",
+   "source": "art-drafts/review/after-1.5.0/creation-844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/prologue-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "c0ce2d6351839cd49456bb16284aa687f42b43073f3f1a220aa874c38d0f1263",
+   "source": "art-drafts/review/after-1.5.0/prologue-844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/hud-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "bfae58278d378e12b2f140a09b1b74a073344447334558925846eadefe409344",
+   "source": "art-drafts/review/after-1.5.0/hud-844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/inventory-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 844,
+   "height": 390,
+   "sha256": "ec5291509296f2822ce4f8381f1fcd5a3f29a5a94efe1292433930999314339a",
+   "source": "art-drafts/review/after-1.5.0/inventory-844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/title-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "80bcdaaa2865e3682b5782f7eb3382d0b5004c4b0468f7d3deea497589f5bf60",
+   "source": "art-drafts/review/after-1.5.0/title-390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/creation-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "1f0f3be10c47410923d4a7cabef0a14e43b3663dee08586065c43d8522612856",
+   "source": "art-drafts/review/after-1.5.0/creation-390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/prologue-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "4c55793067875b19354ed763b66f514f53838205ba56c6d9865fa55ddfde3a60",
+   "source": "art-drafts/review/after-1.5.0/prologue-390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/hud-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "e79aec6a0dde1c847def06f604bfd00a286ec07b7817cc6bb8a99d5435634949",
+   "source": "art-drafts/review/after-1.5.0/hud-390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.0/inventory-390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-5dd3d37249e98c",
+   "width": 390,
+   "height": 844,
+   "sha256": "30821b598ce9f898dcae10ec529d30d1a196b4edbfde99b6c3f4b2471c73ee1f",
+   "source": "art-drafts/review/after-1.5.0/inventory-390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/original-1.5.0/title-1280.webp",
+   "edition": "original",
+   "build": "veilbound-7679f8f87e63ce",
+   "width": 1280,
+   "height": 720,
+   "sha256": "d5c95ade4ca9eb4fc75e04e25198ed84fb04422d8b0863dcab390746146cd7a7",
+   "source": "art-drafts/review/original-1.5.0/title-1280.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/original-1.5.0/prologue-1280.webp",
+   "edition": "original",
+   "build": "veilbound-7679f8f87e63ce",
+   "width": 1280,
+   "height": 720,
+   "sha256": "9326ece7bcd88d3179eaf93c1483b6fdb0fc25cf4bbda603e9cbb4c3587b3414",
+   "source": "art-drafts/review/original-1.5.0/prologue-1280.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/original-1.5.0/north-edition-original.webp",
+   "edition": "original",
+   "build": "veilbound-7679f8f87e63ce",
+   "width": 1280,
+   "height": 720,
+   "sha256": "5904eb3cb5f7fc9203760bec9cfd5783e51174b64a3caf98cea7270f9e81e236",
+   "source": "art-drafts/review/original-1.5.0/north-edition-original.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/original-1.5.0/testament-edition-original.webp",
+   "edition": "original",
+   "build": "veilbound-7679f8f87e63ce",
+   "width": 1280,
+   "height": 720,
+   "sha256": "90ff333ac62a8e5d7d2398b055d94afe67429436e3b14c0398cc439845ffa83a",
+   "source": "art-drafts/review/original-1.5.0/testament-edition-original.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/recall-choice-public-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 844,
+   "height": 390,
+   "sha256": "1bc52fa56799787bb7c9e129f8b76d59d9cbe89675d0b94da7c395f4adaf7ecd",
+   "source": "art-drafts/review/after-1.5.1/recall-choice-public-844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/recall-choice-quiet-320.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 320,
+   "height": 568,
+   "sha256": "a8866b1e1d057b1b47e12de8f04bb2ec529c06f4ac408657ba5c3b876217566b",
+   "source": "art-drafts/review/after-1.5.1/recall-choice-quiet-320.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/recall-undertaking-public.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 844,
+   "height": 390,
+   "sha256": "0f613b3abb8eeb7465e76a89cd59a9bbf7da9e8f0faab01dfab25203f0809ecc",
+   "source": "art-drafts/review/after-1.5.1/recall-undertaking-public.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/recall-undertaking-quiet.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 320,
+   "height": 568,
+   "sha256": "331d15cda5752228d3c0ebf92409ecbf09d5dedbf5b714545a7750c9a18e864f",
+   "source": "art-drafts/review/after-1.5.1/recall-undertaking-quiet.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/recall-inventory-public.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 844,
+   "height": 390,
+   "sha256": "8e706d92f422af902f391dc4689d97230ac08524e88531ff8cfc175d009c6fc2",
+   "source": "art-drafts/review/after-1.5.1/recall-inventory-public.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/recall-inventory-quiet.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 320,
+   "height": 568,
+   "sha256": "1037ba9aad46f6f5488c23657c62889940b9138f7ed4cd9fd71ddd0ac5a49c34",
+   "source": "art-drafts/review/after-1.5.1/recall-inventory-quiet.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/handover-ward-test-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 844,
+   "height": 390,
+   "sha256": "c37aba923846a0b06beba5d104b37303a9ffcebedcbf3f1b3efec3f5f48beb49",
+   "source": "art-drafts/review/after-1.5.1/handover-ward-test-844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/handover-ward-test-320.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 320,
+   "height": 568,
+   "sha256": "8361ac9d50ceb0e35006683059615d776fc852c17f2504538b7e8f10725e1f2d",
+   "source": "art-drafts/review/after-1.5.1/handover-ward-test-320.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/handover-choice-stay-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 844,
+   "height": 390,
+   "sha256": "3058941c3a449421af69a1d90fb2b2279ebf0878ebad861d0808483adffe53cb",
+   "source": "art-drafts/review/after-1.5.1/handover-choice-stay-844.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/handover-choice-convoy-320.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 320,
+   "height": 568,
+   "sha256": "92a6e366c93234241e26994d6c56c230c35881dfa176dd2bdcfca4dc1401dfa2",
+   "source": "art-drafts/review/after-1.5.1/handover-choice-convoy-320.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/handover-ending-stay.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 844,
+   "height": 390,
+   "sha256": "2841cf7d4bc8917d6cde6026d94a6071badffc9b84b1a394332fbf12364126b0",
+   "source": "art-drafts/review/after-1.5.1/handover-ending-stay.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/handover-ending-convoy.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 320,
+   "height": 568,
+   "sha256": "9cdef07e853ea962d8f2942a8c0ab944c9b97788cba95b446593e3458c763312",
+   "source": "art-drafts/review/after-1.5.1/handover-ending-convoy.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/handover-inventory-stay.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 844,
+   "height": 390,
+   "sha256": "56c27210c681ec18f1ba21d26a17db353d1cf3453c5f6d4b64bd05fdd80c508d",
+   "source": "art-drafts/review/after-1.5.1/handover-inventory-stay.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/handover-inventory-convoy.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 320,
+   "height": 568,
+   "sha256": "e42a31d976fd6a7fcbce2ecc9a2a20a661cdccd3323630d506e3b7dee4a7a0ab",
+   "source": "art-drafts/review/after-1.5.1/handover-inventory-convoy.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/north-ending-free.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 1280,
+   "height": 720,
+   "sha256": "fc62feef271f81b1adc47e766d123e4642a8fff938f006b8cb63d24c3cb58bd4",
+   "source": "art-drafts/review/after-1.5.1/north-ending-free.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/north-ending-sealed.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 1280,
+   "height": 720,
+   "sha256": "60002b5504c36fe572a99fbe03705ada777ba1422db554f6a2e9e837ed15d5b8",
+   "source": "art-drafts/review/after-1.5.1/north-ending-sealed.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/north-complete-free.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 1280,
+   "height": 720,
+   "sha256": "85c3f6d255dc1a9effd9199d9f485f5571ee28546881fb536e8e494047d61869",
+   "source": "art-drafts/review/after-1.5.1/north-complete-free.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/north-complete-sealed.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 1280,
+   "height": 720,
+   "sha256": "f277513c8566ee17f8c5f949be37803aed5ea239a7e75871b8213278efa742eb",
+   "source": "art-drafts/review/after-1.5.1/north-complete-sealed.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/testament-ending-commons.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 1280,
+   "height": 720,
+   "sha256": "ffad27791cb20699a145b2127142ac6d012d1704046942227922dfa8c205c989",
+   "source": "art-drafts/review/after-1.5.1/testament-ending-commons.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/testament-ending-escrow.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 1280,
+   "height": 720,
+   "sha256": "198c5f7de9249fee4d57343f2dd61204fc9ffa40d923456ae83e28ebfd6c78ab",
+   "source": "art-drafts/review/after-1.5.1/testament-ending-escrow.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/testament-complete-commons.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 1280,
+   "height": 720,
+   "sha256": "13e78ac7d4bc6a15ea5e06570b05695eab5f61d0b450e4f6628b1cc6dd973e84",
+   "source": "art-drafts/review/after-1.5.1/testament-complete-commons.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/testament-complete-escrow.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 1280,
+   "height": 720,
+   "sha256": "812a2498a86fcb06cacbb3f9ed7cdc7fdbac60331b5c860f51110b58612e7dc8",
+   "source": "art-drafts/review/after-1.5.1/testament-complete-escrow.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/title-1280.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 1280,
+   "height": 720,
+   "sha256": "dae49061c5070bdfbdcc164ae35aee6ac6a620bf398e08420e32ff8d355ba572",
+   "source": "art-drafts/review/after-1.5.1/title-1280.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/chapter-notice-320x568.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 320,
+   "height": 568,
+   "sha256": "7362c4ff1c6a847bc0770ea5f9d103e49efa6b67bef151423b37a4b9dcc29c51",
+   "source": "test-results/mobile-controls-a-chapter--2b7f3-he-smallest-portrait-layout/chapter-notice-320x568.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/classic-844x390.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 844,
+   "height": 390,
+   "sha256": "45a3ae4a5c580fed5f64e38e184d095f58cb870ebd0af4f770f8185d6ec13229",
+   "source": "test-results/mobile-controls-classic-to-f68eb-ll-shortcuts-and-menus-work/classic-844x390.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/classic-320x568.webp",
+   "edition": "unofficial",
+   "build": "veilbound-f7f0fe744812fa",
+   "width": 320,
+   "height": 568,
+   "sha256": "72cd0a353c006ad2f62c25d0fec92d053d90b04a33a28b0bbd8317176fe1f320",
+   "source": "test-results/mobile-controls-classic-to-23ac8-ll-shortcuts-and-menus-work/classic-320x568.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/original-1.5.1/title-1280.webp",
+   "edition": "original",
+   "build": "veilbound-d53791acfd1c8c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "51c1594631329986b0ab6f020e4badd7940430a8c29e3637eb1482914803bf98",
+   "source": "art-drafts/review/original-1.5.1/title-1280.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/original-1.5.1/testament-edition-original.webp",
+   "edition": "original",
+   "build": "veilbound-d53791acfd1c8c",
+   "width": 1280,
+   "height": 720,
+   "sha256": "122e573f2386031ff160880b1ed612137bf642e168c573ce707cef4fbcbf53d7",
+   "source": "art-drafts/review/original-1.5.1/testament-edition-original.png",
+   "kind": "production-gameplay"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/supplies-choices-844.webp",
+   "edition": "unofficial",
+   "build": "veilbound-572cf33eacedfc",
+   "width": 844,
+   "height": 390,
+   "sha256": "fe5eea297d0c21100982722854c2496b5a39f3d3b18cd4dfb2ea1331e76ea6a4"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/supplies-choices-320.webp",
+   "edition": "unofficial",
+   "build": "veilbound-572cf33eacedfc",
+   "width": 320,
+   "height": 568,
+   "sha256": "2c5eaea70d0d7401f4c83106a1d5706983586bf270776b2a8268f2b138d0927e"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/supplies-mistake-320.webp",
+   "edition": "unofficial",
+   "build": "veilbound-572cf33eacedfc",
+   "width": 320,
+   "height": 568,
+   "sha256": "82366d06c652378446294666df9b6ae4f96df5a77288b9cdc45148efaa356a82"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/supplies-chart-bench.webp",
+   "edition": "unofficial",
+   "build": "veilbound-572cf33eacedfc",
+   "width": 390,
+   "height": 844,
+   "sha256": "48b02af6ea3776d87e3fe9c218f9201ad65fb20a9347139f03be1c0a6f53daf4"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/supplies-chart-mistake.webp",
+   "edition": "unofficial",
+   "build": "veilbound-572cf33eacedfc",
+   "width": 390,
+   "height": 844,
+   "sha256": "4fa157ae9ec6a6a9a91651ebb3f73bfbd8ed0ef02cafbe10e96a0b4fbf4704c0"
+  },
+  {
+   "path": "docs/review/checkpoint-1.5.1/supplies-chart-erased.webp",
+   "edition": "unofficial",
+   "build": "veilbound-572cf33eacedfc",
+   "width": 1280,
+   "height": 720,
+   "sha256": "969b8bf463986ddfd49590980f5e79f80b76f56b68e39ff91e0b60f32b210492"
+  }
+ ],
+ "artInspections": [
+  {
+   "path": "docs/review/mobile/ui-native-1x.webp",
+   "kind": "native-ui-inspection-not-gameplay",
+   "scale": 1,
+   "sampling": "NEAREST",
+   "width": 690,
+   "height": 952,
+   "sha256": "6161a932d1b7f5b9bcc6c282605aff3521af2bd3d2408a6f00f36197d9375660",
+   "approval": "pending human review"
+  },
+  {
+   "path": "docs/review/mobile/ui-native-2x.webp",
+   "kind": "native-ui-inspection-not-gameplay",
+   "scale": 2,
+   "sampling": "NEAREST",
+   "width": 1380,
+   "height": 1904,
+   "sha256": "9de645cc30089fe3697c7582334cb882d7c5ec46b3fe64d745cd0a7ced60452a",
+   "approval": "pending human review"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "existing": [
+    {
+      "chapter": 1,
+      "source": "src/data/quests.ts",
+      "quests": "q1–q10"
+    },
+    {
+      "chapter": 2,
+      "source": "src/data/chapterTwo.ts",
+      "quests": "q11–q16"
+    }
+  ],
+  "expansion": [
+    {
+      "chapter": 3,
+      "title": "The Ashen Covenant",
+      "path": "docs/campaign/chapter-3.json",
+      "mapIds": [
+        "covenant-road",
+        "covenant-fort",
+        "oath-chamber"
+      ],
+      "questIds": [
+        "q17",
+        "q18",
+        "q19",
+        "q20",
+        "q21",
+        "q22",
+        "c3-side-supplies",
+        "c3-side-testimony"
+      ]
+    },
+    {
+      "chapter": 4,
+      "title": "The Channel's Testament",
+      "path": "docs/campaign/chapter-4.json",
+      "mapIds": [
+        "pilgrim-city",
+        "crystal-sanctum",
+        "synod-lab"
+      ],
+      "questIds": [
+        "q23",
+        "q24",
+        "q25",
+        "q26",
+        "q27",
+        "q28",
+        "c4-side-supplies",
+        "c4-side-testimony"
+      ]
+    },
+    {
+      "chapter": 5,
+      "title": "The War of the Two Oaths",
+      "path": "docs/campaign/chapter-5.json",
+      "mapIds": [
+        "refugee-road",
+        "siege-citadel",
+        "crown-prison"
+      ],
+      "questIds": [
+        "q29",
+        "q30",
+        "q31",
+        "q32",
+        "q33",
+        "q34",
+        "c5-side-supplies",
+        "c5-side-testimony"
+      ]
+    },
+    {
+      "chapter": 6,
+      "title": "Beyond the Memory",
+      "path": "docs/campaign/chapter-6.json",
+      "mapIds": [
+        "echo-frontier",
+        "mirror-archive",
+        "inverted-cathedral"
+      ],
+      "questIds": [
+        "q35",
+        "q36",
+        "q37",
+        "q38",
+        "q39",
+        "q40",
+        "c6-side-supplies",
+        "c6-side-testimony"
+      ]
+    },
+    {
+      "chapter": 7,
+      "title": "Eclipse of the Veil",
+      "path": "docs/campaign/chapter-7.json",
+      "mapIds": [
+        "eclipse-capital",
+        "eclipse-citadel",
+        "veil-heart"
+      ],
+      "questIds": [
+        "q41",
+        "q42",
+        "q43",
+        "q44",
+        "q45",
+        "q46",
+        "c7-side-supplies",
+        "c7-side-testimony"
+      ]
+    }
+  ],
+  "totals": {
+    "maps": 15,
+    "main": 30,
+    "side": 10,
+    "enemies": 25,
+    "bosses": 5,
+    "npcs": 15,
+    "items": 50,
+    "recipes": 10
+  }
+}

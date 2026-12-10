@@ -126,9 +126,9 @@ describe('Chapter One: The Broken Seal',()=>{
     expect(restored.save.playtime).toBeGreaterThan(100)
   })
   test('every quest feature can be reached without getting through blocked tiles',()=>{
-    const origin:Record<RegionId,Point>={village:VILLAGE_START,road:coord(5,22),forest:coord(5,25),spire:coord(6,23),pass:coord(6,17),capital:coord(6,31),archive:coord(9,34),bellvault:coord(26,33)}
+    const origin:Record<RegionId,Point>={village:VILLAGE_START,road:coord(5,22),forest:coord(5,25),spire:coord(6,23),pass:coord(6,17),capital:coord(6,31),archive:coord(9,34),bellvault:coord(26,33),covenant:coord(6,33),training:coord(5,26),witness:coord(26,35),pilgrim:coord(5,28),sanctuary:coord(7,32),annex:coord(29,40),'refugee-road':coord(3,20),'siege-citadel':coord(27,32),'crown-prison':coord(27,33)}
     for(const [id,map] of Object.entries(MAPS))for(const f of map.features){
-      const gate=f.id==='spire-return'||id==='archive';const route=pathfind(map,origin[id as RegionId],f,gate)
+      const gate=f.id==='spire-return'||id==='archive'||id==='witness'||id==='annex';const route=pathfind(map,origin[id as RegionId],f,gate)
       expect(open(map,f.x,f.y,gate,5),`${id} cannot stand on ${f.id}`).toBe(true)
       expect(route.length,`${id} cannot reach ${f.id}`).toBeGreaterThan(0)
       for(const p of route)expect(open(map,p.x,p.y,gate,5)).toBe(true)
@@ -252,7 +252,7 @@ describe('Chapter Two: The Bell Below',()=>{
     use(g,'iona');choice(g,'Decide what happens to the names');choice(g,ending);expect(g.chapterSignal).toBe(2);settle(g)
     expect(g.save.quests.q16.state).toBe('done');expect(g.save.flags['bell-fate']).toBe(fate);expect(countItem(g.save.bag,reward)).toBe(1)
     const finalized=parseSave(JSON.parse(JSON.stringify(g.save)))!,reload=new Game(finalized)
-    expect(reload.save.flags['bell-fate']).toBe(fate);expect(reload.main).toBeUndefined()
+    expect(reload.save.flags['bell-fate']).toBe(fate);expect(reload.main?.id).toBe('q17')
     use(reload,'iona');expect(reload.dialog?.choices.some(c=>/Decide|Report/.test(c.label))).toBe(false);expect(countItem(reload.save.bag,reward)).toBe(1)
   })
   test('direct Chapter II start has a valid level-six kit, checkpoint and active route',()=>{

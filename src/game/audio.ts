@@ -1,8 +1,18 @@
 import { defaultSettings } from './progression'
 import type { Settings } from './types'
-export type Theme='title'|'village'|'road'|'forest'|'spire'|'combat'|'boss'|'story'|'victory'|'defeat'|'capital'|'archive'|'bellvault'|'lastwatch'
+export type Theme='title'|'village'|'road'|'forest'|'spire'|'combat'|'boss'|'story'|'victory'|'defeat'|'capital'|'archive'|'bellvault'|'lastwatch'|'covenant'|'training'|'witness'|'pilgrim'|'sanctuary'|'annex'|'mercyclause'|'refugee-road'|'siege-citadel'|'crown-prison'
 type Tune={beat:number; wave:OscillatorType; melody:number[]; roots:number[]}
 const TUNES:Record<Theme,Tune>={
+  pilgrim:{beat:.49,wave:'triangle',melody:[62,0,69,67,0,64,0,0,66,0,64,0,59,0,62,0],roots:[38,43,40,45]},
+  sanctuary:{beat:.65,wave:'sine',melody:[74,0,0,69,0,71,0,0,66,0,0,64,0,69,0,0],roots:[38,42,45,40]},
+  annex:{beat:.59,wave:'sine',melody:[62,0,63,0,57,0,0,60,0,0,59,0,54,0,0,0],roots:[26,30,35,29]},
+  'refugee-road':{beat:.54,wave:'triangle',melody:[62,0,0,60,0,57,0,0,59,0,62,0,60,0,0,0],roots:[38,36,33,35]},
+  'siege-citadel':{beat:.44,wave:'triangle',melody:[57,0,60,0,55,0,0,58,0,60,0,53,0,0,55,0],roots:[29,32,27,31]},
+  'crown-prison':{beat:.70,wave:'sine',melody:[53,0,0,51,0,0,48,0,50,0,0,53,0,49,0,0],roots:[29,27,24,26]},
+  mercyclause:{beat:.29,wave:'triangle',melody:[62,69,0,65,61,0,62,57,0,60,67,0,65,59,62,0],roots:[26,33,29,35]},
+  covenant:{beat:.58,wave:'triangle',melody:[62,0,0,65,0,64,0,57,0,0,60,0,62,0,0,0],roots:[38,33,36,34]},
+  training:{beat:.64,wave:'sine',melody:[57,0,0,58,0,53,0,0,62,0,0,56,0,0,53,0],roots:[33,29,34,32]},
+  witness:{beat:.69,wave:'sine',melody:[65,0,0,62,0,57,0,0,64,0,0,60,0,58,0,0],roots:[38,34,36,33]},
   title:{beat:.47,wave:'sine',melody:[67,0,62,64,65,0,62,0,69,0,67,62,57,0,0,0],roots:[38,46,41,43]},
   village:{beat:.43,wave:'triangle',melody:[64,0,67,69,71,0,67,0,62,0,64,67,64,0,62,0],roots:[48,43,45,43]},
   road:{beat:.45,wave:'sine',melody:[62,65,0,67,0,65,62,0,60,62,0,57,0,60,0,0],roots:[38,41,45,38]},

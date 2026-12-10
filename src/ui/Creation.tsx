@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, UserRound } from 'lucide-react'
+import { EDITION_LABEL, PROTAGONIST } from '../data/continuity'
 import { CLASS_ART } from '../data/art'
 import { DYES, ROLES, SKINS } from '../data/classes'
 import type { ChapterNumber } from '../data/opening'
@@ -16,7 +17,7 @@ export function Creation({slots,chapter,draft,motion,back,onRead}:{slots:(Save|n
   const submit=(e:FormEvent)=>{e.preventDefault();if(exists&&!confirm){setConfirm(true);return}onRead({name,classId,dye,skin,style,slot,dyeOverride})}
   return <main className={`creation-screen ${chapter===2?'creation-screen--capital':''}`}>
     <header className="creation-top"><button className="back-button" onClick={back}><ArrowLeft size={16}/> <span>Back to title</span></button><div className="brand"><Sigil size={32}/><div><b>Veilbound</b><span>Chronicles</span></div></div><span className="creation-chapter">Chapter {chapter===2?'II':'I'} <i/> {chapter===2?'The Bell Below':'The Broken Seal'}</span></header>
-    <div className="creation-heading"><div className="eyebrow"><span/> {chapter===2?'The road into Vesperhold':'The first oath'} <span/></div><h1 ref={heading} tabIndex={-1}>Create Your Veilbound</h1><p>{chapter===2?'Prepare a level-six hero and read the recap before entering Ashen Pass.':'Choose who will hear the first bell in Lumenford.'}</p></div>
+    <div className="creation-heading"><div className="eyebrow"><span/> {chapter===2?'The road into Vesperhold':'The first oath'} <span/></div><h1 ref={heading} tabIndex={-1}>Create Your Veilbound</h1><p>{chapter===2?'Prepare a level-six hero and read the recap before entering Ashen Pass.':'Choose your discipline. Your past is a courier’s; your next oath is your own.'}</p></div>
     <ol className="journey-steps" aria-label="Journey setup"><li aria-current="step">01 <span>Hero</span></li><li>02 <span>{chapter===1?'Prologue':'Recap'}</span></li><li>03 <span>Journey</span></li></ol>
     <form className="creation-layout" onSubmit={submit}>
       <section className="creation-panel class-picker"><div className="section-title"><span>01</span> Choose a class</div><div className="class-options">{CLASSES.map(id=>{const r=ROLES[id];return <button key={id} type="button" className={`class-option ${id===classId?'selected':''}`} aria-pressed={id===classId} onClick={()=>{setClass(id);setPreview('idle')}} style={{'--class-color':r.color} as CSSProperties}><i className="class-avatar"><img src={CLASS_ART[id].portrait} alt="" width={39} height={39}/></i><span><b>{r.name}</b><small>{r.short}</small></span><span className="selection-dot"/></button>})}</div></section>
@@ -27,7 +28,7 @@ export function Creation({slots,chapter,draft,motion,back,onRead}:{slots:(Save|n
           <div className="sprite-stage"><SpriteArt look={look} preview={preview} motion={motion}/><span>In-world</span></div>
           <div className="sprite-poses" role="group" aria-label="Preview animation">{(['idle','walk','attack'] as const).map(p=><button key={p} type="button" aria-pressed={preview===p} onClick={()=>setPreview(p)}>{p[0].toUpperCase()+p.slice(1)}</button>)}</div>
         </figure>
-        <div className="stage-description"><Ornament/><h2>{role.name}</h2><p>{role.description}</p><div className="stage-skills">{role.skills.slice(0,chapter===2?4:2).map(s=><span key={s.id} title={s.desc}><PixelIcon id={s.icon} tone={s.color} size={18}/> {s.name}</span>)}</div></div>
+        <div className="stage-description"><Ornament/><h2>{role.name}</h2><p>{role.description}</p><div className="stage-skills">{role.skills.slice(0,chapter===2?4:2).map(s=><span key={s.id} title={s.desc}><PixelIcon id={s.icon} skillId={s.id} tone={s.color} size={18}/> {s.name}</span>)}</div></div>
       </section>
       <section className="creation-panel identity-panel"><div className="section-title"><span>02</span> Define your hero</div>
         <label htmlFor="hero-name">Character name</label><div className="field-with-icon"><UserRound size={17}/><input id="hero-name" value={name} maxLength={20} onChange={e=>setName(e.target.value)} placeholder="Aster" autoComplete="off"/></div>
@@ -40,6 +41,6 @@ export function Creation({slots,chapter,draft,motion,back,onRead}:{slots:(Save|n
         <Button variant="primary" type="submit" className="begin-button">{confirm?'Confirm slot & read story':chapter===2?'Read Chapter I Recap':'Begin Prologue'} <ArrowRight size={18}/></Button>
       </section>
     </form>
-    <footer className="creation-footer">{CLASSES.length} classes <i/> One oath</footer>
+    <aside className="hero-background"><span className="eyebrow">Your history · {EDITION_LABEL}</span><p>{PROTAGONIST}</p></aside><footer className="creation-footer">{CLASSES.length} classes <i/> One life, not a prophecy</footer>
   </main>
 }

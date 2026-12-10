@@ -1,3 +1,6 @@
+import { uiTexture } from './fixtures/touch'
+import { mkdir } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
 import { ROLES } from '../src/data/classes'
 import { MAPS, TILE, coord } from '../src/data/maps'
@@ -7,6 +10,11 @@ import { createSave, defaultSettings, gainXp, statsOf } from '../src/game/progre
 import type { Point, RegionId, Save } from '../src/game/types'
 import { advanceTo, legacyEnding } from './fixtures/journeys'
 
+async function captureEvidence(page:Page,name:string){
+  if(!process.env.ECLIPSE_CAPTURE_DIR)return
+  await mkdir(resolve(process.env.ECLIPSE_CAPTURE_DIR),{recursive:true})
+  await page.screenshot({path:resolve(process.env.ECLIPSE_CAPTURE_DIR,`${name}.png`),animations:'disabled'})
+}
 const canvas = '[data-testid="world"] canvas'
 const marker = '.map-surface--small svg g[transform]'
 const saved = (page:Page,slot=1)=>page.evaluate(slot=>JSON.parse(localStorage.getItem(`veilbound-save-${slot}`)??'null') as Save|null,slot)
@@ -124,7 +132,7 @@ test('portrait touch: the full roster and game menus remain reachable',async({br
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
     await page.screenshot({path:info.outputPath('portrait-prologue.png'),animations:'disabled'})
     await page.getByRole('button',{name:'Skip prologue',exact:true}).tap();await page.locator(canvas).waitFor()
-    const inventory=page.getByRole('button',{name:'Inventory',exact:true}),bag=(await inventory.boundingBox())!,bar=(await page.locator('.action-strip').boundingBox())!
+    const inventory=page.getByRole('button',{name:'Inventory',exact:true}),bag=(await inventory.boundingBox())!,bar=(await page.locator('.classic-action-zone').boundingBox())!
     expect(bag.y+bag.height).toBeLessThan(bar.y)
     await page.screenshot({path:info.outputPath('portrait-touch.png')})
     await inventory.tap();await expect(page.getByRole('dialog',{name:'Inventory',exact:true})).toBeVisible()
@@ -150,13 +158,13 @@ test('portrait touch: the full roster and game menus remain reachable',async({br
   await axis(page,0,21.6)
   await page.keyboard.press('e')
   await expect(page.getByRole('dialog',{name:'Conversation with Captain Tarek'})).toBeVisible()
-  await page.getByRole('button',{name:/Report: An Unexpected Awakening/}).click()
+  await page.getByRole('button',{name:/Report: A Name Beneath the Bell/}).click()
   await expect(page.getByRole('dialog',{name:'Conversation with Captain Tarek'})).toContainText('riderless horse')
   await page.keyboard.press('Escape');await page.keyboard.press('j')
   await page.getByRole('button',{name:'Memories',exact:true}).click()
   await expect(page.getByRole('heading',{name:'The Empty Line',exact:true})).toBeVisible()
   await page.keyboard.press('Escape')
-  await expect(page.locator('.quest-widget')).toContainText('Trouble at the Eastern Road')
+  await expect(page.locator('.quest-widget')).toContainText('The Road of Broken Oaths')
   await expect(page.locator('.vitals-name')).toContainText('Lv. 2')
   await page.keyboard.press('c')
   await expect(page.getByRole('dialog',{name:'Character',exact:true})).toBeVisible()
@@ -167,7 +175,9 @@ test('portrait touch: the full roster and game menus remain reachable',async({br
   await page.getByRole('button',{name:'Learn',exact:true}).click()
   await expect(page.locator('.skill-card').filter({hasText:'Soul Drain'})).toContainText('Rank 1')
   await page.keyboard.press('Escape')
-  await axis(page,1,20.87);await axis(page,0,53.8)
+  // The high road waypoint avoids the well. Align with the exit afterwards;
+  // stopping at its north-west range boundary made timing jitter miss the prompt.
+  await axis(page,1,20.87);await axis(page,0,53.8);await axis(page,1,22.3)
   await page.getByRole('button',{name:'Travel Whisperpine Road'}).click()
   await expect(page.getByRole('heading',{name:'Whisperpine Road'})).toBeVisible()
   await page.keyboard.press('Escape');await page.getByRole('button',{name:'Save Journey',exact:true}).click();await expect(page.locator('.panel-feedback')).toHaveText('Journey saved')
@@ -226,7 +236,7 @@ test('portrait touch: the full roster and game menus remain reachable',async({br
   await page.keyboard.press('Tab');await page.keyboard.press('f');await expect(page.getByRole('heading',{name:'Gloomroot Warden'})).toBeVisible();await page.keyboard.press('1')
   await expect(page.getByRole('meter',{name:'Boss HP'})).not.toHaveAttribute('aria-valuenow','1120')
   await expect(page.getByText(/Phase II|Phase III/).first()).toBeVisible({timeout:16000})
-  await page.screenshot({path:info.outputPath('boss.png')})
+  await page.screenshot({path:info.outputPath('boss.png')});await captureEvidence(page,'gloomroot-combat')
   await expect(page.locator('.quest-widget')).toContainText('Recover the Oath Shard',{timeout:22000})
   await page.keyboard.press('Escape')
   const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export Save'}).click();expect((await download).suggestedFilename()).toBe('veilbound-slot-1.json')
@@ -325,7 +335,7 @@ test('a Chapter I save opens Vesperhold, keeps its shard decision and continues 
   await expect(dialog).toContainText('bronze shields')
   await page.screenshot({path:info.outputPath('veyra.png')})
   await readScene(page)
-  await expect(page.locator('.quest-widget')).toContainText('The Census of Names')
+  await expect(page.locator('.quest-widget')).toContainText('The Census of the Living')
   await worldClick(page,'pass',feature('pass','to-capital'))
   await expect(page.getByRole('heading',{name:'Vesperhold'})).toBeVisible()
   await worldClick(page,'capital',feature('capital','city-shrine'))
@@ -366,11 +376,17 @@ test('touch Chapter II start creates a separate journey and records Veyra in the
     expect(action.y+action.height).toBeLessThanOrEqual(390)
     await page.screenshot({path:info.outputPath('ashen-recap.png'),animations:'disabled'})
     await enter.tap();await page.locator(canvas).waitFor()
-    await expect(page.getByRole('heading',{name:'Ashen Pass'})).toBeVisible();await expect(page.locator('.vitals-name')).toContainText('Lv. 6')
+    await expect(page.getByRole('heading',{name:'Ashen Pass'})).toBeVisible();await expect(page.locator('.classic-member').first().locator('.classic-portrait small')).toHaveText('6')
     const pad=page.getByRole('button',{name:'Movement joystick'}),box=(await pad.boundingBox())!,cdp=await context.newCDPSession(page)
-    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width*.65,y:box.y+box.height*.19,id:1}]})
+    // The fixed pad is eight-directional: travel north-east, then north along the overlook.
+    const finger={x:box.x+box.width*.72,y:box.y+box.height*.28,id:1}
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[finger]})
+    await page.waitForFunction(selector=>Number(document.querySelector(selector)?.getAttribute('transform')?.match(/translate\(([^ ]+)/)?.[1])>=29.1,marker,{timeout:4800})
+    finger.x=box.x+box.width*.5;finger.y=box.y+box.height*.18
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[finger]})
     const veyra=page.getByRole('button',{name:'Talk Veyra',exact:true})
     try{await expect(veyra).toBeVisible({timeout:4800})}finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})}
+    await uiTexture(veyra,'attack-interact')
     await expect(page.getByRole('button',{name:'Use Dread Mark'})).toHaveAttribute('aria-disabled','false')
     await page.screenshot({path:info.outputPath('touch-hud.png')})
     await veyra.tap()
@@ -417,7 +433,7 @@ test('the Last Bell: readable phase two warning, clapper pickup, Malrec vision a
   await page.keyboard.press('Tab');await page.keyboard.press('f');await page.keyboard.press('1')
   await expect(page.getByRole('meter',{name:'Boss HP'})).not.toHaveAttribute('aria-valuenow','1720')
   await expect(page.getByText('Bell ring · Inside the small circle or beyond the large one')).toBeVisible({timeout:22000})
-  await page.screenshot({path:info.outputPath('last-bell.png')})
+  await page.screenshot({path:info.outputPath('last-bell.png')});await captureEvidence(page,'last-bell-combat')
   await expect(page.locator('.quest-widget')).toContainText('Recover the Last Bell Clapper',{timeout:25000})
   const key=(await saved(page))?.drops.bellvault?.find(d=>d.stack?.id==='bell-key');expect(key).toBeDefined()
   await worldClick(page,'bellvault',key!,4)
@@ -435,7 +451,8 @@ test('the Last Bell: readable phase two warning, clapper pickup, Malrec vision a
   await page.getByRole('button',{name:'Talk Archivist Iona'}).click()
   await page.getByRole('button',{name:'Decide what happens to the names'}).click();await page.getByRole('button',{name:'Continue',exact:true}).click()
   await page.getByRole('button',{name:'Shelter the names with the families'}).click();await readScene(page)
-  await expect(page.locator('.quest-widget')).toContainText('Chapter II complete')
-  const end=await saved(page);expect(end?.flags['bell-fate']).toBe('sheltered');expect(end?.bag.some(i=>i.id==='cipherheart')).toBe(true)
+  await expect(page.locator('.chapter-cleared')).toContainText('Chapter II complete')
+  await expect(page.locator('.quest-widget')).toContainText('The Letter That Wasn’t Sent')
+  const end=await saved(page);expect(end?.quests.q16.state).toBe('done');expect(end?.quests.q17.state).toBe('active');expect(end?.flags['bell-fate']).toBe('sheltered');expect(end?.bag.some(i=>i.id==='cipherheart')).toBe(true)
   expect(errors).toEqual([])
 })

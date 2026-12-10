@@ -58,6 +58,7 @@ export function enhance(s:Save,a:Character,slot:Slot) {
 }
 export function craft(s:Save,id:string) {
   const recipe=RECIPES.find(r=>r.id===id);if(!recipe)return 'Unknown recipe.'
+  if(recipe.after&&s.quests[recipe.after]?.state!=='done')return 'This pattern is not available yet. Finish its chapter commission first.'
   if(s.gold<recipe.gold)return 'Not enough gold.'
   const draft=s.bag.map(i=>({...i}))
   for(const [item,qty] of Object.entries(recipe.needs)) if(!remove(draft,item,qty))return 'Missing crafting materials.'

@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "date": "2026-12-09",
+ "checkpoint": "1.5.1",
+ "branch": "arena/c515d3e1-inotia5",
+ "baseline": "c2f7a7f3eb2af8726b7f417ed1be7f3d92aa2a77",
+ "frozenCompatibilitySource": "532eb08dae8005d973c7a584e848ca46ca09edb9",
+ "environment": {
+  "browser": "Chromium 158.0.8127.0",
+  "renderer": "software Canvas",
+  "touch": "emulated CDP pointers and CSS safe areas",
+  "physicalDeviceTested": false,
+  "fpsMeasured": false
+ },
+ "cleanInstall": {
+  "command": "npm ci --no-audit --no-fund",
+  "passed": true,
+  "packagesAdded": 58
+ },
+ "units": {
+  "command": "npm test",
+  "passed": 108,
+  "failed": 0,
+  "files": 10,
+  "baselineSnapshotsUnchanged": 4,
+  "additionalFrozenContracts": {
+   "quests": 34,
+   "maps": 14,
+   "items": 46
+  }
+ },
+ "productionAuditTests": {
+  "passed": 15,
+  "failed": 0
+ },
+ "libraryValidation": {
+  "refinedPNGs": 603,
+  "candidatePNGs": 325,
+  "structurallyValid": 928,
+  "artApprovalImplied": false
+ },
+ "proposedContentValidation": {
+  "maps": 15,
+  "quests": 40,
+  "enemies": 25,
+  "items": 50,
+  "runtimeIntegrationImplied": false
+ },
+ "editions": {
+  "unofficial": {
+   "build": "veilbound-f7f0fe744812fa",
+   "precacheEntries": 1021,
+   "typeScriptAndVite": "passed",
+   "browserStats": {
+    "startTime": "2026-12-09T11:00:23.320Z",
+    "duration": 488796.783,
+    "expected": 66,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+   },
+   "scenariosByFile": {
+    "aftermath.spec.ts": 4,
+    "browser.spec.ts": 10,
+    "chapter-four.spec.ts": 9,
+    "chapter-three.spec.ts": 7,
+    "mobile-controls.spec.ts": 13,
+    "redesign.spec.ts": 5,
+    "visual-review.spec.ts": 18
+   }
+  },
+  "original": {
+   "build": "veilbound-d53791acfd1c8c",
+   "precacheEntries": 1021,
+   "typeScriptAndVite": "passed",
+   "browserStats": {
+    "startTime": "2026-12-09T10:51:51.244Z",
+    "duration": 501624.845,
+    "expected": 66,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+   },
+   "scenariosByFile": {
+    "aftermath.spec.ts": 4,
+    "browser.spec.ts": 10,
+    "chapter-four.spec.ts": 9,
+    "chapter-three.spec.ts": 7,
+    "mobile-controls.spec.ts": 13,
+    "redesign.spec.ts": 5,
+    "visual-review.spec.ts": 18
+   }
+  }
+ },
+ "resolvedTestFailure": {
+  "initialOriginalSuite": {
+   "passed": 65,
+   "failed": 1
+  },
+  "scenario": "desktop: real combat, quest, progression and travel survive an offline refresh",
+  "cause": "The high road waypoint left the actor at tile 53.6879,20.7571, just outside the exit interaction radius.",
+  "fix": "Approach the exit centre after crossing the bridge; no game range, map collision or assertions changed.",
+  "focusedRepeatPassed": 3,
+  "fullBothEditionRerunsPassed": true
+ },
+ "productionGate": {
+  "counts": {
+   "requirements": 1262,
+   "present": 827,
+   "humanApproved": 0,
+   "runtimeVerified": 18,
+   "motionBlocked": 56,
+   "complete": 0,
+   "remaining": 1262
+  },
+  "inventoryAudit": "passed",
+  "humanAcceptance": "pending; no production release claimed",
+  "releaseExitCode": 1,
+  "releaseResult": "BLOCKED: production release requirements remain incomplete."
+ },
+ "evidence": {
+  "gameplayScreenshots": 228,
+  "nativeArtInspectionSheets": 2,
+  "newDefaultScreenshots": 26,
+  "newOriginalScreenshots": 2,
+  "index": "docs/review/evidence.json"
+ },
+ "playableContent": {
+  "chapters": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "mainQuests": 28,
+  "sideQuests": 8,
+  "regions": 14,
+  "enemyTypes": 22,
+  "items": 48,
+  "classes": 6,
+  "skills": 36,
+  "newMissions": {
+   "q27": 3,
+   "q28": 4
+  },
+  "futureChapterFiveStarted": false
+ },
+ "limitations": [
+  "Chapters V-VII and all full-campaign endings/credits/free roam remain unimplemented.",
+  "Additional III-IV side quests, enemies, gear and recipes remain incomplete.",
+  "No physical Android/iOS or measured FPS/WebGL/thermal/battery testing.",
+  "No complete human playthrough, human art/audio approval or remote deployment.",
+  "Original Playwright Chromium installation previously failed repeatedly; alternate npm-distributed Chromium was used."
+ ],
+ "previewSmoke": {
+  "port": 5173,
+  "build": "veilbound-f7f0fe744812fa",
+  "httpRoutes": [
+   "/",
+   "/journey/continue",
+   "/sw.js",
+   "/manifest.webmanifest",
+   "/art/redesign/items/recall-docket.png",
+   "/art/redesign/items/handover-book.png",
+   "/assets/WorldScene-DvbQGv7O.js"
+  ],
+  "httpStatus": 200,
+  "previewHostHeaderAccepted": true,
+  "offlineNewGame": true,
+  "offlineSaveReloadContinue": true,
+  "pageErrors": 0,
+  "remoteDeployment": false
+ },
+ "runtimeCommit": "62018d0bb0dab37302dcb69f9b2a4c496cfdfa37",
+ "supersededNote": "This file records the earlier 1.5.1 reconciliation checkpoint before the optional III\u2013IV testimony increment; see verification-optional-content.json for current totals."
+}

@@ -1,0 +1,3885 @@
+{
+  "version": 1,
+  "notes": "Original programmatic candidate art; review at native scale. Not hand-painted or gameplay screenshots.",
+  "human": {
+    "c3-nara": {
+      "url": "/art/expansion/human/c3-nara.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c3-rhovan": {
+      "url": "/art/expansion/human/c3-rhovan.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c3-renna": {
+      "url": "/art/expansion/human/c3-renna.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c4-maelis": {
+      "url": "/art/expansion/human/c4-maelis.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c4-oren": {
+      "url": "/art/expansion/human/c4-oren.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c4-davin": {
+      "url": "/art/expansion/human/c4-davin.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c5-ilan": {
+      "url": "/art/expansion/human/c5-ilan.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c5-sela": {
+      "url": "/art/expansion/human/c5-sela.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c5-edrin": {
+      "url": "/art/expansion/human/c5-edrin.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c6-echo-bess": {
+      "url": "/art/expansion/human/c6-echo-bess.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c6-mirror-witness": {
+      "url": "/art/expansion/human/c6-mirror-witness.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c6-lost-sibling": {
+      "url": "/art/expansion/human/c6-lost-sibling.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c7-witness-council": {
+      "url": "/art/expansion/human/c7-witness-council.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c7-lord-malrec": {
+      "url": "/art/expansion/human/c7-lord-malrec.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    },
+    "c7-veil-witness": {
+      "url": "/art/expansion/human/c7-veil-witness.png",
+      "size": [
+        540,
+        216
+      ],
+      "cell": [
+        60,
+        54
+      ],
+      "rows": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "frames": 9,
+      "footPad": 3
+    }
+  },
+  "enemy": {
+    "c3-frost-hound": {
+      "url": "/art/expansion/enemy/c3-frost-hound.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "wolf"
+    },
+    "c3-covenant-cutthroat": {
+      "url": "/art/expansion/enemy/c3-covenant-cutthroat.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "bandit"
+    },
+    "c3-ice-wraith": {
+      "url": "/art/expansion/enemy/c3-ice-wraith.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "wisp"
+    },
+    "c3-oath-sentinel": {
+      "url": "/art/expansion/enemy/c3-oath-sentinel.png",
+      "size": [
+        486,
+        114
+      ],
+      "cell": [
+        54,
+        57
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "guardian"
+    },
+    "c3-covenant-executioner": {
+      "url": "/art/expansion/enemy/c3-covenant-executioner.png",
+      "size": [
+        900,
+        188
+      ],
+      "cell": [
+        100,
+        94
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "hollow"
+    },
+    "c4-sun-zealot": {
+      "url": "/art/expansion/enemy/c4-sun-zealot.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "bandit"
+    },
+    "c4-crystal-seraph": {
+      "url": "/art/expansion/enemy/c4-crystal-seraph.png",
+      "size": [
+        558,
+        86
+      ],
+      "cell": [
+        62,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "bellwing"
+    },
+    "c4-radiant-husk": {
+      "url": "/art/expansion/enemy/c4-radiant-husk.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "skeleton"
+    },
+    "c4-prism-guard": {
+      "url": "/art/expansion/enemy/c4-prism-guard.png",
+      "size": [
+        486,
+        114
+      ],
+      "cell": [
+        54,
+        57
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "guardian"
+    },
+    "c4-radiant-inquisitor": {
+      "url": "/art/expansion/enemy/c4-radiant-inquisitor.png",
+      "size": [
+        900,
+        188
+      ],
+      "cell": [
+        100,
+        94
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "hollow"
+    },
+    "c5-siege-hound": {
+      "url": "/art/expansion/enemy/c5-siege-hound.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "wolf"
+    },
+    "c5-crown-lancer": {
+      "url": "/art/expansion/enemy/c5-crown-lancer.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "bailiff"
+    },
+    "c5-covenant-saboteur": {
+      "url": "/art/expansion/enemy/c5-covenant-saboteur.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "bandit"
+    },
+    "c5-war-golem": {
+      "url": "/art/expansion/enemy/c5-war-golem.png",
+      "size": [
+        486,
+        114
+      ],
+      "cell": [
+        54,
+        57
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "guardian"
+    },
+    "c5-crown-marshal": {
+      "url": "/art/expansion/enemy/c5-crown-marshal.png",
+      "size": [
+        900,
+        188
+      ],
+      "cell": [
+        100,
+        94
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "hollow"
+    },
+    "c6-echo-stalker": {
+      "url": "/art/expansion/enemy/c6-echo-stalker.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "bandit"
+    },
+    "c6-mirror-wisp": {
+      "url": "/art/expansion/enemy/c6-mirror-wisp.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "wisp"
+    },
+    "c6-memory-weaver": {
+      "url": "/art/expansion/enemy/c6-memory-weaver.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "spider"
+    },
+    "c6-false-guardian": {
+      "url": "/art/expansion/enemy/c6-false-guardian.png",
+      "size": [
+        486,
+        114
+      ],
+      "cell": [
+        54,
+        57
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "guardian"
+    },
+    "c6-memory-guardian": {
+      "url": "/art/expansion/enemy/c6-memory-guardian.png",
+      "size": [
+        900,
+        188
+      ],
+      "cell": [
+        100,
+        94
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "warden"
+    },
+    "c7-eclipse-knight": {
+      "url": "/art/expansion/enemy/c7-eclipse-knight.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "bailiff"
+    },
+    "c7-void-hound": {
+      "url": "/art/expansion/enemy/c7-void-hound.png",
+      "size": [
+        432,
+        106
+      ],
+      "cell": [
+        48,
+        53
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "wolf"
+    },
+    "c7-nameless-seraph": {
+      "url": "/art/expansion/enemy/c7-nameless-seraph.png",
+      "size": [
+        558,
+        86
+      ],
+      "cell": [
+        62,
+        43
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "bellwing"
+    },
+    "c7-veil-colossus": {
+      "url": "/art/expansion/enemy/c7-veil-colossus.png",
+      "size": [
+        603,
+        134
+      ],
+      "cell": [
+        67,
+        67
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "archiveHusk"
+    },
+    "c7-nameless-sovereign": {
+      "url": "/art/expansion/enemy/c7-nameless-sovereign.png",
+      "size": [
+        900,
+        188
+      ],
+      "cell": [
+        100,
+        94
+      ],
+      "frames": 9,
+      "rows": [
+        "east",
+        "west"
+      ],
+      "footPad": 3,
+      "artFamily": "hollow"
+    }
+  },
+  "terrain": {
+    "covenant-road": {
+      "url": "/art/expansion/terrain/covenant-road.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "covenant-fort": {
+      "url": "/art/expansion/terrain/covenant-fort.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "oath-chamber": {
+      "url": "/art/expansion/terrain/oath-chamber.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "pilgrim-city": {
+      "url": "/art/expansion/terrain/pilgrim-city.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "crystal-sanctum": {
+      "url": "/art/expansion/terrain/crystal-sanctum.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "synod-lab": {
+      "url": "/art/expansion/terrain/synod-lab.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "refugee-road": {
+      "url": "/art/expansion/terrain/refugee-road.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "siege-citadel": {
+      "url": "/art/expansion/terrain/siege-citadel.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "crown-prison": {
+      "url": "/art/expansion/terrain/crown-prison.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "echo-frontier": {
+      "url": "/art/expansion/terrain/echo-frontier.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "mirror-archive": {
+      "url": "/art/expansion/terrain/mirror-archive.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "inverted-cathedral": {
+      "url": "/art/expansion/terrain/inverted-cathedral.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "eclipse-capital": {
+      "url": "/art/expansion/terrain/eclipse-capital.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "eclipse-citadel": {
+      "url": "/art/expansion/terrain/eclipse-citadel.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    },
+    "veil-heart": {
+      "url": "/art/expansion/terrain/veil-heart.png",
+      "size": [
+        80,
+        208
+      ],
+      "tile": 16,
+      "columns": 5,
+      "rows": [
+        "grass",
+        "path",
+        "stone",
+        "water",
+        "bridge",
+        "moss",
+        "wall",
+        "slate",
+        "snow",
+        "abyss",
+        "cobbles",
+        "marble",
+        "grate"
+      ]
+    }
+  },
+  "props": {
+    "covenant-road-banner-0": {
+      "url": "/art/expansion/props/covenant-road-banner-0.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-banner-1": {
+      "url": "/art/expansion/props/covenant-road-banner-1.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-banner-2": {
+      "url": "/art/expansion/props/covenant-road-banner-2.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-crate-0": {
+      "url": "/art/expansion/props/covenant-road-crate-0.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-crate-1": {
+      "url": "/art/expansion/props/covenant-road-crate-1.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-crate-2": {
+      "url": "/art/expansion/props/covenant-road-crate-2.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-pine-0": {
+      "url": "/art/expansion/props/covenant-road-pine-0.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-pine-1": {
+      "url": "/art/expansion/props/covenant-road-pine-1.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-pine-2": {
+      "url": "/art/expansion/props/covenant-road-pine-2.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-rock-0": {
+      "url": "/art/expansion/props/covenant-road-rock-0.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-rock-1": {
+      "url": "/art/expansion/props/covenant-road-rock-1.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-road-rock-2": {
+      "url": "/art/expansion/props/covenant-road-rock-2.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-banner-0": {
+      "url": "/art/expansion/props/covenant-fort-banner-0.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-banner-1": {
+      "url": "/art/expansion/props/covenant-fort-banner-1.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-banner-2": {
+      "url": "/art/expansion/props/covenant-fort-banner-2.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-column-0": {
+      "url": "/art/expansion/props/covenant-fort-column-0.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-column-1": {
+      "url": "/art/expansion/props/covenant-fort-column-1.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-column-2": {
+      "url": "/art/expansion/props/covenant-fort-column-2.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-lamp-0": {
+      "url": "/art/expansion/props/covenant-fort-lamp-0.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-lamp-1": {
+      "url": "/art/expansion/props/covenant-fort-lamp-1.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-lamp-2": {
+      "url": "/art/expansion/props/covenant-fort-lamp-2.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-shelf-0": {
+      "url": "/art/expansion/props/covenant-fort-shelf-0.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-shelf-1": {
+      "url": "/art/expansion/props/covenant-fort-shelf-1.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "covenant-fort-shelf-2": {
+      "url": "/art/expansion/props/covenant-fort-shelf-2.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-arch-0": {
+      "url": "/art/expansion/props/oath-chamber-arch-0.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-arch-1": {
+      "url": "/art/expansion/props/oath-chamber-arch-1.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-arch-2": {
+      "url": "/art/expansion/props/oath-chamber-arch-2.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-bell-0": {
+      "url": "/art/expansion/props/oath-chamber-bell-0.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-bell-1": {
+      "url": "/art/expansion/props/oath-chamber-bell-1.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-bell-2": {
+      "url": "/art/expansion/props/oath-chamber-bell-2.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-column-0": {
+      "url": "/art/expansion/props/oath-chamber-column-0.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-column-1": {
+      "url": "/art/expansion/props/oath-chamber-column-1.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-column-2": {
+      "url": "/art/expansion/props/oath-chamber-column-2.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-crystal-0": {
+      "url": "/art/expansion/props/oath-chamber-crystal-0.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-crystal-1": {
+      "url": "/art/expansion/props/oath-chamber-crystal-1.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "oath-chamber-crystal-2": {
+      "url": "/art/expansion/props/oath-chamber-crystal-2.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-banner-0": {
+      "url": "/art/expansion/props/pilgrim-city-banner-0.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-banner-1": {
+      "url": "/art/expansion/props/pilgrim-city-banner-1.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-banner-2": {
+      "url": "/art/expansion/props/pilgrim-city-banner-2.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-crate-0": {
+      "url": "/art/expansion/props/pilgrim-city-crate-0.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-crate-1": {
+      "url": "/art/expansion/props/pilgrim-city-crate-1.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-crate-2": {
+      "url": "/art/expansion/props/pilgrim-city-crate-2.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-pine-0": {
+      "url": "/art/expansion/props/pilgrim-city-pine-0.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-pine-1": {
+      "url": "/art/expansion/props/pilgrim-city-pine-1.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-pine-2": {
+      "url": "/art/expansion/props/pilgrim-city-pine-2.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-rock-0": {
+      "url": "/art/expansion/props/pilgrim-city-rock-0.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-rock-1": {
+      "url": "/art/expansion/props/pilgrim-city-rock-1.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "pilgrim-city-rock-2": {
+      "url": "/art/expansion/props/pilgrim-city-rock-2.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-banner-0": {
+      "url": "/art/expansion/props/crystal-sanctum-banner-0.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-banner-1": {
+      "url": "/art/expansion/props/crystal-sanctum-banner-1.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-banner-2": {
+      "url": "/art/expansion/props/crystal-sanctum-banner-2.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-column-0": {
+      "url": "/art/expansion/props/crystal-sanctum-column-0.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-column-1": {
+      "url": "/art/expansion/props/crystal-sanctum-column-1.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-column-2": {
+      "url": "/art/expansion/props/crystal-sanctum-column-2.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-lamp-0": {
+      "url": "/art/expansion/props/crystal-sanctum-lamp-0.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-lamp-1": {
+      "url": "/art/expansion/props/crystal-sanctum-lamp-1.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-lamp-2": {
+      "url": "/art/expansion/props/crystal-sanctum-lamp-2.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-shelf-0": {
+      "url": "/art/expansion/props/crystal-sanctum-shelf-0.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-shelf-1": {
+      "url": "/art/expansion/props/crystal-sanctum-shelf-1.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crystal-sanctum-shelf-2": {
+      "url": "/art/expansion/props/crystal-sanctum-shelf-2.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-arch-0": {
+      "url": "/art/expansion/props/synod-lab-arch-0.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-arch-1": {
+      "url": "/art/expansion/props/synod-lab-arch-1.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-arch-2": {
+      "url": "/art/expansion/props/synod-lab-arch-2.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-bell-0": {
+      "url": "/art/expansion/props/synod-lab-bell-0.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-bell-1": {
+      "url": "/art/expansion/props/synod-lab-bell-1.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-bell-2": {
+      "url": "/art/expansion/props/synod-lab-bell-2.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-column-0": {
+      "url": "/art/expansion/props/synod-lab-column-0.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-column-1": {
+      "url": "/art/expansion/props/synod-lab-column-1.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-column-2": {
+      "url": "/art/expansion/props/synod-lab-column-2.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-crystal-0": {
+      "url": "/art/expansion/props/synod-lab-crystal-0.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-crystal-1": {
+      "url": "/art/expansion/props/synod-lab-crystal-1.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "synod-lab-crystal-2": {
+      "url": "/art/expansion/props/synod-lab-crystal-2.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-banner-0": {
+      "url": "/art/expansion/props/refugee-road-banner-0.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-banner-1": {
+      "url": "/art/expansion/props/refugee-road-banner-1.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-banner-2": {
+      "url": "/art/expansion/props/refugee-road-banner-2.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-crate-0": {
+      "url": "/art/expansion/props/refugee-road-crate-0.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-crate-1": {
+      "url": "/art/expansion/props/refugee-road-crate-1.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-crate-2": {
+      "url": "/art/expansion/props/refugee-road-crate-2.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-pine-0": {
+      "url": "/art/expansion/props/refugee-road-pine-0.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-pine-1": {
+      "url": "/art/expansion/props/refugee-road-pine-1.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-pine-2": {
+      "url": "/art/expansion/props/refugee-road-pine-2.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-rock-0": {
+      "url": "/art/expansion/props/refugee-road-rock-0.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-rock-1": {
+      "url": "/art/expansion/props/refugee-road-rock-1.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "refugee-road-rock-2": {
+      "url": "/art/expansion/props/refugee-road-rock-2.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-banner-0": {
+      "url": "/art/expansion/props/siege-citadel-banner-0.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-banner-1": {
+      "url": "/art/expansion/props/siege-citadel-banner-1.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-banner-2": {
+      "url": "/art/expansion/props/siege-citadel-banner-2.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-column-0": {
+      "url": "/art/expansion/props/siege-citadel-column-0.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-column-1": {
+      "url": "/art/expansion/props/siege-citadel-column-1.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-column-2": {
+      "url": "/art/expansion/props/siege-citadel-column-2.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-lamp-0": {
+      "url": "/art/expansion/props/siege-citadel-lamp-0.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-lamp-1": {
+      "url": "/art/expansion/props/siege-citadel-lamp-1.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-lamp-2": {
+      "url": "/art/expansion/props/siege-citadel-lamp-2.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-shelf-0": {
+      "url": "/art/expansion/props/siege-citadel-shelf-0.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-shelf-1": {
+      "url": "/art/expansion/props/siege-citadel-shelf-1.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "siege-citadel-shelf-2": {
+      "url": "/art/expansion/props/siege-citadel-shelf-2.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-arch-0": {
+      "url": "/art/expansion/props/crown-prison-arch-0.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-arch-1": {
+      "url": "/art/expansion/props/crown-prison-arch-1.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-arch-2": {
+      "url": "/art/expansion/props/crown-prison-arch-2.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-bell-0": {
+      "url": "/art/expansion/props/crown-prison-bell-0.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-bell-1": {
+      "url": "/art/expansion/props/crown-prison-bell-1.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-bell-2": {
+      "url": "/art/expansion/props/crown-prison-bell-2.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-column-0": {
+      "url": "/art/expansion/props/crown-prison-column-0.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-column-1": {
+      "url": "/art/expansion/props/crown-prison-column-1.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-column-2": {
+      "url": "/art/expansion/props/crown-prison-column-2.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-crystal-0": {
+      "url": "/art/expansion/props/crown-prison-crystal-0.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-crystal-1": {
+      "url": "/art/expansion/props/crown-prison-crystal-1.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "crown-prison-crystal-2": {
+      "url": "/art/expansion/props/crown-prison-crystal-2.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-banner-0": {
+      "url": "/art/expansion/props/echo-frontier-banner-0.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-banner-1": {
+      "url": "/art/expansion/props/echo-frontier-banner-1.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-banner-2": {
+      "url": "/art/expansion/props/echo-frontier-banner-2.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-crate-0": {
+      "url": "/art/expansion/props/echo-frontier-crate-0.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-crate-1": {
+      "url": "/art/expansion/props/echo-frontier-crate-1.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-crate-2": {
+      "url": "/art/expansion/props/echo-frontier-crate-2.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-pine-0": {
+      "url": "/art/expansion/props/echo-frontier-pine-0.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-pine-1": {
+      "url": "/art/expansion/props/echo-frontier-pine-1.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-pine-2": {
+      "url": "/art/expansion/props/echo-frontier-pine-2.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-rock-0": {
+      "url": "/art/expansion/props/echo-frontier-rock-0.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-rock-1": {
+      "url": "/art/expansion/props/echo-frontier-rock-1.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "echo-frontier-rock-2": {
+      "url": "/art/expansion/props/echo-frontier-rock-2.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-banner-0": {
+      "url": "/art/expansion/props/mirror-archive-banner-0.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-banner-1": {
+      "url": "/art/expansion/props/mirror-archive-banner-1.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-banner-2": {
+      "url": "/art/expansion/props/mirror-archive-banner-2.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-column-0": {
+      "url": "/art/expansion/props/mirror-archive-column-0.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-column-1": {
+      "url": "/art/expansion/props/mirror-archive-column-1.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-column-2": {
+      "url": "/art/expansion/props/mirror-archive-column-2.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-lamp-0": {
+      "url": "/art/expansion/props/mirror-archive-lamp-0.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-lamp-1": {
+      "url": "/art/expansion/props/mirror-archive-lamp-1.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-lamp-2": {
+      "url": "/art/expansion/props/mirror-archive-lamp-2.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-shelf-0": {
+      "url": "/art/expansion/props/mirror-archive-shelf-0.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-shelf-1": {
+      "url": "/art/expansion/props/mirror-archive-shelf-1.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "mirror-archive-shelf-2": {
+      "url": "/art/expansion/props/mirror-archive-shelf-2.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-arch-0": {
+      "url": "/art/expansion/props/inverted-cathedral-arch-0.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-arch-1": {
+      "url": "/art/expansion/props/inverted-cathedral-arch-1.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-arch-2": {
+      "url": "/art/expansion/props/inverted-cathedral-arch-2.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-bell-0": {
+      "url": "/art/expansion/props/inverted-cathedral-bell-0.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-bell-1": {
+      "url": "/art/expansion/props/inverted-cathedral-bell-1.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-bell-2": {
+      "url": "/art/expansion/props/inverted-cathedral-bell-2.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-column-0": {
+      "url": "/art/expansion/props/inverted-cathedral-column-0.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-column-1": {
+      "url": "/art/expansion/props/inverted-cathedral-column-1.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-column-2": {
+      "url": "/art/expansion/props/inverted-cathedral-column-2.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-crystal-0": {
+      "url": "/art/expansion/props/inverted-cathedral-crystal-0.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-crystal-1": {
+      "url": "/art/expansion/props/inverted-cathedral-crystal-1.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "inverted-cathedral-crystal-2": {
+      "url": "/art/expansion/props/inverted-cathedral-crystal-2.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-banner-0": {
+      "url": "/art/expansion/props/eclipse-capital-banner-0.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-banner-1": {
+      "url": "/art/expansion/props/eclipse-capital-banner-1.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-banner-2": {
+      "url": "/art/expansion/props/eclipse-capital-banner-2.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-crate-0": {
+      "url": "/art/expansion/props/eclipse-capital-crate-0.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-crate-1": {
+      "url": "/art/expansion/props/eclipse-capital-crate-1.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-crate-2": {
+      "url": "/art/expansion/props/eclipse-capital-crate-2.png",
+      "size": [
+        30,
+        24
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-pine-0": {
+      "url": "/art/expansion/props/eclipse-capital-pine-0.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-pine-1": {
+      "url": "/art/expansion/props/eclipse-capital-pine-1.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-pine-2": {
+      "url": "/art/expansion/props/eclipse-capital-pine-2.png",
+      "size": [
+        60,
+        84
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-rock-0": {
+      "url": "/art/expansion/props/eclipse-capital-rock-0.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-rock-1": {
+      "url": "/art/expansion/props/eclipse-capital-rock-1.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-capital-rock-2": {
+      "url": "/art/expansion/props/eclipse-capital-rock-2.png",
+      "size": [
+        42,
+        30
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-banner-0": {
+      "url": "/art/expansion/props/eclipse-citadel-banner-0.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-banner-1": {
+      "url": "/art/expansion/props/eclipse-citadel-banner-1.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-banner-2": {
+      "url": "/art/expansion/props/eclipse-citadel-banner-2.png",
+      "size": [
+        22,
+        42
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-column-0": {
+      "url": "/art/expansion/props/eclipse-citadel-column-0.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-column-1": {
+      "url": "/art/expansion/props/eclipse-citadel-column-1.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-column-2": {
+      "url": "/art/expansion/props/eclipse-citadel-column-2.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-lamp-0": {
+      "url": "/art/expansion/props/eclipse-citadel-lamp-0.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-lamp-1": {
+      "url": "/art/expansion/props/eclipse-citadel-lamp-1.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-lamp-2": {
+      "url": "/art/expansion/props/eclipse-citadel-lamp-2.png",
+      "size": [
+        22,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-shelf-0": {
+      "url": "/art/expansion/props/eclipse-citadel-shelf-0.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-shelf-1": {
+      "url": "/art/expansion/props/eclipse-citadel-shelf-1.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "eclipse-citadel-shelf-2": {
+      "url": "/art/expansion/props/eclipse-citadel-shelf-2.png",
+      "size": [
+        57,
+        52
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-arch-0": {
+      "url": "/art/expansion/props/veil-heart-arch-0.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-arch-1": {
+      "url": "/art/expansion/props/veil-heart-arch-1.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-arch-2": {
+      "url": "/art/expansion/props/veil-heart-arch-2.png",
+      "size": [
+        88,
+        104
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-bell-0": {
+      "url": "/art/expansion/props/veil-heart-bell-0.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-bell-1": {
+      "url": "/art/expansion/props/veil-heart-bell-1.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-bell-2": {
+      "url": "/art/expansion/props/veil-heart-bell-2.png",
+      "size": [
+        140,
+        140
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-column-0": {
+      "url": "/art/expansion/props/veil-heart-column-0.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-column-1": {
+      "url": "/art/expansion/props/veil-heart-column-1.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-column-2": {
+      "url": "/art/expansion/props/veil-heart-column-2.png",
+      "size": [
+        30,
+        54
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-crystal-0": {
+      "url": "/art/expansion/props/veil-heart-crystal-0.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-crystal-1": {
+      "url": "/art/expansion/props/veil-heart-crystal-1.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "veil-heart-crystal-2": {
+      "url": "/art/expansion/props/veil-heart-crystal-2.png",
+      "size": [
+        36,
+        46
+      ],
+      "anchor": [
+        0.5,
+        1
+      ]
+    }
+  },
+  "items": {
+    "c3-froststeel": {
+      "url": "/art/expansion/items/c3-froststeel.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-broken-cipher-seal": {
+      "url": "/art/expansion/items/c3-broken-cipher-seal.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-blade": {
+      "url": "/art/expansion/items/c3-blade.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-coat": {
+      "url": "/art/expansion/items/c3-coat.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-guard": {
+      "url": "/art/expansion/items/c3-guard.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-cowl": {
+      "url": "/art/expansion/items/c3-cowl.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-boots": {
+      "url": "/art/expansion/items/c3-boots.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-ring": {
+      "url": "/art/expansion/items/c3-ring.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-charm": {
+      "url": "/art/expansion/items/c3-charm.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c3-gloves": {
+      "url": "/art/expansion/items/c3-gloves.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-suncrystal": {
+      "url": "/art/expansion/items/c4-suncrystal.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-channel-testament": {
+      "url": "/art/expansion/items/c4-channel-testament.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-blade": {
+      "url": "/art/expansion/items/c4-blade.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-coat": {
+      "url": "/art/expansion/items/c4-coat.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-guard": {
+      "url": "/art/expansion/items/c4-guard.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-cowl": {
+      "url": "/art/expansion/items/c4-cowl.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-boots": {
+      "url": "/art/expansion/items/c4-boots.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-ring": {
+      "url": "/art/expansion/items/c4-ring.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-charm": {
+      "url": "/art/expansion/items/c4-charm.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c4-gloves": {
+      "url": "/art/expansion/items/c4-gloves.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c5-siege-bronze": {
+      "url": "/art/expansion/items/c5-siege-bronze.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c5-record-of-two-oaths": {
+      "url": "/art/expansion/items/c5-record-of-two-oaths.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c5-blade": {
+      "url": "/art/expansion/items/c5-blade.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c5-coat": {
+      "url": "/art/expansion/items/c5-coat.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c5-guard": {
+      "url": "/art/expansion/items/c5-guard.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c5-cowl": {
+      "url": "/art/expansion/items/c5-cowl.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c5-boots": {
+      "url": "/art/expansion/items/c5-boots.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c5-ring": {
+      "url": "/art/expansion/items/c5-ring.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c5-charm": {
+      "url": "/art/expansion/items/c5-charm.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c5-gloves": {
+      "url": "/art/expansion/items/c5-gloves.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-memory-glass": {
+      "url": "/art/expansion/items/c6-memory-glass.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-witness-of-the-true-name": {
+      "url": "/art/expansion/items/c6-witness-of-the-true-name.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-blade": {
+      "url": "/art/expansion/items/c6-blade.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-coat": {
+      "url": "/art/expansion/items/c6-coat.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-guard": {
+      "url": "/art/expansion/items/c6-guard.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-cowl": {
+      "url": "/art/expansion/items/c6-cowl.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-boots": {
+      "url": "/art/expansion/items/c6-boots.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-ring": {
+      "url": "/art/expansion/items/c6-ring.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-charm": {
+      "url": "/art/expansion/items/c6-charm.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c6-gloves": {
+      "url": "/art/expansion/items/c6-gloves.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c7-eclipse-alloy": {
+      "url": "/art/expansion/items/c7-eclipse-alloy.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c7-sovereign-broken-seal": {
+      "url": "/art/expansion/items/c7-sovereign-broken-seal.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c7-blade": {
+      "url": "/art/expansion/items/c7-blade.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c7-coat": {
+      "url": "/art/expansion/items/c7-coat.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c7-guard": {
+      "url": "/art/expansion/items/c7-guard.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c7-cowl": {
+      "url": "/art/expansion/items/c7-cowl.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c7-boots": {
+      "url": "/art/expansion/items/c7-boots.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c7-ring": {
+      "url": "/art/expansion/items/c7-ring.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c7-charm": {
+      "url": "/art/expansion/items/c7-charm.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "c7-gloves": {
+      "url": "/art/expansion/items/c7-gloves.png",
+      "size": [
+        24,
+        24
+      ]
+    }
+  },
+  "portraits": {
+    "c3-nara": {
+      "url": "/art/expansion/portraits/c3-nara.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c3-rhovan": {
+      "url": "/art/expansion/portraits/c3-rhovan.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c3-renna": {
+      "url": "/art/expansion/portraits/c3-renna.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c4-maelis": {
+      "url": "/art/expansion/portraits/c4-maelis.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c4-oren": {
+      "url": "/art/expansion/portraits/c4-oren.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c4-davin": {
+      "url": "/art/expansion/portraits/c4-davin.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c5-ilan": {
+      "url": "/art/expansion/portraits/c5-ilan.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c5-sela": {
+      "url": "/art/expansion/portraits/c5-sela.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c5-edrin": {
+      "url": "/art/expansion/portraits/c5-edrin.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c6-echo-bess": {
+      "url": "/art/expansion/portraits/c6-echo-bess.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c6-mirror-witness": {
+      "url": "/art/expansion/portraits/c6-mirror-witness.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c6-lost-sibling": {
+      "url": "/art/expansion/portraits/c6-lost-sibling.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c7-witness-council": {
+      "url": "/art/expansion/portraits/c7-witness-council.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c7-lord-malrec": {
+      "url": "/art/expansion/portraits/c7-lord-malrec.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    },
+    "c7-veil-witness": {
+      "url": "/art/expansion/portraits/c7-veil-witness.png",
+      "size": [
+        152,
+        132
+      ],
+      "description": "Enlarged pixel portrait candidate; replace with bespoke portrait if appropriate."
+    }
+  },
+  "cinematics": {
+    "chapter-3-opening": {
+      "url": "/art/expansion/cinematics/chapter-3-opening.png",
+      "size": [
+        960,
+        540
+      ],
+      "description": "Pixel landscape study; not final cinematic illustration."
+    },
+    "chapter-3-ending": {
+      "url": "/art/expansion/cinematics/chapter-3-ending.png",
+      "size": [
+        960,
+        540
+      ],
+      "description": "Pixel landscape study; not final cinematic illustration."
+    },
+    "chapter-4-opening": {
+      "url": "/art/expansion/cinematics/chapter-4-opening.png",
+      "size": [
+        960,
+        540
+      ],
+      "description": "Pixel landscape study; not final cinematic illustration."
+    },
+    "chapter-4-ending": {
+      "url": "/art/expansion/cinematics/chapter-4-ending.png",
+      "size": [
+        960,
+        540
+      ],
+      "description": "Pixel landscape study; not final cinematic illustration."
+    },
+    "chapter-5-opening": {
+      "url": "/art/expansion/cinematics/chapter-5-opening.png",
+      "size": [
+        960,
+        540
+      ],
+      "description": "Pixel landscape study; not final cinematic illustration."
+    },
+    "chapter-5-ending": {
+      "url": "/art/expansion/cinematics/chapter-5-ending.png",
+      "size": [
+        960,
+        540
+      ],
+      "description": "Pixel landscape study; not final cinematic illustration."
+    },
+    "chapter-6-opening": {
+      "url": "/art/expansion/cinematics/chapter-6-opening.png",
+      "size": [
+        960,
+        540
+      ],
+      "description": "Pixel landscape study; not final cinematic illustration."
+    },
+    "chapter-6-ending": {
+      "url": "/art/expansion/cinematics/chapter-6-ending.png",
+      "size": [
+        960,
+        540
+      ],
+      "description": "Pixel landscape study; not final cinematic illustration."
+    },
+    "chapter-7-opening": {
+      "url": "/art/expansion/cinematics/chapter-7-opening.png",
+      "size": [
+        960,
+        540
+      ],
+      "description": "Pixel landscape study; not final cinematic illustration."
+    },
+    "chapter-7-ending": {
+      "url": "/art/expansion/cinematics/chapter-7-ending.png",
+      "size": [
+        960,
+        540
+      ],
+      "description": "Pixel landscape study; not final cinematic illustration."
+    }
+  },
+  "effects": {
+    "c3-covenant-executioner-phase-1": {
+      "url": "/art/expansion/effects/c3-covenant-executioner-phase-1.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c3-covenant-executioner-phase-2": {
+      "url": "/art/expansion/effects/c3-covenant-executioner-phase-2.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c3-covenant-executioner-phase-3": {
+      "url": "/art/expansion/effects/c3-covenant-executioner-phase-3.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c4-radiant-inquisitor-phase-1": {
+      "url": "/art/expansion/effects/c4-radiant-inquisitor-phase-1.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c4-radiant-inquisitor-phase-2": {
+      "url": "/art/expansion/effects/c4-radiant-inquisitor-phase-2.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c4-radiant-inquisitor-phase-3": {
+      "url": "/art/expansion/effects/c4-radiant-inquisitor-phase-3.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c5-crown-marshal-phase-1": {
+      "url": "/art/expansion/effects/c5-crown-marshal-phase-1.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c5-crown-marshal-phase-2": {
+      "url": "/art/expansion/effects/c5-crown-marshal-phase-2.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c5-crown-marshal-phase-3": {
+      "url": "/art/expansion/effects/c5-crown-marshal-phase-3.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c6-memory-guardian-phase-1": {
+      "url": "/art/expansion/effects/c6-memory-guardian-phase-1.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c6-memory-guardian-phase-2": {
+      "url": "/art/expansion/effects/c6-memory-guardian-phase-2.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c6-memory-guardian-phase-3": {
+      "url": "/art/expansion/effects/c6-memory-guardian-phase-3.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c7-nameless-sovereign-phase-1": {
+      "url": "/art/expansion/effects/c7-nameless-sovereign-phase-1.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c7-nameless-sovereign-phase-2": {
+      "url": "/art/expansion/effects/c7-nameless-sovereign-phase-2.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    },
+    "c7-nameless-sovereign-phase-3": {
+      "url": "/art/expansion/effects/c7-nameless-sovereign-phase-3.png",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "rows": [
+        "effect"
+      ],
+      "fps": 16
+    }
+  }
+}

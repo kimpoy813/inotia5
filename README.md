@@ -1,101 +1,155 @@
 # Eclipse of the Veil
 
-**Two playable chapters of an offline, single-player pixel-art action RPG.** A bell wakes Lumenford and the mark on your hand answers. In **The Broken Seal**, follow the disappearances to the Fallen Spire. In **The Bell Below**, cross Ashen Pass into a capital that has been keeping peace by taking people’s names out of the world.
+**Five playable chapters of an offline, single-player action RPG.** You are an adult courier looking for the sibling whose identity was exchanged for your life. Your old order taught you to deliver a commission without reading it. This time, you decide who is allowed to give the order.
 
-![The new title menu, with the party beneath a crimson eclipse](docs/title.webp)
+The default story is an **explicitly unofficial, imagined continuation inspired by Inotia 4**. The seven-year interval, new dialogue, plot and proposed resolutions are fan inventions—not official canon. This project is not affiliated with or endorsed by Com2uS and uses no extracted franchise art, music, scripts or code. An original-world narrative build is available below.
 
-New journeys start with an illustrated story. The Chapter I prologue follows a riderless horse, an erased name, and the first bell in Lumenford. Free CC0 pixel art is adapted for the opening plates, foliage, and terrain across both chapters, alongside the original sprites, portraits, and crimson-eclipse cover.
+**Development checkpoint: 1.6.0.** Chapters I–V are playable. **Chapters VI–VII, the three full-campaign endings, credits/free roam after the final ending, and the final production-art/audio library remain unfinished.** This is not a completed seven-chapter release or a commercial-quality acceptance claim.
 
-![The Morning Bell, the first illustrated scene of the prologue](docs/prologue.webp)
-
-See the [portrait prologue](docs/prologue-touch.webp) and [Chapter II recap](docs/ashen-recap.webp) on touch layouts.
-
-![Character creation: class art beside the customizable in-world sprite](docs/creation.webp)
+![Actual production title screen](docs/review/checkpoint-1.5.1/title-1280.webp)
 
 ## Play
 
-Use the **Eclipse of the Veil** Arena preview, or run the game locally.
-
-- **Chapter I:** Choose **New Game**, create your hero, then **Begin Prologue**. Read the three scenes before entering Lumenford, or choose **Skip prologue**. You can reread the story later with **Chronicle → Read the Prologue** without starting a save.
-- **Chapter II:** Choose **Chronicle → Start in Chapter II**, create a hero, then **Read Chapter I Recap**. Read or skip the recap to arrive in Ashen Pass at level six with four learned skills, Tarek, Lyra, and the Oath Shard. Speak to Veyra near the overlook and decide what to tell the Crown.
-
-An occupied slot requires confirmation. Nothing is saved or overwritten until you enter the world. You can go back from the story without losing the hero you were setting up.
-
-**Continuing an existing journey?** **Continue** and **Load Game** resume gameplay without replaying the opening. Use **Load Game → Import Save** to bring in an export, including from Chapter I. Finished Chapter I saves get **A Bell for the Living** in the journal. Follow the gold markers to Ashen Pass. If the earlier shard choice was left unanswered, Veyra asks for it there. On a different preview URL, export from the old one and import into the new one; browser saves do not travel between origins automatically.
-
-![Actual gameplay in Vesperhold’s Lantern Ward](docs/vesperhold.webp)
-
-### Local setup
-
-Requires Node.js **22.12+** and npm. There are no game accounts, backend services, environment variables, or mandatory asset CDNs.
+Use the **Eclipse of the Veil** Arena preview, or run locally:
 
 ```sh
 npm ci
-npm run dev
+npm run dev          # Node.js 22.12+; binds to 0.0.0.0, permits Arena preview hosts
+npm run build        # Strict TypeScript, Vite, fingerprinted offline cache
+npm run preview      # Production build; use this for offline testing
 ```
 
-Open the address printed by Vite. New Chapter I players: move a few steps, dispel the spark, and report to Captain Tarek. The journal and gold map markers guide both chapters. Shrines restore your party and set a checkpoint. Spend earned points in **Character** and **Skillbook**.
+No account, backend, mandatory environment variable or external asset CDN is required.
 
-```sh
-npm run build       # Type check, static dist/, and versioned offline cache
-npm run preview     # Serve the production build to test offline support
-```
+- **I — The Broken Seal:** New Game → Begin Prologue, or skip to Lumenford. Dispel the spark, investigate the missing patrol and decide whether to conceal the shard or warn the Crown.
+- **II — The Bell Below:** continue through Ashen Pass, or choose Chronicle → Start in Chapter II. The separate quick start provides a level-six hero, four learned skills, Tarek, Lyra and the shard, without inventing the earlier moral choice. Investigate Vesperhold's census and Drowned Archive, then release Caldus from his watch.
+- **III — The Ashen Covenant:** finish Iona's Chapter II decision, then take the northern road beyond Vesperhold's wardhall. Investigate Veyra's commission, compare Oren's memory with physical evidence, confront Hadrik and decide how testimony is carried. Then stop the duplicate press from issuing his outstanding orders and hear Veyra’s undertaking.
+- **IV — The Channel's Testament:** after the northern conclusion, take the eastern pilgrim road to Aurel Reach. Meet Naima, read the corrected research, hear Lyra's refusal, calibrate a patient-controlled release and face Serev in the Mercy Annex. Protocol custody, working wards and living countersignatures are separate consequences. Test the ordinary ward exits and arrange a staffed hospice or a voluntary convoy; a later repair does not erase earlier interrupted care.
+- **V — The War of the Two Oaths:** after the shift book is settled, take the annex's southern service road to the road of the displaced. Read the convoy ledger with Ilan, break the siege on the food road, then enter Greyhaven: read the recovered record, hear Sela's testimony, cut the Covenant sappers' water seals and release the rune-sealed yard. Descend into the Crown detention vault, defeat the Marshal, recover the disposition ledger, and decide whether the war's evidence becomes an **open tribunal** or a **witness council**. Neither verdict resurrects the people the wall counted as structure.
 
-After the production title screen says **Offline ready**, the story, art, and both chapters can start or resume without a connection. Supported browsers may offer **Install** or **Add to Home Screen**. Service workers require HTTPS or `localhost`; after an update, close old game tabs before reopening to give the new worker a chance to activate. Saves live in three local IndexedDB slots with a localStorage safety mirror. Use **Pause → Export Save** to back up a journey. Audio starts muted; use the sound switch to hear the original score and effects.
+IV and V continue an existing journey; neither has a separate quick start. Chapter V's entrance is gated on the completed shift book (q28) and its courtyard door answers the yard seal (q32), never the mission that can only be finished inside the vault.
 
-### Controls
+III and IV continue an existing journey; neither has a separate quick start. An occupied slot requires confirmation. No save is replaced until entering the world, and backing out of the prologue/recap retains the hero draft.
 
-| Desktop | Action |
+**Older saves:** finished chapters restore `q11` after `q10`, `q17` after `q16`, and `q22` after `q21`, without resetting the slot or inventing optional decisions. The new `q27` (III) and `q28` (IV) missions are restored unfinished; an existing IV or side-quest tracker is preserved. Save version 1, v0 import, three slots, IndexedDB and the localStorage mirror are preserved. Browser saves are origin-specific: use Pause → Export Save and Load Game → Import Save when changing hostnames.
+
+After the production title says **Offline ready**, the five implemented chapters, installed art, fonts and story can start/resume without a connection. Service workers require HTTPS or localhost. After an update, close old tabs before reopening. Supported browsers may offer Install/Add to Home Screen.
+
+Shrines restore the party and set checkpoints. Spend points in Character and Skillbook. Audio begins muted; enable the original synthesized score/effects in Settings. A separate finished recorded-audio library is still outstanding.
+
+## Controls
+
+### Classic touch HUD
+
+![Actual classic touch HUD, 844×390](docs/review/checkpoint-1.5.1/classic-844x390.webp)
+
+- Fixed circular eight-direction pad at lower left, with deadzone and pointer capture.
+- Large contextual button at lower right: a valid selected enemy takes priority; otherwise it interacts nearby or acquires an attack target.
+- Six circular quickslots: four skills plus permanent mana/health tonics. Two pages initially expose all six skills. Target cycle, dodge and page switch are separate controls.
+- Upper-right party portraits show member level, HP/MP and the controlled character; tap to switch. Upper-left minimap, quest tracker and journey menus remain accessible.
+- **Pause → Quickslot Assignments** customizes each member's two pages. Preferences are validated, device-local, keyed by save slot/hero class/member, and do not alter save exports. If storage fails, assignments work for the current session and report that they were not saved.
+- Movement and action fingers are independent. Cancel/lost capture, blur, modal entry, death and party switching clear stale input. Skills activate once per contact, not repeatedly while held. Pointer-down activation cannot click through into a newly opened dialogue.
+- Auto follows the coarse pointer; Always forces touch controls; Never retains the desktop bar. Portrait, reduced motion and keyboard activation remain available. No forced fullscreen/orientation lock.
+
+[320px portrait](docs/review/mobile/classic-320x568.webp) · [Portrait boss warning with emulated safe areas](docs/review/mobile/boss-safe-area-320x568.webp) · [Shortcut editor](docs/review/mobile/shortcuts-844x390.webp)
+
+### Desktop
+
+| Input | Action |
 | --- | --- |
-| WASD / arrow keys | Move; left/right arrows turn pages in the opening |
-| Left click | Walk to a point, approach an interaction, or engage an enemy |
-| Tab / F | Cycle visible targets / auto-attack the target |
-| 1–6 | Use a learned class skill |
-| Space | Dodge in the movement or facing direction |
-| E | Interact at the prompt; advance dialogue |
-| Q / R | Drink a health / mana tonic |
+| WASD / arrow keys | Move; left/right arrows turn opening pages |
+| Left click | Walk, approach an interaction or engage an enemy |
+| Tab / F | Cycle visible targets / auto-attack |
+| 1–6 | Use learned skills |
+| Space | Dodge in movement/facing direction |
+| E | Interact; advance dialogue |
+| Q / R | Health / mana tonic |
 | I / C / K | Inventory / character / skillbook |
 | J / M / P | Journal / map / party |
-| F1 / F2 / F3 | Control the hero or one of the two active companions |
-| Esc | Dismiss, close, or pause |
+| F1 / F2 / F3 | Control hero / first / second active companion |
+| Esc | Leave dialogue, close a panel or pause |
 
-On touch, use the joystick and action buttons or tap the world. Landscape gives the most room ([landscape HUD](docs/touch-hud.webp) · [portrait HUD](docs/portrait-touch.webp)). Settings offer Story, Adventure, and Veteran difficulty; automatic, always-on or hidden touch controls; reduced motion; and separate volume controls.
+Movement already runs continuously in the simulation; stale OS key-repeat after a modal cannot restart it. Release and press again to resume.
 
-## What’s in the game
+## Implemented content versus the full work order
 
-| Content | Included |
-| --- | --- |
-| Chapters | The Broken Seal and The Bell Below, **16 main quests**, **6 side quests**, and **8 connected maps** |
-| Chapter II | Rainlit Vesperhold, the Drowned Archive’s two-wheel floodgate, and the Vault of the Last Bell. The shard decision changes the entrance, encounters, and dialogue. A separate ending changes how the city handles the recovered names and which accessory you earn. |
-| Opening | Three Chapter I prologue scenes, a two-scene Chapter II recap, and a read-only story in the Chronicle. The first quest records Bess’s watchbook in the journal. |
-| Characters | Recruit Captain Tarek, Lyra, and Veyra. Bring two companions, switch control, and set their tactics. Illustrated scenes bring Seris, Archivist Iona, and Malrec into the story. |
-| Field journal | Track quests, read discovered memories, look up people, and check the bestiary for combat tells. |
-| Encounters | **16 enemy types**, including Siltmaw charge lanes, Bellwing projectile fans, Crown Bailiff frontal guard, the Archive Husk, and two three-phase bosses. Look for the safe centre or outer edge of the Hollow Knight’s ring. |
-| Classes and gear | Six customizable classes, six working abilities with three ranks per class, five attributes, 36 bag slots, ten equipment slots, six rarities, crafting, shops, and enhancement up to +3. The level cap is 100; the current campaign is balanced for early progression, not endgame. |
+| Area | Playable now | Full request |
+| --- | --- | --- |
+| Campaign | I–V; **34 main + 12 side quests** | Seven chapters; 46 main + 16 side quests |
+| Regions | **17 connected maps** | 23 finished regions |
+| Encounters | **31 enemy types; five three-phase bosses** | 41 enemy types; seven bosses |
+| Items | **68**, including twelve additive III–IV items and ten Chapter V items | 86 |
+| Classes / party | Six classes, 36 skills, Tarek/Lyra/Veyra with two active companions | Preserved; later narrative resolutions unfinished |
+| Economy | Original shops, six recipes plus four regional patterns, ten equipment slots, enhancement to +3 | Six further recipes and full late-game balance still needed |
+| Art | 637 refined-library PNGs; twenty-one integrated touch textures; retained stronger illustrations/scenery | 1,262 production requirements; **none fully human-approved** |
+| Audio | Original Web Audio music/effects, mobile unlock/settings | Full original/licensed recorded music, ambience and SFX library unfinished |
+| Endings | Local chapter conclusions and persistent consequences | Dawn of Names, The Last Watch, The Silent Crown, credits and completed-save free roam unfinished |
 
-![Veyra responds to the Chapter I decision in an in-game dialogue scene](docs/veyra.webp)
+The level cap remains 100, but implemented content covers early progression, not level-100 endgame. Local chapter conclusions are not the final campaign endings.
 
-![The party crosses the opened grating in the Drowned Archive](docs/archive.webp)
+The two III–IV follow-up missions are not final campaign endings. They add a recall docket and a shift book, neither of which can be sold or consumed; full-bag rewards remain on the ground across travel/reload. Both records are consumed by Chapter V: the recall and the handover are read at the citadel, never recomputed there.
 
-![An actual phase-two encounter in the Vault of the Last Bell](docs/last-bell.webp)
+**Chapter V — The War of the Two Oaths** is playable end to end: three new regions (the road of the displaced, the siege of Greyhaven and the Crown detention vault), six main missions from the road wardens to the verdict at the altar of two oaths, two side quests, five native enemies with a three-phase Crown Marshal, ten items, two recipes and stored `public | protected` verdict. Its entrance is a real reciprocal exit from the annex, and its yard seal, vault door and marshal arena are gated by explicit quest records rather than a numeric range.
 
-More gameplay: [Lumenford Village](docs/lumenford.webp) · [Equipment and inventory](docs/inventory.webp) · [Gloomroot Warden](docs/gloomroot.webp)
+Two optional III–IV testimony quests, **Six Nights Without Supper** and **The Number They Wrote as Zero**, remain playable: ten regional items, four workshop patterns, four native enemy atlases and two authored workshop features. Their corrections require deliberate ordered inspection and preserve the main chapter decisions. Six further recipes, later-chapter enemy variety, VI–VII and the endings remain outstanding.
 
-## Implementation
+![The Mercy Annex running in Phaser](docs/review/checkpoint-1.5.0/annex.webp)
 
-- **Phaser** renders the world and handles the camera and world pointer input. Terrain is cached in 16×16-tile chunks. Actors are Y-sorted animated pixel atlases; world entities are not DOM elements.
-- The **TypeScript** simulation ticks independently, with fixed-step combat, A* routing, exact grid line of sight, collision, status effects, gear progression, and persistent quest events. `src/game/patterns.ts` shares telegraph geometry with the gameplay rules.
-- **React** owns the illustrated opening, hero creation, HUD, journal, menus, dialogue, and accessible controls. `src/game/audio.ts` provides original Web Audio music and effects.
-- `src/data/` contains maps, dialogue, quests, encounters and lore. `src/game/peopleArt.ts` draws the character atlases, `src/game/sceneryArt.ts` maps the local terrain atlas and foliage to existing tiles and props, `src/game/pixels.ts` draws fallback terrain and creatures, and `src/game/iconArt.ts` caches pixel icons for the HUD, skills, and gear. The art refresh does not change map collision.
-- `scripts/service-worker.mjs` fingerprints and precaches the production files. Save validation in `src/game/save.ts` retains Chapter I’s schema and identifiers.
+[Naima](docs/review/checkpoint-1.5.0/testament-naima.webp) · [Lyra's refusal](docs/review/checkpoint-1.5.0/testament-lyra.webp) · [Inquisitor phase III](docs/review/checkpoint-1.5.0/testament-inquisitor-phase-three.webp) · [All regions, choices, tests and limitations](docs/REDESIGN_REVIEW.md)
 
-## Pixel-art credits
+## Original-world edition
 
-- **[Mountain at Dusk Background](https://opengameart.org/content/mountain-at-dusk-background)** by Luis Zuno (Ansimuz) — layered landscapes adapted for Lumenford and Ashen Pass.
-- **[Ninja Adventure Asset Pack](https://pixel-boy.itch.io/ninja-adventure-asset-pack)** by Pixel-Boy and AAA — foliage, outdoor and town tiles, and the wood beneath the watchbook.
-- **[16x16 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii)** by 0x72 (Robert Norenberg) — floor tiles for the Spire, Archive, and Vault.
+```sh
+VITE_STORY_EDITION=original npm run build
+VITE_STORY_EDITION=original npm run test:e2e
+npm run preview
+```
 
-These packs are [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Adapted files are served locally, not hotlinked. See the [asset-by-asset credits](public/licenses/open-pixel-art.md) and [third-party notices](public/licenses/).
+This changes displayed continuity to **Kael Veyr, Aelia Venn, Veyrholm, the Ashen Covenant and the Dawn Channel**, with an independent-world notice. Mechanics, IDs and saves are shared. Set the variable at build time; unset it for the explicitly unofficial edition. This option is not a claim of legal clearance or official canon.
+
+## Architecture and compatibility
+
+- **Phaser 3.90:** cached terrain chunks, Y-sorted actors, scenery, physical interactions and cosmetic effects—not a single illustration or DOM-actor mockup.
+- **TypeScript simulation:** fixed steps, collision/A*, shared telegraph/damage geometry, skills, status effects and persistent quest events. Art does not determine hit timing, range or damage. Normal desktop movement still cancels desktop chase orders; a deliberate touch attack can coexist with a held stick.
+- **React 19:** creation, openings, HUD, dialogue, menus and accessible controls. `ClassicControls.tsx`, `pointerClick.ts` and `shortcuts.ts` implement the new touch input boundary.
+- `assetRegistry.ts`, `assetImages.ts` and `SceneAssets.ts` load needed appearances lazily with NEAREST sampling and a bounded 40-image UI cache. Missing optional art falls back without a request loop; hundreds of appearances are not preloaded into GPU memory.
+- The four original mechanics snapshots are retained unchanged. Tests isolate the old item/quest/map subset; the documented old-map extension is Vesperhold's northern exit. New III–IV maps/content are additive.
+- Save/storage/database names, export filenames and existing quest/item/map identities remain intact. **Do not wholesale-import the proposed campaign JSON:** its III–IV quest numbering conflicts with existing saves. [The implemented compatibility policy](docs/CAMPAIGN_COMPATIBILITY.md) preserves every old quest and adds two distinct follow-up missions. Each chapter now has six main quests without treating an alias as extra completed content; VI–VII remain unimplemented.
+
+## Production-art pipeline
+
+The supplied candidates were not automatically accepted as better art. Stronger existing monster silhouettes, portraits and licensed scenery were retained. Native pixel assets are **programmatically drawn**; the cover/class/chapter illustrations are AI-generated project illustrations, not hand-painted commissions.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-redesign.txt
+python validate_assets.py
+python validate_expansion_content.py
+python -m unittest discover -s tests -p 'test_production_audit.py'
+python scripts/production-audit.py --write
+python scripts/production-audit.py --release  # Currently BLOCKED, intentionally
+```
+
+Current inventory: **827/1,262 target or mapped paths present, 18 runtime-verified, 0 human-approved, 0 complete**. Duplicate/near-copy frames cannot count as completed motion, and changing an image invalidates prior hash-bound acceptance. See [the pipeline contract](docs/PRODUCTION_PIPELINE.md) and [art/story provenance](public/licenses/art-provenance.md).
+
+Builds do **not** regenerate artwork. Selective authoring only:
+
+```sh
+node scripts/refine-atlases.mjs --only=oren,executioner
+python scripts/author-mobile-ui.py
+# Inspect ignored draft output first; add --apply only when intentionally replacing it.
+```
+
+Do not blanket-regenerate the refined library. Full equipment overlays, richer directional action clips, Kiyan/Eara atlases/portraits, 36 bespoke VFX strips, remaining regions/cinematics and human art acceptance remain outstanding.
+
+### Licensed pixel-art credits
+
+- [Mountain at Dusk Background](https://opengameart.org/content/mountain-at-dusk-background), Luis Zuno (Ansimuz): adapted opening landscapes.
+- [Ninja Adventure Asset Pack](https://pixel-boy.itch.io/ninja-adventure-asset-pack), Pixel-Boy and AAA: local foliage, ground/town tiles and watchbook wood.
+- [16x16 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii), 0x72 (Robert Norenberg): local dungeon floor tiles.
+
+These packs are CC0; source records remain in [asset credits](public/licenses/open-pixel-art.md) and [third-party notices](public/licenses/). Their licence is not being reassigned to project-specific or generated art.
 
 ## Validation
 
@@ -106,19 +160,14 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The Playwright suite starts the production preview on port 4317. For an existing browser binary, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. Set `VEILBOUND_SOFTWARE_CANVAS=1` for a headless environment without WebGL acceleration.
+The browser suite serves the production build on port 4317. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for an existing browser, and `VEILBOUND_SOFTWARE_CANVAS=1` if WebGL acceleration is unavailable. In the restricted workspace, the standard Chromium download repeatedly failed; npm-distributed Chromium 158 and local NSS/NSPR libraries were used without adding a game dependency.
 
-- **35 Vitest tests:** both chapters completed in deterministic simulations on all six classes; one complete Chapter II quick-start run; both archive routes and final decisions; side quests, companions, new telegraphs, gates, save compatibility, and the original skills, combat and economy regressions.
-- **10 Playwright scenarios:** the full prologue, read-only Chronicle, art, and Chapter II recap; backing out of a pending overwrite and skipping while offline; portrait and landscape touch; desktop combat and travel; save import/export and Chapter I saves resuming directly; and the Archive and Last Bell encounters.
-- Strict TypeScript and the production build pass. Tests use Chromium, including emulated touch, not a physical-device benchmark or a timed human playthrough. Chapter III and beyond, endgame, and the full planned campaign are not included.
+The checkpoint contains **241 unit/contract tests** (including a scripted Chapter V playthrough from the annex road to the stored verdict), **15 Python production-gate tests**, and **73 browser scenarios**, including fifteen dedicated classic-touch cases, the phone/aftermath scenarios, and Chapter V world captures for all three new regions. It also structurally validates the refined PNG library against its manifest. Exact executed results, build fingerprints and evidence are in [the review](docs/REDESIGN_REVIEW.md) and [capture index](docs/review/evidence.json).
 
-## Deploy
+Touch checks cover 844×390, 667×375, 390×844, 320×568 and 1024×600; desktop includes 1280×720 and 1920×1080. CDP multipointer input and emulated safe areas are **not physical Android/iOS tests**. No FPS, thermal/battery or long-session WebGL performance claim is made. Screenshots are actual gameplay evidence, not human aesthetic approval or proof of a continuous human campaign playthrough.
 
-`vercel.json` configures the Vite build, `dist/` output, SPA fallback, and service-worker cache policy. The GitHub repository `kimpoy813/inotia5` is linked to the `inotia5` Vercel project.
+## Deployment
 
-1. To preview changes, deploy the branch containing this release from the project dashboard, or run `npx vercel link --project inotia5` and then `npx vercel` from the checkout. Select the project’s existing workspace and use Node 22 or newer. Use a preview before intentionally promoting to production.
-2. Open the deployment over HTTPS, start a game, save, and reload using **Continue**. Wait for **Offline ready**, go offline, and reload again to verify the cached release.
+`vercel.json` retains the Vite build, `dist/`, SPA fallback and no-cache service-worker policy. Use Node 22 or newer. No backend or browser-facing localhost service was introduced.
 
-The static `dist/` output also works on other HTTPS hosts with SPA fallback to `index.html` and a revalidated `/sw.js`.
-
-*Eclipse of the Veil* is an original, unofficial project inspired by *Inotia 4*. It is not licensed, endorsed, or affiliated with Com2uS and does not use its assets or code.
+This checkpoint does **not** deploy or promote a remote production release. Before release, intentionally deploy the chosen edition to an HTTPS preview and verify New Game, save/Continue, import/export, Offline ready and a disconnected reload. The production-art gate and unfinished campaign work must not be represented as completed.

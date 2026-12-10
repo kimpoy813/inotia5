@@ -1,12 +1,27 @@
+import { supportFeature } from './supportFeatures'
+import { SUPPORT_CELLS, supportCreature } from './supportArt'
+import { SIEGE_CELLS, siegeCreature } from './siegeArt'
 import { ENEMIES, type EnemyId } from '../data/enemies'
 import { random, TILE, type Decor, type Ground, type MapDef } from '../data/maps'
 import { SPRITE_FRAMES, atlasCell, box, canvas, line, oval, poly, shade, type Ink } from './pixelInk'
-import { paintTerrain } from './sceneryArt'
+import { COVENANT_PROP_SIZE, covenantCreature, covenantProp, type CovenantProp } from './covenantArt'
+import { TESTAMENT_PROP_SIZE, testamentCreature, testamentFeature, testamentProp, type TestamentProp } from './testamentArt'
+import { creatureDetails } from './creatureDetails'
+import { paintTerrain, paintRegionTerrain } from './sceneryArt'
 
 function rubble(c:Ink,x:number,y:number,r:()=>number,color:string) {
   const w=4+Math.floor(r()*8);poly(c,'#232e31',[x-1,y+3,x+2,y-3,x+w-3,y-4,x+w,y,x+w-1,y+4]);poly(c,color,[x,y+2,x+2,y-3,x+w-3,y-3,x+w-1,y,x+w-4,y+2]);line(c,shade(color,24),x+1,y,x+3,y-2);box(c,shade(color,-17),x+w-3,y+1,2,2)
 }
 const PALETTES: Record<MapDef['id'],{grass:string; moss:string; path:string; stone:string; night:string; wood:string}>={
+  pilgrim:{grass:'#536e56',moss:'#4f695b',path:'#8c8973',stone:'#87978f',night:'#273c48',wood:'#82725c'},
+  sanctuary:{grass:'#57766b',moss:'#4d6968',path:'#849991',stone:'#849991',night:'#223744',wood:'#7b8271'},
+  'refugee-road':{grass:'#4b5d3e',moss:'#51684a',path:'#7b6d57',stone:'#6f6c60',night:'#2b3a2c',wood:'#4a3c2c'},
+  'siege-citadel':{grass:'#4a4b41',moss:'#4f5747',path:'#6c6457',stone:'#67665f',night:'#2a2f33',wood:'#4b3f33'},
+  'crown-prison':{grass:'#3c4045',moss:'#41474c',path:'#545a62',stone:'#5a5b61',night:'#232a33',wood:'#423a30'},
+  annex:{grass:'#42585c',moss:'#445d61',path:'#637881',stone:'#73878d',night:'#182a39',wood:'#6e756b'},
+  covenant:{grass:'#53666f',moss:'#465663',path:'#778086',stone:'#65747e',night:'#1b2939',wood:'#666878'},
+  training:{grass:'#4a535b',moss:'#485254',path:'#545961',stone:'#5e6573',night:'#172333',wood:'#68616a'},
+  witness:{grass:'#435766',moss:'#49595b',path:'#626772',stone:'#68717d',night:'#162131',wood:'#665c68'},
   village:{grass:'#42643b',moss:'#324e32',path:'#847059',stone:'#69645c',night:'#191621',wood:'#89664b'},
   road:{grass:'#456035',moss:'#3d4b32',path:'#866c4e',stone:'#66645b',night:'#161922',wood:'#826247'},
   forest:{grass:'#2c4b40',moss:'#253d3a',path:'#585f51',stone:'#555b65',night:'#121826',wood:'#5a5e54'},
@@ -16,14 +31,15 @@ const PALETTES: Record<MapDef['id'],{grass:string; moss:string; path:string; sto
   bellvault:{grass:'#2a4b4c',moss:'#374550',path:'#4b5162',stone:'#595562',night:'#151729',wood:'#615065'},
   pass:{grass:'#536a76',moss:'#405566',path:'#707d80',stone:'#657383',night:'#182639',wood:'#6b7283'},
 }
-export function groundTexture(m:MapDef,tx:number,ty:number,cw:number,ch:number,terrainSheet?:CanvasImageSource) {
+export function groundTexture(m:MapDef,tx:number,ty:number,cw:number,ch:number,terrainSheet?:CanvasImageSource,regionSheet?:CanvasImageSource) {
   const {a,c}=canvas(cw*TILE,ch*TILE),p=PALETTES[m.id]
   const get=(x:number,y:number):Ground|undefined=>x<0||y<0||x>=m.w||y>=m.h?undefined:m.tiles[y*m.w+x]
   for(let y=ty;y<ty+ch;y++)for(let x=tx;x<tx+cw;x++){
     const xx=(x-tx)*16,yy=(y-ty)*16,g=get(x,y)!,r=random((m.seed+x*983+y*1379)*17131),n=Math.floor(r()*9)-4
+    if(regionSheet&&paintRegionTerrain(c,regionSheet,m,g,x,y,xx,yy,get))continue
     if(terrainSheet&&paintTerrain(c,terrainSheet,m,g,x,y,xx,yy,get))continue
     const patch=(Math.sin(x*.36+y*.72)+Math.cos(x*.91-y*.34))*5
-    const col=g==='grass'?p.grass:g==='moss'?p.moss:g==='path'?p.path:g==='stone'?p.stone:g==='slate'?(m.id==='archive'?'#354b59':m.id==='bellvault'?'#3c344e':'#39364b'):g==='water'?m.id==='capital'||m.id==='archive'?'#183f50':'#244956':g==='wall'?p.night:g==='snow'?'#9cadba':g==='abyss'?'#171f2e':g==='cobbles'?'#394b54':g==='marble'?(m.id==='bellvault'?'#534b64':'#556875'):g==='grate'?'#334854':p.wood
+    const col=g==='grass'?p.grass:g==='moss'?p.moss:g==='path'?p.path:g==='stone'?p.stone:g==='slate'?(m.id==='annex'?'#405565':m.id==='archive'?'#354b59':m.id==='bellvault'?'#3c344e':'#39364b'):g==='water'?['pilgrim','sanctuary','annex','capital','archive'].includes(m.id)?'#183f50':'#244956':g==='wall'?p.night:g==='snow'?'#9cadba':g==='abyss'?'#171f2e':g==='cobbles'?(m.id==='pilgrim'?'#748681':m.id==='annex'?'#4f6772':'#394b54'):g==='marble'?(m.id==='sanctuary'?'#80948f':m.id==='pilgrim'?'#8d9c8d':m.id==='annex'?'#617c84':m.id==='bellvault'?'#534b64':'#556875'):g==='grate'?'#334854':p.wood
     const base=shade(col,Math.round(patch)+n);box(c,base,xx,yy,16,16)
     if(g==='grass'||g==='moss'||g==='snow'||g==='path'){
       for(let i=0;i<21;i++){const dx=Math.floor(r()*16),dy=Math.floor(r()*16),t=r();box(c,shade(base,t<.25?10:t<.7?-7:4),xx+dx,yy+dy,t<.08&&dx<15?2:1,1)}
@@ -77,7 +93,7 @@ export function groundTexture(m:MapDef,tx:number,ty:number,cw:number,ch:number,t
         if(edge&&i===0)box(c,shade(base,6),xx,top+1,edge-1,2)
         poly(c,col,[left,top+2,left+2,top,left+w-2,top,left+w,top+1,left+w-1,top+3,left+1,top+3]);box(c,shade(col,12),left+2,top+1,Math.max(1,w-3),1)
       }
-      if(r()<.18){oval(c,'#233848',xx+8,yy+9,7,3);box(c,r()<.5?'#63808a':'#8a7b70',xx+4,yy+10,8,1);box(c,'#6e7c85',xx+7,yy+7,4,1)}
+      if(!['pilgrim','annex'].includes(m.id)&&r()<.18){oval(c,'#233848',xx+8,yy+9,7,3);box(c,r()<.5?'#63808a':'#8a7b70',xx+4,yy+10,8,1);box(c,'#6e7c85',xx+7,yy+7,4,1)}
     }
     if(g==='marble'){
       box(c,shade(base,14),xx,yy,16,1);box(c,shade(base,-21),xx,yy+15,16,1);box(c,shade(base,10),xx,yy,1,15);box(c,shade(base,-17),xx+15,yy+1,1,15)
@@ -103,8 +119,8 @@ export function groundTexture(m:MapDef,tx:number,ty:number,cw:number,ch:number,t
       for(let j=0;j<16;j+=4){const plank=shade(base,Math.floor(r()*18)-11);box(c,plank,xx,yy+j,16,3);box(c,shade(plank,17),xx+1,yy+j,14,1);box(c,shade(plank,-30),xx,yy+j+3,16,1);box(c,'#4a4038',xx+4,yy+j+1,1,1);box(c,'#b39767',xx+12,yy+j+2,3,1)}
       if(get(x,y-1)==='water'||get(x,y+1)==='water'){const offset=get(x,y-1)==='water'?0:13;box(c,'#4a3d2d',xx,yy+offset,16,3);box(c,'#9d8055',xx,yy+offset,16,1);box(c,'#c5a67b',xx+2,yy+offset,2,3)}
     }
-    if(g==='abyss'&&(m.id==='pass'||m.id==='bellvault')){
-      const cold=m.id==='pass',above=get(x,y-1),below=get(x,y+1),left=get(x-1,y),right=get(x+1,y),ledge=(t:Ground|undefined)=>t!==undefined&&t!=='abyss'&&t!=='wall'
+    if(g==='abyss'&&(['pass','bellvault','covenant','witness'].includes(m.id))){
+      const cold=['pass','covenant','witness'].includes(m.id),above=get(x,y-1),below=get(x,y+1),left=get(x-1,y),right=get(x+1,y),ledge=(t:Ground|undefined)=>t!==undefined&&t!=='abyss'&&t!=='wall'
       const edge=cold?'#526a77':'#464658',stone=cold?'#304959':'#2e334b',sand=cold?'#a3afb4':'#8c7e8c'
       if(ledge(above)){
         poly(c,edge,[xx,yy,xx+16,yy,xx+16,yy+3+r()*5,xx+12,yy+12,xx+8,yy+8,xx+5,yy+13,xx,yy+6]);box(c,sand,xx+1,yy,14,1)
@@ -159,13 +175,15 @@ export function groundTexture(m:MapDef,tx:number,ty:number,cw:number,ch:number,t
   c.restore();return a
 }
 
-export const PROP_SIZE:Record<Decor,[number,number]>={pine:[60,84],oak:[70,71],rock:[42,30],house:[110,104],fence:[21,24],bush:[37,31],lamp:[22,48],well:[45,39],column:[30,54],arch:[88,104],crystal:[36,46],banner:[22,42],crate:[30,24],lily:[18,12],wardhall:[114,126],balcony:[106,110],stall:[59,46],skiff:[72,28],shelf:[57,52],bell:[140,140],organ:[76,108],lift:[53,40]}
+export const PROP_SIZE:Record<Decor,readonly [number,number]>={...COVENANT_PROP_SIZE,...TESTAMENT_PROP_SIZE,pine:[60,84],oak:[70,71],rock:[42,30],house:[110,104],fence:[21,24],bush:[37,31],lamp:[22,48],well:[45,39],column:[30,54],arch:[88,104],crystal:[36,46],banner:[22,42],crate:[30,24],lily:[18,12],wardhall:[114,126],balcony:[106,110],stall:[59,46],skiff:[72,28],shelf:[57,52],bell:[140,140],organ:[76,108],lift:[53,40]}
 export function propTexture(kind:Decor,v:number,region:MapDef['id']) {
+  if(Object.hasOwn(TESTAMENT_PROP_SIZE,kind))return testamentProp(kind as TestamentProp,v)
+  if(Object.hasOwn(COVENANT_PROP_SIZE,kind))return covenantProp(kind as CovenantProp,v)
   const [w,h]=PROP_SIZE[kind],{a,c}=canvas(w,h),r=random(v*178+kind.charCodeAt(0)*213)
   c.translate(w/2,h-7);const p=PALETTES[region]
   switch(kind){
     case 'pine':{
-      const cold=region==='forest'||region==='pass',width=23+(v%3)*2,height=62+(v%3)*4
+      const snowy=['pass','covenant','witness'].includes(region),cold=region==='forest'||snowy,width=23+(v%3)*2,height=62+(v%3)*4
       const colors=cold?['#182c35','#223e4a','#315565','#447078','#588982']:['#1b3029','#2e492f','#3e5d37','#537443','#749451']
       oval(c,'#17282888',1,1,width,6);box(c,'#312a2a',-3,-19,7,20);box(c,'#695040',-2,-16,2,14);line(c,'#4b3f34',0,-2,9,3,2)
       for(let row=0;row<5;row++){
@@ -176,7 +194,13 @@ export function propTexture(kind:Decor,v:number,region:MapDef['id']) {
         poly(c,colors[2],[-1,top+1,4,top+12,spread*.48+fuzz[1],top+19,spread*.12,top+21,spread*.5,end-3,-1,end-5,-spread*.5,end-2,-spread+3,end-3,-spread*.37,top+16])
         poly(c,colors[3],[-1,top+3,2,top+10,-1,top+15,-7,top+19,-spread+5,end-4,-spread*.6,end-6,-spread*.4,top+17]);
         for(let i=0;i<8;i++){const px=(r()-.62)*spread*1.23,py=top+18+r()*9;box(c,colors[r()<.4?4:3],px,py,2+Math.floor(r()*3),1)}
-        if(region==='pass'){line(c,'#b1c6cc',-spread*.55,top+20,-3,top+14,2);box(c,'#89a8af',1,top+18,6,2)}
+        if(snowy){line(c,'#b1c6cc',-spread*.55,top+20,-3,top+14,2);box(c,'#89a8af',1,top+18,6,2)}
+      }
+      if(region==='covenant'||region==='witness')for(let row=0;row<4;row++){
+        const y=-height+row*12,spread=5+row*4
+        poly(c,'#7e9cab',[-spread-1,y+15,-3,y+3,0,y-2,3,y+7,spread,y+16,2,y+13,-5,y+15]);
+        poly(c,'#c2d1d2',[-spread,y+12,-3,y+2,0,y-2,2,y+7,spread-2,y+14,1,y+10,-5,y+13]);
+        line(c,'#e4e6db',-3,y+3,0,y);box(c,'#a2bdc6',-spread+2,y+14,3,2)
       }
       poly(c,colors[2],[0,-height-4,4,-height+9,0,-height+7,-4,-height+11]);break
     }
@@ -187,7 +211,7 @@ export function propTexture(kind:Decor,v:number,region:MapDef['id']) {
         oval(c,dark,x,y,rx,ry);oval(c,medium,x-2,y-3,rx-2,ry-2);oval(c,shade(medium,9),x-5,y-6,rx-6,ry-4)
         for(let j=0;j<19;j++){const dx=(r()-.5)*2*(rx-4),dy=(r()-.56)*2*(ry-4);if((dx/rx)**2+(dy/ry)**2<.71){box(c,r()<.65?hi:dark,x+dx,y+dy,2+Math.floor(r()*4),1);if(r()<.7)box(c,shade(medium,12),x+dx-2,y+dy+1,2,1)}}
       }
-      if(region==='pass')for(let i=0;i<12;i++)box(c,'#a9c0c7',-23+r()*43,-52+r()*14,2+r()*4,2)
+      if(['pass','covenant','witness'].includes(region))for(let i=0;i<12;i++)box(c,'#a9c0c7',-23+r()*43,-52+r()*14,2+r()*4,2)
       break
     }
     case 'rock':case 'bush':{
@@ -329,17 +353,21 @@ export function propTexture(kind:Decor,v:number,region:MapDef['id']) {
   }
   return a
 }
-export function enemyAtlas(id:EnemyId){
-  const w=id==='hollow'?100:id==='warden'?86:id==='archiveHusk'?67:id==='siltmaw'||id==='bellwing'?62:id==='guardian'?54:48
-  const h=id==='hollow'?94:id==='warden'?88:id==='archiveHusk'?67:id==='guardian'?57:id==='skeleton'?53:id==='bailiff'?50:43,{a,c}=canvas(w*SPRITE_FRAMES,h*2)
+export function enemyAtlas(id:EnemyId,phase=1){
+  const w=SIEGE_CELLS[id]?.[0]??SUPPORT_CELLS[id]?.[0]??(id==='inquisitor'?108:id==='sunward'?80:id==='votive'?80:id==='executioner'?92:id==='ashbound'?64:id==='covenantScout'?72:id==='hollow'?100:id==='warden'?86:id==='archiveHusk'?67:id==='siltmaw'||id==='bellwing'?62:id==='guardian'?54:48)
+  const h=SIEGE_CELLS[id]?.[1]??SUPPORT_CELLS[id]?.[1]??(id==='inquisitor'?104:id==='sunward'?72:id==='votive'?66:id==='executioner'?88:id==='ashbound'?66:id==='covenantScout'?58:id==='hollow'?94:id==='warden'?88:id==='archiveHusk'?67:id==='guardian'?57:id==='skeleton'?53:id==='bailiff'?50:43),{a,c}=canvas(w*SPRITE_FRAMES,h*2)
   for(let row=0;row<2;row++)for(let f=0;f<SPRITE_FRAMES;f++){
-    atlasCell(c,w,h,f,row,()=>{if(row)c.scale(-1,1);drawEnemy(c,id,f)})
+    atlasCell(c,w,h,f,row,()=>{if(row)c.scale(-1,1);drawEnemy(c,id,f,phase)})
   }
   return {a,w,h}
 }
-function drawEnemy(c:Ink,id:EnemyId,f:number){
+function drawEnemy(c:Ink,id:EnemyId,f:number,phase:number){
   const d=ENEMIES[id],col=d.color,lo=shade(col,-55),mid=shade(col,-27),hi=shade(col,25),dk='#222534',r=random(89083+id.length*19),step=f>0&&f<5?[2,0,-2,0][f-1]:0, pulse=f===2||f===4?2:0, attack=f===5||f===6
   c.save();c.translate(0,f===7?1:0)
+  if(supportCreature(c,id,f)){c.restore();return}
+  if(testamentCreature(c,id,f,phase)){c.restore();return}
+  if(siegeCreature(c,id,f,phase)){c.restore();return}
+  if(covenantCreature(c,id,f)){c.restore();return}
   switch(d.kind) {
     case 'slime':{
       const height=attack?25:19+pulse,wet='#385979'
@@ -485,12 +513,15 @@ function drawEnemy(c:Ink,id:EnemyId,f:number){
       if(id==='bandit'){poly(c,'#564b53',[-8,-34,-8,-39,-3,-42,3,-42,8,-38,8,-34,5,-34,2,-37,-4,-36]);box(c,'#754751',-6,-32,13,4)}
     }
   }
+  creatureDetails(c,id,f)
   c.restore()
 }
 
 export const FEATURE_SIZE=32
 export function featureTexture(type:string,variant=0){
+  const supplied=supportFeature(type);if(supplied)return supplied
   const {a,c}=canvas(32,34);c.translate(16,27)
+  if(testamentFeature(c,type,variant))return a
   switch(type){
     case 'exit':{
       oval(c,'#073a3e95',0,1,13,4);poly(c,'#415a5a',[-8,2,-10,-2,-9,-14,-5,-21,5,-21,9,-14,10,-2,7,2]);poly(c,'#24363b',[-6,1,-7,-2,-6,-13,-3,-17,3,-17,6,-13,7,-2,4,1]);poly(c,variant?'#8a7468':'#87d0ba',[0,-17,4,-11,3,-6,0,-3,-3,-7,-4,-11]);box(c,variant?'#af8b67':'#d4f6cd',0,-13,1,6);break
@@ -520,6 +551,13 @@ export function featureTexture(type:string,variant=0){
     case 'plaque':case 'altar':{
       oval(c,'#202834b1',0,1,14,4);poly(c,'#374957',[-13,1,-12,-8,-10,-11,-9,-20,9,-20,12,-9,12,-5,13,1]);poly(c,'#ae9692',[-11,-9,-7,-18,8,-18,11,-9]);box(c,'#586b76',-10,-7,21,4);box(c,'#87928f',-10,-7,21,1);box(c,'#435460',-10,-3,20,3)
       for(let i=0;i<3;i++)box(c,'#554950',-6+i,-16+2*i,10-i*2,1);if(type==='altar'){box(c,'#c48e6b',0,-24,2,5);box(c,'#ffd2a1',0,-25,1,2)}break
+    }
+    case 'book':case 'seal':case 'lever':case 'bell': {
+      if(type==='book'){box(c,'#342e39',-11,-13,23,13);poly(c,'#ceb991',[-10,-12,-2,-14,0,-11,3,-14,11,-12,10,-2,1,-3,-9,-2]);line(c,'#86775f',0,-11,0,-3);for(let i=0;i<3;i++){line(c,'#958668',-7,-10+i*2,-3,-10+i*2);line(c,'#958668',3,-10+i*2,8,-10+i*2)}}
+      else if(type==='bell'){poly(c,'#34303e',[-9,-3,-6,-8,-5,-19,0,-22,5,-19,6,-8,10,-3]);poly(c,'#a68a65',[-7,-4,-4,-9,-3,-17,0,-20,3,-17,4,-8,8,-4]);line(c,'#e2c697',-3,-16,-4,-6,2);box(c,'#6e8077',2,-12,2,6);box(c,'#d9b57f',-1,-3,3,4)}
+      else if(type==='lever'){box(c,'#4f5b60',-10,-5,20,6);line(c,'#282b38',0,-5,variant?9:-7,-21,5);line(c,'#b3956d',0,-6,variant?9:-7,-21,2);box(c,'#dab67e',variant?7:-9,-22,5,3)}
+      else {poly(c,'#465261',[-8,0,-7,-18,0,-23,7,-18,8,0]);poly(c,'#848c93',[-6,-1,-5,-17,0,-21,5,-17,6,-1]);line(c,'#cbaf7b',-3,-10,3,-10);line(c,'#c2a3cd',0,-16,0,-5)}
+      break
     }
     case 'clapper':line(c,'#725545',-5,0,7,-18,4);line(c,'#b5947c',-5,0,7,-18,2);oval(c,'#bd926d',-4,-3,6,4);box(c,'#e3bd8e',-7,-6,6,2);break
     case 'scroll':box(c,'#5b4537',-7,-8,14,9);box(c,'#c9ad7e',-6,-9,13,7);box(c,'#e2c28f',-5,-9,2,7);box(c,'#9e5a56',2,-7,4,3);break
